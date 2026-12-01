@@ -619,9 +619,10 @@ body[data-capture='true'] .credits {
     width: 210px;
   }
 }
-/* Narrow screens keep the view clear: the instruments stay, the suspension
-   telemetry is hidden. */
-@media (max-width: 620px) {
+/* Narrower, the telemetry would run into the instruments beside it (210 px
+   of it and 410 of them, with the margins): the instruments stay, the
+   suspension telemetry is hidden. */
+@media (max-width: 700px) {
   .suspension-display {
     display: none;
   }
