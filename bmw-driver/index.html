@@ -4,10 +4,75 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>BMW M5 F10</title>
-    <link rel="stylesheet" href="./interface.css?v=64512e7" />
+    <link rel="stylesheet" href="./interface.css?v=c29edaa" />
   </head>
   <body>
-    <p id="status" role="status">Loading the car and the road…</p>
+    <div id="status" role="status">
+      <span class="load-text">Loading the car and the road…</span>
+      <!-- A toy M5 driving from A to B as it loads: the browser moves it on
+           its own (transforms), so it keeps going while the page is busy. -->
+      <div class="load-track" aria-hidden="true">
+        <span class="load-point" id="load-from">A</span>
+        <div class="load-road">
+          <div class="load-fill"></div>
+          <svg class="load-car" viewBox="0 0 64 30" width="54" height="26">
+            <ellipse cx="31" cy="27.5" rx="27" ry="2.2" fill="#000" opacity=".4" />
+            <g class="load-body">
+              <path
+                d="M60 20Q60 14 54 13L44 12Q38 5 28 5L20 5Q14 6 10 12L6 13Q2 14 2 19L2 21Q2 23 4 23L58 23Q60 23 60 21Z"
+                fill="#0d0e10"
+                stroke="#5d6570"
+                stroke-width="0.6"
+              />
+              <path d="M24 5.8Q31 5.2 38 6.6" stroke="#7a828c" stroke-width="0.7" fill="none" />
+              <path d="M41 12Q36 7.5 29 7.5L21 7.5Q16.5 8 13.5 12Z" fill="#23282f" />
+              <path d="M36.5 8.2L33.5 11.6M24 8.2L21 11.6" stroke="#4a525c" stroke-width="0.9" />
+              <rect x="26" y="7.5" width="2" height="4.6" fill="#0d0e10" />
+              <path d="M8 16.5H56" stroke="#2a2e34" stroke-width="0.6" />
+              <rect x="56" y="17.6" width="4" height="2.8" rx="1" fill="#1d2025" />
+              <circle cx="57.6" cy="15.4" r="1.5" fill="#ffe38a" />
+              <rect x="2.4" y="15" width="3" height="2.4" rx="1" fill="#ff4d4d" />
+            </g>
+            <g class="load-wheel">
+              <circle cx="16" cy="23" r="5.7" fill="#07080a" />
+              <circle cx="16" cy="23" r="3.9" fill="#1b1e23" stroke="#7d858f" stroke-width="0.45" />
+              <path
+                d="M16 23L16.00 19.50 M16 23L19.33 21.92 M16 23L18.06 25.83 M16 23L13.94 25.83 M16 23L12.67 21.92"
+                stroke="#596069"
+                stroke-width="1.1"
+                stroke-linecap="round"
+              />
+              <circle cx="16" cy="23" r="0.9" fill="#a3abb4" />
+            </g>
+            <g class="load-wheel">
+              <circle cx="48" cy="23" r="5.7" fill="#07080a" />
+              <circle cx="48" cy="23" r="3.9" fill="#1b1e23" stroke="#7d858f" stroke-width="0.45" />
+              <path
+                d="M48 23L48.00 19.50 M48 23L51.33 21.92 M48 23L50.06 25.83 M48 23L45.94 25.83 M48 23L44.67 21.92"
+                stroke="#596069"
+                stroke-width="1.1"
+                stroke-linecap="round"
+              />
+              <circle cx="48" cy="23" r="0.9" fill="#a3abb4" />
+            </g>
+          </svg>
+        </div>
+        <span class="load-point" id="load-to">B</span>
+      </div>
+    </div>
+    <script>
+      // Off at once (the modules take a moment to arrive): the first stretch,
+      // and the real places on the N-08's link.
+      (() => {
+        const status = document.getElementById('status');
+        status.style.setProperty('--progress-time', '2.4s');
+        requestAnimationFrame(() => status.style.setProperty('--progress', '0.28'));
+        if (/[?&]zp\b|\/zp\/|[?&]gbo\b|route=n08/.test(location.pathname + location.search)) {
+          document.getElementById('load-from').textContent = 'Дніпро';
+          document.getElementById('load-to').textContent = 'Запоріжжя';
+        }
+      })();
+    </script>
     <!-- Settings are hidden for now; remove `hidden` to bring them back. -->
     <details class="settings" id="settings" hidden>
       <summary>
@@ -57,7 +122,7 @@
     <div class="suspension-display" id="suspension-display" aria-label="Suspension telemetry"></div>
     <div class="instrument-cluster" id="instruments" aria-label="Vehicle instruments"></div>
     <script type="importmap">{"imports":{"three":"./vendor/three.js","three/addons/controls/OrbitControls.js":"./vendor/OrbitControls.js","three/addons/loaders/GLTFLoader.js":"./vendor/GLTFLoader.js","three/addons/utils/BufferGeometryUtils.js":"./vendor/BufferGeometryUtils.js"}}</script>
-    <script type="module" src="./demo.js?v=64512e7"></script>
+    <script type="module" src="./demo.js?v=c29edaa"></script>
 
   <a class="credits" href="./assets/ATTRIBUTION.md" target="_blank" rel="noopener"
      aria-label="Model credits and license" style="position:fixed;bottom:5px;right:10px;color:#9aa8b8;font:10px system-ui;opacity:.7">Model credits</a>

@@ -55,12 +55,69 @@ canvas {
     sans-serif;
   letter-spacing: 0.14em;
 }
-#status::after {
-  content: '';
-  width: 220px;
+/* The road from A to B, the stretch covered in blue, and the toy car on
+   it. Moved by transforms with transitions, which the browser runs by itself
+   while the page is busy building the scene. */
+.load-track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+.load-point {
+  color: #8fa3b8;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+.load-road {
+  position: relative;
+  width: 240px;
   height: 3px;
   border-radius: 2px;
-  background: linear-gradient(90deg, #7fc8ff calc(var(--progress, 0) * 100%), #ffffff24 0);
+  background: #ffffff24;
+}
+.load-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background: #7fc8ff;
+  transform-origin: left;
+  /* (Up to the toy car's nose, wherever it is: its 49 px, then the rest.) */
+  transform: scaleX(calc((49 + var(--progress, 0) * 191) / 240));
+  transition: transform var(--progress-time, 0.5s) cubic-bezier(0.3, 0.6, 0.4, 1);
+}
+.load-car {
+  position: absolute;
+  /* Its tail at the road's start, its nose at the end when loaded. */
+  left: -1.7px;
+  bottom: -1px;
+  transform: translateX(calc(var(--progress, 0) * 191px));
+  transition: transform var(--progress-time, 0.5s) cubic-bezier(0.3, 0.6, 0.4, 1);
+  overflow: visible;
+}
+.load-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: load-wheel 0.35s linear infinite;
+}
+.load-body {
+  animation: load-bounce 0.28s ease-in-out infinite alternate;
+}
+@keyframes load-wheel {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes load-bounce {
+  to {
+    transform: translateY(-0.7px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .load-wheel,
+  .load-body {
+    animation: none;
+  }
 }
 #status.done {
   opacity: 0;
