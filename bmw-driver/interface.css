@@ -867,6 +867,13 @@ body[data-capture='true'] .credits {
   background: #ff5a4a;
   box-shadow: 0 0 6px #ff5a4acc;
 }
+.day-fps[data-paused='true'] .fps-unit {
+  display: none;
+}
+.day-fps[data-paused='true'] i {
+  background: #8a96a3;
+  box-shadow: none;
+}
 .day-buttons {
   display: flex;
   align-items: center;
