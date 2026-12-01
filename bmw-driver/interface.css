@@ -1687,7 +1687,7 @@ body[data-touch-controls='true'] .drift-meter {
   accent-color: #2f7ddb;
 }
 
-/* On the route: how far it still is to Kyiv, top right (see route-card.js). */
+/* On the route: how far it still is to its end, top right (see route-card.js). */
 .route-card {
   position: fixed;
   top: 16px;
