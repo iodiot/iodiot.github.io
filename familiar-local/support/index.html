@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — Familiar Local</title>
+  <meta name="description" content="Help and contact for the Familiar Local macOS app.">
+  <link rel="canonical" href="https://iodiot.github.io/familiar-local/support/">
+  <meta name="theme-color" content="#0b0d12">
+  <link rel="icon" href="../icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../style.css?v=10">
+  <style>
+    .support-nav .brand{display:flex;align-items:center;gap:10px}
+    .support-mark{width:27px;height:27px;display:block}
+    .support-main{max-width:820px;min-height:65vh;padding-top:70px}
+    .support-main h1{font-size:clamp(40px,6vw,62px)}
+    .support-main h2{margin-top:36px;font-size:22px}
+    .support-main h3{margin:26px 0 6px;font-size:16px}
+    .support-main p,.support-main li{color:var(--muted)}
+    .support-main li{margin:8px 0}
+    .support-main code{font:13px var(--mono);color:#d8d2ea}
+    .support-contact{margin-top:28px;padding:22px;border:1px solid #38324f;border-radius:var(--radius);background:linear-gradient(135deg,#171522,#11151d)}
+    .support-contact p{margin:0}
+    .support-contact .btn{display:inline-block;margin-top:16px}
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <header class="nav support-nav">
+    <a class="brand" href="../" aria-label="Familiar Local home"><img class="support-mark" src="../icon.svg" alt="">Familiar Local</a>
+    <nav aria-label="Main navigation"><a href="../">Project page</a><a href="../privacy/">Privacy</a></nav>
+  </header>
+  <main class="support-main">
+    <p class="eyebrow">Support</p>
+    <h1>Help with Familiar.</h1>
+
+    <div class="support-contact">
+      <p>Found a problem or have a question? Email the developer. Please include your macOS version, your Mac model, and the Familiar version from Familiar → About Familiar.</p>
+      <a class="btn primary" href="mailto:iodiot@gmail.com?subject=Familiar%20Local%20support">Email support</a>
+    </div>
+
+    <h2>Requirements</h2>
+    <ul>
+      <li>A Mac that supports Apple Intelligence, running macOS 26 or later.</li>
+      <li>Apple Intelligence turned on in System Settings, with its on-device model downloaded.</li>
+      <li>A language that Apple Intelligence supports.</li>
+    </ul>
+
+    <h2>Common questions</h2>
+
+    <h3>“Turn on Apple Intelligence in macOS Settings”</h3>
+    <p>Open System Settings → Apple Intelligence &amp; Siri and turn on Apple Intelligence, then reopen Familiar.</p>
+
+    <h3>“The model is still downloading or is not ready yet”</h3>
+    <p>macOS downloads the on-device model after Apple Intelligence is turned on. Keep the Mac connected to power and Wi-Fi, wait until the download finishes, then reopen Familiar.</p>
+
+    <h3>“This device does not support Apple Intelligence”</h3>
+    <p>Familiar uses Apple’s on-device model, which is available only on Macs that support Apple Intelligence.</p>
+
+    <h3>“Could not start the local assistant”</h3>
+    <p>Familiar runs a small helper on port <code>8787</code> of this Mac. Quit any other copy of Familiar or any app using that port, then open Familiar again.</p>
+
+    <h3>How do I delete my chats?</h3>
+    <p>Use the delete control next to a chat in the sidebar. Chats are stored only on this Mac. See the <a class="orig" href="../privacy/">privacy policy</a> for details.</p>
+  </main>
+  <footer><p>Familiar Local · Support</p><p><a href="../">Back to Familiar Local</a> · <a href="../../">Mike Smahin’s site</a></p></footer>
+</body>
+</html>
