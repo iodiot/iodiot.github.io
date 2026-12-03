@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Support — Familiar Local</title>
-  <meta name="description" content="Help and contact for the Familiar Local macOS app.">
+  <title>Support — Familiar Chat</title>
+  <meta name="description" content="Help and contact for Familiar Chat on Mac, iPhone and iPad.">
   <link rel="canonical" href="https://iodiot.github.io/familiar-local/support/">
   <meta name="theme-color" content="#0b0d12">
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
@@ -18,7 +18,6 @@
     .support-main h3{margin:26px 0 6px;font-size:16px}
     .support-main p,.support-main li{color:var(--muted)}
     .support-main li{margin:8px 0}
-    .support-main code{font:13px var(--mono);color:#d8d2ea}
     .support-contact{margin-top:28px;padding:22px;border:1px solid #38324f;border-radius:var(--radius);background:linear-gradient(135deg,#171522,#11151d)}
     .support-contact p{margin:0}
     .support-contact .btn{display:inline-block;margin-top:16px}
@@ -27,42 +26,48 @@
 <body>
   <div class="bg" aria-hidden="true"></div>
   <header class="nav support-nav">
-    <a class="brand" href="../" aria-label="Familiar Local home"><img class="support-mark" src="../icon.svg" alt="">Familiar Local</a>
+    <a class="brand" href="../" aria-label="Familiar Chat home"><img class="support-mark" src="../icon.svg" alt="">Familiar Chat</a>
     <nav aria-label="Main navigation"><a href="../">Project page</a><a href="../privacy/">Privacy</a></nav>
   </header>
   <main class="support-main">
     <p class="eyebrow">Support</p>
-    <h1>Help with Familiar.</h1>
+    <h1>Help with Familiar Chat.</h1>
 
     <div class="support-contact">
-      <p>Found a problem or have a question? Email the developer. Please include your macOS version, your Mac model, and the Familiar version from Familiar → About Familiar.</p>
-      <a class="btn primary" href="mailto:iodiot@gmail.com?subject=Familiar%20Local%20support">Email support</a>
+      <p>Found a problem or have a question? Email the developer. Please include your device model, its macOS, iOS or iPadOS version, and the Familiar Chat version (on Mac: Familiar Chat → About Familiar Chat; on iPhone and iPad: Settings in the app).</p>
+      <a class="btn primary" href="mailto:iodiot@gmail.com?subject=Familiar%20Chat%20support">Email support</a>
     </div>
 
     <h2>Requirements</h2>
     <ul>
-      <li>A Mac that supports Apple Intelligence, running macOS 26 or later.</li>
-      <li>Apple Intelligence turned on in System Settings, with its on-device model downloaded.</li>
+      <li>A device that supports Apple Intelligence: a Mac with Apple silicon on macOS 26 or later, iPhone 15 Pro or later on iOS 26 or later, or an iPad with A17 Pro or M1 and later on iPadOS 26 or later.</li>
+      <li>Apple Intelligence turned on, with its on-device model downloaded.</li>
       <li>A language that Apple Intelligence supports.</li>
     </ul>
 
     <h2>Common questions</h2>
 
-    <h3>“Turn on Apple Intelligence in macOS Settings”</h3>
-    <p>Open System Settings → Apple Intelligence &amp; Siri and turn on Apple Intelligence, then reopen Familiar.</p>
+    <h3>“Turn on Apple Intelligence in Settings”</h3>
+    <p>On Mac, open System Settings → Apple Intelligence &amp; Siri. On iPhone and iPad, open Settings → Apple Intelligence &amp; Siri. Turn on Apple Intelligence, then open Familiar Chat again.</p>
 
     <h3>“The model is still downloading or is not ready yet”</h3>
-    <p>macOS downloads the on-device model after Apple Intelligence is turned on. Keep the Mac connected to power and Wi-Fi, wait until the download finishes, then reopen Familiar.</p>
+    <p>Your device downloads the on-device model after Apple Intelligence is turned on. Keep it connected to power and Wi-Fi, wait until the download finishes, then open Familiar Chat again.</p>
 
     <h3>“This device does not support Apple Intelligence”</h3>
-    <p>Familiar uses Apple’s on-device model, which is available only on Macs that support Apple Intelligence.</p>
+    <p>Familiar Chat uses Apple’s on-device model, which is available only on devices that support Apple Intelligence.</p>
 
-    <h3>“Could not start the local assistant”</h3>
-    <p>Familiar runs a small helper on port <code>8787</code> of this Mac. Quit any other copy of Familiar or any app using that port, then open Familiar again.</p>
+    <h3>My chats don’t appear on my other devices</h3>
+    <p>Chats sync through your private iCloud. Make sure each device is signed in to the same Apple Account with iCloud turned on, and that it is online. New chats can take a minute to appear; opening the app checks for changes.</p>
+
+    <h3>What do web lookups do?</h3>
+    <p>They let the model check Wikipedia, the weather from Open-Meteo, exchange rates from the European Central Bank, and pages whose links you paste. Turn them off with the Web lookups button under the message field or in Settings. See the <a class="orig" href="../privacy/">privacy policy</a> for what is sent.</p>
+
+    <h3>A reply is wrong or not quite right</h3>
+    <p>The on-device model is small and can make mistakes. Choose Try Again under the last reply for a different answer, or rephrase the question. Check important facts with the linked sources.</p>
 
     <h3>How do I delete my chats?</h3>
-    <p>Use the delete control next to a chat in the sidebar. Chats are stored only on this Mac. See the <a class="orig" href="../privacy/">privacy policy</a> for details.</p>
+    <p>On Mac, right-click a chat in the sidebar or choose File → Delete Chat. On iPhone and iPad, swipe left on a chat or touch and hold it. A deleted chat is also removed from your iCloud and your other devices.</p>
   </main>
-  <footer><p>Familiar Local · Support</p><p><a href="../">Back to Familiar Local</a> · <a href="../../">Mike Smahin’s site</a></p></footer>
+  <footer><p>Familiar Chat · Support</p><p><a href="../">Back to Familiar Chat</a> · <a href="../../">Mike Smahin’s site</a></p></footer>
 </body>
 </html>

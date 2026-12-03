@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy — Familiar Local</title>
-  <meta name="description" content="Privacy information for the Familiar Local macOS app.">
+  <title>Privacy Policy — Familiar Chat</title>
+  <meta name="description" content="Privacy information for Familiar Chat on Mac, iPhone and iPad.">
   <link rel="canonical" href="https://iodiot.github.io/familiar-local/privacy/">
   <meta name="theme-color" content="#0b0d12">
   <link rel="icon" href="../icon.svg" type="image/svg+xml">
@@ -17,36 +17,63 @@
     .privacy-main h2{margin-top:36px;font-size:22px}
     .privacy-main p,.privacy-main li{color:var(--muted)}
     .privacy-main li{margin:8px 0}
+    .privacy-main strong{color:#d8d2ea;font-weight:600}
     .privacy-date{margin-top:14px;color:var(--dim)!important;font:12px var(--mono)}
   </style>
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
   <header class="nav privacy-nav">
-    <a class="brand" href="../" aria-label="Familiar Local home"><img class="privacy-mark" src="../icon.svg" alt="">Familiar Local</a>
+    <a class="brand" href="../" aria-label="Familiar Chat home"><img class="privacy-mark" src="../icon.svg" alt="">Familiar Chat</a>
     <nav aria-label="Main navigation"><a href="../">Project page</a><a href="../support/">Support</a></nav>
   </header>
   <main class="privacy-main">
     <p class="eyebrow">Privacy</p>
-    <h1>Your chats stay on this Mac.</h1>
-    <p class="privacy-date">Familiar Local for macOS · Updated 3 December 2026</p>
+    <h1>Your chats stay yours.</h1>
+    <p class="privacy-date">Familiar Chat for Mac, iPhone and iPad · Updated 3 December 2026</p>
+
+    <h2>The short version</h2>
+    <ul>
+      <li>Replies are written by Apple’s on-device model, not by a hosted AI service.</li>
+      <li>Your chats are saved on your device and in your own private iCloud. The developer cannot see them.</li>
+      <li>There is no account, no sign-in, no ads, no analytics and no tracking.</li>
+      <li>Web lookups send only short search terms, place names, currency codes and the links you paste, and you can turn them off.</li>
+    </ul>
 
     <h2>Information the app handles</h2>
-    <p>Familiar does not collect or send personal information to the developer. No account is required. Chat history is stored in browser local storage on your Mac. Conversation context is held in memory while the local helper is running and resets when the helper stops.</p>
+    <p>Familiar Chat does not collect personal information and does not send anything to the developer. The app has no server of its own. What you type, the replies and your settings stay on your devices and in your private iCloud account.</p>
 
-    <h2>On-device model and local connection</h2>
-    <p>When you send a prompt, Familiar passes it to Apple Foundation Models through a local service on the same Mac. The helper listens only on 127.0.0.1 and is not exposed to your local network. Familiar does not send prompts or responses to a hosted AI service.</p>
-    <p>Apple Foundation Models requires a supported Mac, macOS 26 or later, Apple Intelligence, and a ready on-device model. Availability depends on Apple’s supported devices and languages.</p>
+    <h2>On-device model</h2>
+    <p>When you send a message, Familiar Chat passes it to Apple’s Foundation Models framework, which runs the Apple Intelligence model on your device. Your prompts and the replies are not sent to the developer or to a hosted AI service. The model needs a device that supports Apple Intelligence, with Apple Intelligence turned on; availability and languages depend on Apple.</p>
+
+    <h2>Web lookups</h2>
+    <p>To answer some questions, the model can look things up on the web. Only the details needed for the lookup are sent, never the whole chat:</p>
+    <ul>
+      <li><strong>Wikipedia and Wikimedia Commons</strong>: a search term, to fetch a short article summary and its picture.</li>
+      <li><strong>Open-Meteo</strong>: a place name, to find the place and its weather forecast or time zone.</li>
+      <li><strong>Frankfurter</strong>: currency codes, to fetch the European Central Bank’s daily exchange rates.</li>
+      <li><strong>Web pages you share</strong>: when you paste a link and ask about it, the app opens that page to read it.</li>
+    </ul>
+    <p>These services see the request and your IP address, as with any web request, and handle it under their own privacy policies. Familiar Chat does not send them any identifier for you or your device. You can turn web lookups off with the Web lookups button under the message field or in Settings; with them off, the app makes no web requests to answer you.</p>
+
+    <h2>iCloud sync</h2>
+    <p>Chats are saved on your device and copied to the private database of your own iCloud account through Apple’s CloudKit, so they appear on your other devices signed in to the same Apple Account. Only you can read this database; the developer has no access to it. If you are not signed in to iCloud, chats stay on the device only.</p>
 
     <h2>Storage and deletion</h2>
-    <p>Your chat history stays in local browser storage on this Mac. Use the chat controls to delete a conversation. Stopping Familiar clears the model context held in memory; it does not automatically delete saved chat history.</p>
+    <p>Delete a chat from the chat list or from the chat’s menu. Deleting a chat removes it from this device and from your iCloud, and from your other devices when they next sync. Deleting the app removes the chats saved on that device; chats in iCloud stay until you delete them in the app on another device or remove the app’s data in your iCloud settings.</p>
 
     <h2>Support links</h2>
-    <p>If you choose Privacy Policy or Support in the Familiar menu, Familiar opens this website in your browser. If you email the developer, your message and email address are used only to reply to you.</p>
+    <p>If you choose Privacy Policy or Support in the app, it opens this website in your browser. If you email the developer, your message and email address are used only to reply to you.</p>
+
+    <h2>Children</h2>
+    <p>Familiar Chat does not collect information from anyone, including children.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the new version will be posted on this page with a new date.</p>
 
     <h2>Contact</h2>
-    <p>For questions about this policy, <a class="orig" href="mailto:iodiot@gmail.com?subject=Familiar%20Local%20privacy">email the developer</a>. For help with the app, see the <a class="orig" href="../support/">support page</a>.</p>
+    <p>For questions about this policy, <a class="orig" href="mailto:iodiot@gmail.com?subject=Familiar%20Chat%20privacy">email the developer</a>. For help with the app, see the <a class="orig" href="../support/">support page</a>.</p>
   </main>
-  <footer><p>Familiar Local · Privacy Policy</p><p><a href="../support/">Support</a> · <a href="../">Back to Familiar Local</a> · <a href="../../">Mike Smahin’s site</a></p></footer>
+  <footer><p>Familiar Chat · Privacy Policy</p><p><a href="../support/">Support</a> · <a href="../">Back to Familiar Chat</a> · <a href="../../">Mike Smahin’s site</a></p></footer>
 </body>
 </html>
