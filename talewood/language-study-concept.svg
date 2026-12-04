@@ -10,7 +10,7 @@
   <rect x="52" y="42" width="1336" height="776" rx="22" fill="url(#backdrop)" stroke="#34404B" stroke-width="2"/>
   <path d="M74 42H1366a22 22 0 0 1 22 22v54H52V64a22 22 0 0 1 22-22Z" fill="#1C222B"/>
   <circle cx="83" cy="81" r="8" fill="#F27E78"/><circle cx="111" cy="81" r="8" fill="#EFC36D"/><circle cx="139" cy="81" r="8" fill="#71C98E"/>
-  <text x="720" y="87" text-anchor="middle" fill="#E4E8EF" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="17" font-weight="600" letter-spacing=".3">Syllory  ·  Language study</text>
+  <text x="720" y="87" text-anchor="middle" fill="#E4E8EF" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="17" font-weight="600" letter-spacing=".3">Talewood  ·  Language study</text>
   <rect x="1190" y="65" width="166" height="33" rx="16.5" fill="#283634" stroke="#4B8879"/>
   <circle cx="1208" cy="81.5" r="4" fill="#8FF0D7"/>
   <text x="1221" y="86" fill="#A5ECDD" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" letter-spacing="1.2">FUTURE CONCEPT</text>
