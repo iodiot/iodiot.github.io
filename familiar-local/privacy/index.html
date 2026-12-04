@@ -38,6 +38,9 @@
       <li>Your chats are saved on your device and in your own private iCloud. The developer cannot see them.</li>
       <li>There is no account, no sign-in, no ads, no analytics and no tracking.</li>
       <li>Web lookups send only short search terms, place names, currency codes and the links you paste, and you can turn them off.</li>
+      <li>Your location, calendar, reminders, contacts and Health data are used only when you ask about them, and only with your permission.</li>
+      <li>Dictation is recognized on your device. Your voice is never recorded, stored or sent anywhere.</li>
+      <li>Pictures you add to a message are understood on your device and stay on it.</li>
     </ul>
 
     <h2>Information the app handles</h2>
@@ -49,12 +52,42 @@
     <h2>Web lookups</h2>
     <p>To answer some questions, the model can look things up on the web. Only the details needed for the lookup are sent, never the whole chat:</p>
     <ul>
-      <li><strong>Wikipedia and Wikimedia Commons</strong>: a search term, to fetch a short article summary and its picture.</li>
-      <li><strong>Open-Meteo</strong>: a place name, to find the place and its weather forecast or time zone.</li>
+      <li><strong>Wikipedia and Wikimedia Commons</strong>: a search term, to fetch a short article summary and its picture, and a date, to fetch that day’s “In the news” headlines or “On this day” events.</li>
+      <li><strong>Apple Maps</strong>: a place name or what you are looking for (such as “pharmacy”), to find the place, places nearby, a time zone or how long a trip takes. Apple handles these requests under its own privacy policy.</li>
+      <li><strong>Open-Meteo</strong>: the coordinates of a place, rounded to about a kilometre, to fetch its weather forecast and air quality.</li>
+      <li><strong>National Weather Service</strong> (US): the coordinates of a place in the US, rounded to about a kilometre, to fetch its weather alerts.</li>
+      <li><strong>Nager.Date</strong>: a country, to fetch its public holidays.</li>
+      <li><strong>US Geological Survey</strong>: the coordinates of a place, rounded to about a kilometre, to fetch recent earthquakes near it.</li>
+      <li><strong>NOAA</strong> (US): a tide station near a place, to fetch its tide times.</li>
+      <li><strong>Free Dictionary API</strong>: an English word, to fetch its definitions.</li>
+      <li><strong>NHTSA</strong> (US): a vehicle’s make, model and year, to fetch its safety recalls.</li>
+      <li><strong>openFDA</strong> (US): the name of a medicine, to fetch its official label, or a food or brand, to fetch FDA food recalls.</li>
+      <li><strong>CoinGecko</strong>: the name of a cryptocurrency, to fetch its price.</li>
       <li><strong>Frankfurter</strong>: currency codes, to fetch the European Central Bank’s daily exchange rates.</li>
       <li><strong>Web pages you share</strong>: when you paste a link and ask about it, the app opens that page to read it.</li>
     </ul>
     <p>These services see the request and your IP address, as with any web request, and handle it under their own privacy policies. Familiar Chat does not send them any identifier for you or your device. You can turn web lookups off with the Web lookups button under the message field or in Settings; with them off, the app makes no web requests to answer you.</p>
+
+    <h2>Pictures</h2>
+    <p>You can add a photo, a screenshot or an image file to a message and ask about it. Apple’s model on your device reads the picture to answer; the picture is not sent to the developer, to any web service or to Apple’s servers, even when Private Cloud Compute is turned on. Familiar Chat keeps a smaller copy of the picture on the device it was added on, with its chat, and deletes it when you delete the chat. Pictures are not copied to iCloud, so your other devices show that a message had a photo but not the photo itself. The camera is used only when you take a picture to ask about, after you allow camera access.</p>
+
+    <h2>Location</h2>
+    <p>When you ask about the weather or places near you, Familiar Chat asks for your location, the first time with the system’s permission prompt. It is used only for that answer: rounded to about a kilometre and sent to Open-Meteo for the weather, or used by Apple Maps to search nearby. The app does not store your location or track it in the background. You can turn location access off in the system’s Privacy &amp; Security settings at any time.</p>
+
+    <h2>Calendar and reminders</h2>
+    <p>When you ask about your schedule or your reminders, or ask Familiar Chat to add an event or a reminder, it reads or adds them on your device with Apple’s EventKit, after you allow access. Your events and reminders are never sent to the developer or to any web service; the model on your device uses them only to answer you. Translation of longer texts uses Apple’s translator on your device.</p>
+
+    <h2>Contacts</h2>
+    <p>When you ask about someone’s birthday, phone number, email or address, or about upcoming birthdays, Familiar Chat looks them up in your contacts on your device, after you allow access. Your contacts are never sent to the developer or to any web service, and the app does not keep a copy; the model on your device uses them only to answer you.</p>
+
+    <h2>Health</h2>
+    <p>On iPhone and iPad, when you ask about your steps, walking distance, active calories, sleep, heart rate or weight, Familiar Chat reads that data from Apple’s Health app on your device, after you allow access for each kind of data. It only reads; it never writes to Health. Health data is never sent to the developer, to any web service or to Apple’s servers, is not stored by the app, is not used for advertising, and is used only to answer you. You can change access in the Health app under Sharing &gt; Apps.</p>
+
+    <h2>Shortcuts</h2>
+    <p>When you ask Familiar Chat to run one of your shortcuts, it asks the Shortcuts app to run the shortcut with that name. What the shortcut does is up to the shortcut.</p>
+
+    <h2>Dictation</h2>
+    <p>The microphone button in the message field lets you dictate a message. Familiar Chat uses the microphone only while that button is on, after you allow microphone access. Your speech is turned into text on your device by Apple’s speech recognition, and the text appears in the message field for you to check and send. The audio is not recorded, stored or sent to the developer or anyone else. The first time you dictate in a language, your device may download that language’s speech recognition model from Apple, as it does for the keyboard’s dictation.</p>
 
     <h2>iCloud sync</h2>
     <p>Chats are saved on your device and copied to the private database of your own iCloud account through Apple’s CloudKit, so they appear on your other devices signed in to the same Apple Account. Only you can read this database; the developer has no access to it. If you are not signed in to iCloud, chats stay on the device only.</p>
