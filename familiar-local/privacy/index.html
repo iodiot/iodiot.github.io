@@ -38,7 +38,7 @@
       <li>Your chats are saved on your device and in your own private iCloud. The developer cannot see them.</li>
       <li>There is no account, no sign-in, no ads, no analytics and no tracking.</li>
       <li>Web lookups send only short search terms, place names, currency codes and the links you paste, and you can turn them off.</li>
-      <li>Your location, calendar and reminders are used only when you ask about them, and only with your permission.</li>
+      <li>Your location, calendar, reminders, contacts and Health data are used only when you ask about them, and only with your permission.</li>
       <li>Dictation is recognized on your device. Your voice is never recorded, stored or sent anywhere.</li>
       <li>Pictures you add to a message are understood on your device and stay on it.</li>
     </ul>
@@ -61,7 +61,7 @@
       <li><strong>NOAA</strong> (US): a tide station near a place, to fetch its tide times.</li>
       <li><strong>Free Dictionary API</strong>: an English word, to fetch its definitions.</li>
       <li><strong>NHTSA</strong> (US): a vehicle’s make, model and year, to fetch its safety recalls.</li>
-      <li><strong>openFDA</strong> (US): the name of a medicine, to fetch its official label.</li>
+      <li><strong>openFDA</strong> (US): the name of a medicine, to fetch its official label, or a food or brand, to fetch FDA food recalls.</li>
       <li><strong>CoinGecko</strong>: the name of a cryptocurrency, to fetch its price.</li>
       <li><strong>Frankfurter</strong>: currency codes, to fetch the European Central Bank’s daily exchange rates.</li>
       <li><strong>Web pages you share</strong>: when you paste a link and ask about it, the app opens that page to read it.</li>
@@ -76,6 +76,15 @@
 
     <h2>Calendar and reminders</h2>
     <p>When you ask about your schedule or your reminders, or ask Familiar Chat to add an event or a reminder, it reads or adds them on your device with Apple’s EventKit, after you allow access. Your events and reminders are never sent to the developer or to any web service; the model on your device uses them only to answer you. Translation of longer texts uses Apple’s translator on your device.</p>
+
+    <h2>Contacts</h2>
+    <p>When you ask about someone’s birthday, phone number, email or address, or about upcoming birthdays, Familiar Chat looks them up in your contacts on your device, after you allow access. Your contacts are never sent to the developer or to any web service, and the app does not keep a copy; the model on your device uses them only to answer you.</p>
+
+    <h2>Health</h2>
+    <p>On iPhone and iPad, when you ask about your steps, walking distance, active calories, sleep, heart rate or weight, Familiar Chat reads that data from Apple’s Health app on your device, after you allow access for each kind of data. It only reads; it never writes to Health. Health data is never sent to the developer, to any web service or to Apple’s servers, is not stored by the app, is not used for advertising, and is used only to answer you. You can change access in the Health app under Sharing &gt; Apps.</p>
+
+    <h2>Shortcuts</h2>
+    <p>When you ask Familiar Chat to run one of your shortcuts, it asks the Shortcuts app to run the shortcut with that name. What the shortcut does is up to the shortcut.</p>
 
     <h2>Dictation</h2>
     <p>The microphone button in the message field lets you dictate a message. Familiar Chat uses the microphone only while that button is on, after you allow microphone access. Your speech is turned into text on your device by Apple’s speech recognition, and the text appears in the message field for you to check and send. The audio is not recorded, stored or sent to the developer or anyone else. The first time you dictate in a language, your device may download that language’s speech recognition model from Apple, as it does for the keyboard’s dictation.</p>
