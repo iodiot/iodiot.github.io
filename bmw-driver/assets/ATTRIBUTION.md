@@ -76,3 +76,9 @@ Road geometry, place names and, for the N-08, the buildings and ponds beside it:
 Heights: SRTM 30 m (NASA / USGS, public domain), queried through OpenTopoData (https://www.opentopodata.org/).
 
 Adaptation: the route is resampled, its bends unbent into the game's road along one axis and its heights smoothed (see `tools/routes/build.py`); the buildings are reduced to rectangles with a height and kind, and both they and the ponds are placed in the road's frame.
+
+# Sounds
+
+The engine, rain, tyre, crash, guardrail, thunder and turn-signal recordings
+are credited in `audio/ATTRIBUTION.md`: Freesound and OpenGameArt recordings
+under CC0 1.0 and CC BY 3.0/4.0.

@@ -470,6 +470,8 @@ button[aria-pressed='true'] {
     inset 0 1px 0 #ffffff26;
   backdrop-filter: blur(3px);
   overflow: hidden;
+  /* (Moving down under the top panel on a narrow screen, see keepClear.) */
+  transition: transform 0.25s ease;
 }
 .minimap canvas {
   display: block;
