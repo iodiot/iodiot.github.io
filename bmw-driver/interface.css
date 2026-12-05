@@ -1923,6 +1923,26 @@ body[data-capture='true'] .route-card {
   }
 }
 
+/* Phones on their side (a short screen): the card as slim, at the right
+   (it took a third of the height). */
+@media (max-height: 500px) {
+  .route-card {
+    width: 160px;
+    padding: 7px 10px 8px;
+    border-radius: 12px;
+  }
+  .route-card-km {
+    margin: 0 0 5px;
+  }
+  .route-card-km b {
+    font-size: 24px;
+  }
+  .route-card-ends,
+  .route-card-next {
+    display: none;
+  }
+}
+
 /* Phones: the instruments and the road map give the road their room, and
    the top panel holds every option, as on a computer: the clock above,
    then the times of day, the weather, pause, paint, camera, sound and
@@ -1998,5 +2018,93 @@ body[data-capture='true'] .route-card {
 @media (max-width: 520px) {
   .day-capture {
     display: none !important;
+  }
+}
+
+/* At the route's end: how the drive went (see trip-summary.js). */
+.trip-summary {
+  position: fixed;
+  z-index: 3;
+  top: 22%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(340px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 16px 20px 14px;
+  color: #f3f7fa;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  background: linear-gradient(180deg, #0c121acc, #0c121ae6);
+  border: 1px solid #ffffff33;
+  border-radius: 18px;
+  box-shadow:
+    0 14px 40px #00000059,
+    inset 0 1px 0 #ffffff26;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  animation: trip-in 0.4s ease-out;
+}
+.trip-summary[hidden] {
+  display: none;
+}
+.trip-summary-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffffb3;
+}
+.trip-summary h2 {
+  margin: 4px 0 10px;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.trip-summary dl {
+  margin: 0;
+}
+.trip-summary dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid #ffffff1f;
+}
+.trip-summary dt {
+  font-size: 14px;
+  color: #ffffffb3;
+}
+.trip-summary dd {
+  margin: 0;
+  text-align: right;
+}
+.trip-summary dd b {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.trip-summary dd small {
+  display: block;
+  font-size: 11px;
+  color: #ffffff99;
+}
+.trip-summary[data-record='true'] dl div:first-child dd small {
+  color: #7fe0a0;
+  font-weight: 700;
+}
+body[data-capture='true'] .trip-summary {
+  display: none;
+}
+@keyframes trip-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trip-summary {
+    animation: none;
   }
 }

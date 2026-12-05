@@ -77,6 +77,11 @@ Heights: SRTM 30 m (NASA / USGS, public domain), queried through OpenTopoData (h
 
 Adaptation: the route is resampled, its bends unbent into the game's road along one axis and its heights smoothed (see `tools/routes/build.py`); the buildings are reduced to rectangles with a height and kind, and both they and the ponds are placed in the road's frame.
 
+# Phone copies
+
+`ground/asphalt-1k.jpg`, `ground/asphalt-normal-1k.jpg` and `sky/sky-day-2k.jpg` are
+the same textures at half their size, loaded on phones to save memory.
+
 # Sounds
 
 The engine, rain, tyre, crash, guardrail, thunder and turn-signal recordings
