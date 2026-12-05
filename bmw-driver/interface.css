@@ -687,6 +687,15 @@ body[data-capture='true'] .credits {
     width: 210px;
   }
 }
+/* A narrow screen keeps the road in view: the instruments and the top
+   panel stay (and the route's card, moved under the panel), the road map
+   and the suspension telemetry go. */
+@media (max-width: 1000px) {
+  .minimap,
+  .suspension-display {
+    display: none !important;
+  }
+}
 /* Narrower, the telemetry would run into the instruments beside it (210 px
    of it and 410 of them, with the margins): the instruments stay, the
    suspension telemetry is hidden. */
@@ -1781,6 +1790,8 @@ body[data-touch-controls='true'] .drift-meter {
     0 8px 22px #0000002e,
     inset 0 1px 0 #ffffff26;
   backdrop-filter: blur(4px);
+  /* (Moving down under the top panel on a narrow screen, see keepClear.) */
+  transition: transform 0.25s ease;
 }
 .route-card-head {
   display: flex;
