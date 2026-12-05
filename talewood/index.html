@@ -48,26 +48,9 @@
     .talewood-ai-spotlight p{color:var(--muted);margin:0}
     .talewood-ai-spotlight .eyebrow{color:var(--accent)}
     .talewood-ai-note{margin-top:13px!important;color:var(--dim)!important;font:11px var(--mono)}
-    .talewood-ai-shots{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .talewood-ai-shots{display:grid;grid-template-columns:1fr 2.9fr;gap:18px;align-items:start}
     .talewood-ai-shot{min-width:0;margin:0;overflow:hidden;border:1px solid #2a3342;border-radius:13px;background:#10141c;box-shadow:0 18px 40px rgba(0,0,0,.22)}
-    .talewood-ai-screen{position:relative;display:grid;place-items:center;min-height:320px;padding:22px;overflow:hidden;background:#eee4d1}
-    .talewood-ai-screen::before,.talewood-ai-screen::after{content:"";position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(95,75,53,.07) 32px 33px),#f5ead5}
-    .talewood-ai-screen::before{left:0}.talewood-ai-screen::after{right:0;border-left:1px solid rgba(95,75,53,.18)}
-    .talewood-ai-sample{position:absolute;z-index:1;inset:14% 8%;display:grid;grid-template-columns:1fr 1fr;gap:30px;color:#514334;font:13px/1.8 Georgia,serif;opacity:.78}
-    .talewood-ai-sample p{color:inherit;margin:0}
-    .talewood-ai-sample mark{background:rgba(124,245,212,.52);color:inherit;box-shadow:0 0 0 2px rgba(124,245,212,.52)}
-    .talewood-ai-popover{position:relative;z-index:2;width:min(100%,340px);padding:15px;border:1px solid #d7dce5;border-radius:13px;background:rgba(255,255,255,.97);color:#20242b;box-shadow:0 18px 50px rgba(20,24,32,.30);font:13px/1.45 var(--font)}
-    .talewood-ai-popover-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;font-weight:650}
-    .talewood-ai-spark{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#e6f8f3;color:#17846a}
-    .talewood-ai-x{margin-left:auto;color:#818895;font-size:15px}
-    .talewood-ai-selected{margin:0 0 11px;padding:9px 10px;border-radius:8px;background:#f3f4f6;color:#4d5360;font:12px/1.5 Georgia,serif}
-    .talewood-ai-action{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:8px;color:#303640;font-size:12px}
-    .talewood-ai-action+.talewood-ai-action{margin-top:3px}
-    .talewood-ai-action.is-primary{background:#e9f7f2;color:#08785f;font-weight:600}
-    .talewood-ai-chevron{margin-left:auto;color:#7c8490}
-    .talewood-ai-result-label{display:block;margin:0 0 5px;color:#7b8492;font:9px var(--mono);letter-spacing:.07em;text-transform:uppercase}
-    .talewood-ai-result-text{font-size:12px!important;line-height:1.55!important;color:#414854!important}
-    .talewood-ai-local{display:flex;align-items:center;gap:6px;margin-top:11px;padding-top:9px;border-top:1px solid #eceef2;color:#148169;font-size:10px}
+    .talewood-ai-shot img{display:block;width:100%;height:auto;background:#f5f4f0}
     .talewood-ai-shot figcaption{padding:13px 15px;color:#dce1e9;font-size:12px}
     .talewood-ai-shot figcaption span{display:block;margin-top:3px;color:var(--dim);font-size:11px}
     .talewood-section{padding-top:74px}
@@ -83,7 +66,7 @@
     .talewood-reading-card p{max-width:520px;color:var(--muted);margin:0}
     .talewood-screen-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
     .talewood-screen-card{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#171b24,#10131a);box-shadow:0 24px 55px rgba(0,0,0,.22)}
-    .talewood-screen-card img{display:block;width:100%;height:auto;background:#22252a}
+    .talewood-screen-card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#22252a}
     .talewood-screen-caption{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 17px;color:#dce1e9;font-size:12px}
     .talewood-screen-caption span{color:var(--dim);font:10px var(--mono);text-transform:uppercase;letter-spacing:.07em}
     .talewood-language-concept{margin:0;overflow:hidden;border:1px solid #2a3342;border-radius:18px;background:linear-gradient(145deg,#151a23,#10131a);box-shadow:0 26px 65px rgba(0,0,0,.25)}
@@ -114,8 +97,8 @@
     .talewood-footer{margin-top:76px}
     .talewood-footer-mark{display:flex;align-items:center;gap:8px}
     @media(max-width:900px){.talewood-hero{grid-template-columns:1fr;gap:24px;padding-top:70px}.talewood-hero-copy{max-width:720px}.talewood-tiles{grid-template-columns:1fr 1fr}.talewood-reading,.talewood-privacy{grid-template-columns:1fr}}
-    @media(max-width:700px){.talewood-ai-shots{grid-template-columns:1fr}.talewood-ai-screen{min-height:300px}}
-    @media(max-width:600px){.talewood-nav nav{display:none}.talewood-hero{padding-top:55px;min-height:auto}.talewood-hero-copy>.eyebrow{padding:7px 9px;font-size:clamp(8px,2.35vw,10px);letter-spacing:.035em}.talewood-hero-copy>.eyebrow span+span::before{margin:0 6px}.talewood-tiles{grid-template-columns:1fr}.talewood-reading-card,.talewood-privacy,.talewood-ai-spotlight{padding:23px}.talewood-ai-screen{min-height:280px;padding:14px}.talewood-ai-sample{inset:12% 6%;gap:16px;font-size:10px}.talewood-ai-popover{max-width:310px;padding:12px}.talewood-screen-grid{grid-template-columns:1fr}.talewood-screen-caption{padding:12px 13px}.talewood-language-concept figcaption{align-items:flex-start;flex-direction:column;gap:10px;padding:14px 16px}}
+    @media(max-width:700px){.talewood-ai-shots{grid-template-columns:1fr}.talewood-ai-shot.is-phone{width:min(100%,300px);justify-self:center}}
+    @media(max-width:600px){.talewood-nav nav{display:none}.talewood-hero{padding-top:55px;min-height:auto}.talewood-hero-copy>.eyebrow{padding:7px 9px;font-size:clamp(8px,2.35vw,10px);letter-spacing:.035em}.talewood-hero-copy>.eyebrow span+span::before{margin:0 6px}.talewood-tiles{grid-template-columns:1fr}.talewood-reading-card,.talewood-privacy,.talewood-ai-spotlight{padding:23px}.talewood-screen-grid{grid-template-columns:1fr}.talewood-screen-caption{padding:12px 13px}.talewood-language-concept figcaption{align-items:flex-start;flex-direction:column;gap:10px;padding:14px 16px}}
   </style>
 </head>
 <body>
@@ -144,7 +127,7 @@
           <span class="btn primary" aria-disabled="true">Coming soon to the App Store</span>
           <a class="btn" href="#reading">Explore the reader</a>
         </div>
-        <p class="talewood-status">Version 1.0 in App Review · Mac, iPhone, iPad and iPhone Duo</p>
+        <p class="talewood-status">Version 1.0 · Mac, iPhone, iPad and iPhone Duo · Coming soon</p>
         <p class="talewood-note">Reader: macOS 14+, iOS and iPadOS 17+ · On-device AI: macOS, iOS or iPadOS 26+ on a device with Apple Intelligence</p>
       </div>
 
@@ -159,40 +142,17 @@
         <div class="talewood-ai-intro">
           <p class="eyebrow">01 · Local AI</p>
           <h2>Make sense of a whole paragraph.<br>Translate it in context.</h2>
-          <p>Select a word, sentence, or full paragraph in the reader. Ask Talewood to explain the passage as a whole, or choose from 32 translation language options and translate with the surrounding text in mind.</p>
-          <p class="talewood-ai-note">Runs with Apple Foundation Models when Apple Intelligence is available on a supported Mac, iPhone or iPad with version 26 or later.</p>
+          <p>Select a word, a sentence or a whole paragraph and ask Talewood to explain it, in the language you choose. Or translate it into any of 31 languages: where Apple Intelligence writes the language, the translation takes the surrounding passage into account; for the others, such as Ukrainian or Russian, Talewood uses Apple’s Translate on your device.</p>
+          <p class="talewood-ai-note">Explanations and in-context translations use Apple Foundation Models on a Mac, iPhone or iPad with Apple Intelligence and version 26 or later.</p>
         </div>
-        <div class="talewood-ai-shots" aria-label="Previews of Talewood's contextual assistant">
-          <figure class="talewood-ai-shot">
-            <div class="talewood-ai-screen">
-              <div class="talewood-ai-sample" aria-hidden="true">
-                <p>She opened the ledger to the oldest entry. <mark>The handwriting leaned sharply to the right, with careful loops around each name. Most people had come to borrow a book. A few had asked for a map, a quiet chair, or simply a place to sit until the rain stopped.</mark></p>
-                <p>At the bottom of the page, a note had been added in a different ink. Return the key when the harbor remembers.</p>
-              </div>
-              <div class="talewood-ai-popover">
-                <div class="talewood-ai-popover-head"><span class="talewood-ai-spark">✦</span>Ask Talewood<span class="talewood-ai-x">×</span></div>
-                <p class="talewood-ai-selected">“The handwriting leaned sharply to the right, with careful loops around each name. Most people had come to borrow a book. A few had asked for a map, a quiet chair, or simply a place to sit until the rain stopped.”</p>
-                <div class="talewood-ai-action is-primary">✦ <span>Explain</span></div>
-                <div class="talewood-ai-action">文 <span>Translate to Spanish</span><span class="talewood-ai-chevron">⌄</span></div>
-                <div class="talewood-ai-action">文 <span>Translate in Context</span></div>
-              </div>
-            </div>
-            <figcaption>Select a complete paragraph<span>Explain its meaning or choose a target language.</span></figcaption>
+        <div class="talewood-ai-shots" aria-label="Talewood's assistant on iPhone and iPad">
+          <figure class="talewood-ai-shot is-phone">
+            <img src="ai-iphone.jpg" alt="Ask Talewood on iPhone explaining the word boatman as it is used in Letters from the Lighthouse" width="640" height="1391" loading="lazy" decoding="async">
+            <figcaption>Explain a word in context<span>What it means in this sentence.</span></figcaption>
           </figure>
           <figure class="talewood-ai-shot">
-            <div class="talewood-ai-screen">
-              <div class="talewood-ai-sample" aria-hidden="true">
-                <p>She opened the ledger to the oldest entry. <mark>The handwriting leaned sharply to the right, with careful loops around each name. Most people had come to borrow a book. A few had asked for a map, a quiet chair, or simply a place to sit until the rain stopped.</mark></p>
-                <p>At the bottom of the page, a note had been added in a different ink. Return the key when the harbor remembers.</p>
-              </div>
-              <div class="talewood-ai-popover">
-                <div class="talewood-ai-popover-head"><span class="talewood-ai-spark">✦</span>Ask Talewood<span class="talewood-ai-x">×</span></div>
-                <span class="talewood-ai-result-label">Explanation</span>
-                <p class="talewood-ai-result-text">The careful handwriting makes the ledger feel personal and preserved. People came to the library for more than books: they also needed guidance, quiet, or a place to wait out the rain.</p>
-                <div class="talewood-ai-local">✦ <span>Apple Foundation Models · On-device</span></div>
-              </div>
-            </div>
-            <figcaption>Get an explanation in context<span>The selected passage and nearby text stay on your device.</span></figcaption>
+            <img src="ai-ipad.jpg" alt="Talewood on iPad with the word boatman selected on a two-page spread and its explanation in the Ask Talewood card" width="1600" height="1200" loading="lazy" decoding="async">
+            <figcaption>Select on the page, read the answer beside it<span>The selected passage and nearby text stay on your device.</span></figcaption>
           </figure>
         </div>
       </div>
@@ -205,15 +165,18 @@
       </div>
       <div class="talewood-tiles">
         <article class="talewood-tile"><div class="talewood-tile-icon">▤</div><h3>Your library, on every device</h3><p>Start with The Solar System or add EPUB, FB2, DOCX, and text files. Books and reading positions sync through your private iCloud, so you can start on the Mac and keep reading on iPhone or iPad.</p></article>
-        <article class="talewood-tile"><div class="talewood-tile-icon">Aa</div><h3>A page that feels right</h3><p>Choose a typeface, text size, alignment, line spacing, and paragraph spacing. Switch between one page and a two-page spread.</p></article>
+        <article class="talewood-tile"><div class="talewood-tile-icon">Aa</div><h3>A page that feels right</h3><p>Choose a typeface, text size, alignment, line and paragraph spacing, and margins. Switch between one page and a two-page spread.</p></article>
         <article class="talewood-tile"><div class="talewood-tile-icon">◉</div><h3>Quiet themes</h3><p>Light, Sepia, Midnight and Mint, or Automatic to follow your device’s light or dark appearance.</p></article>
+        <article class="talewood-tile"><div class="talewood-tile-icon">⌕</div><h3>Find it in the book</h3><p>Search the whole book from the reader and land on the highlighted passage. Accents and curly quotes don’t get in the way: “Senor” finds “Señor”.</p></article>
+        <article class="talewood-tile"><div class="talewood-tile-icon">◷</div><h3>Minutes left in the chapter</h3><p>Talewood learns how fast you read on each device and shows how long the rest of the chapter will take.</p></article>
+        <article class="talewood-tile"><div class="talewood-tile-icon">↳</div><h3>The book’s own links</h3><p>A book’s contents page takes you to the chapter and keeps your place there. Notes open beside your reading, with a way back.</p></article>
       </div>
     </section>
 
     <section class="talewood-section" id="reading">
       <div class="talewood-section-head">
         <h2><span>03</span> Settle into your own rhythm</h2>
-        <p class="section-lead">Keep the book at the centre. Reading controls reappear when you move the pointer near the top of the window. Use Contents to jump to a chapter and see which chapter you’re reading.</p>
+        <p class="section-lead">Keep the book at the centre. Reading controls reappear when you move the pointer near the top of the window on Mac, or tap the middle of the page on iPhone and iPad. Use Contents to jump to a chapter and see which chapter you’re reading.</p>
       </div>
       <div class="talewood-reading">
         <article class="talewood-reading-card">
@@ -224,8 +187,9 @@
         </article>
         <div class="talewood-settings">
           <div class="talewood-setting"><small>Typeface</small><strong>Iowan Old Style</strong></div>
-          <div class="talewood-setting"><small>Text size</small><strong>22 px</strong></div>
-          <div class="talewood-setting"><small>Spacing</small><strong>Minimal by default · Both adjustable</strong></div>
+          <div class="talewood-setting"><small>Text size</small><strong>22 px · 16 to 30</strong></div>
+          <div class="talewood-setting"><small>Spacing</small><strong>Comfortable paragraphs · Standard lines</strong></div>
+          <div class="talewood-setting"><small>Margins</small><strong>Narrow, Standard or Wide</strong></div>
           <div class="talewood-setting"><small>Reading theme</small><strong>Shared across the app</strong><div class="talewood-themes"><i class="talewood-theme-dot paper"></i><i class="talewood-theme-dot sepia"></i><i class="talewood-theme-dot night"></i><i class="talewood-theme-dot mint"></i></div></div>
         </div>
       </div>
@@ -234,12 +198,20 @@
     <section class="talewood-section" id="library">
       <div class="talewood-section-head">
         <h2><span>04</span> Your library, your place</h2>
-        <p class="section-lead">Open The Solar System or your own books right from your library. Talewood saves your place as you read, on every device.</p>
+        <p class="section-lead">Open The Solar System or your own books right from your library. Talewood saves your place as you read and picks it up on your other devices.</p>
       </div>
       <div class="talewood-screen-grid" aria-label="Talewood app screenshots">
         <figure class="talewood-screen-card">
           <img src="library-shelf.jpg" alt="The Talewood library on Mac with six books and their reading progress" width="1280" height="800" loading="lazy" decoding="async">
           <figcaption class="talewood-screen-caption"><strong>Your books, with progress for each title</strong><span>Mac</span></figcaption>
+        </figure>
+        <figure class="talewood-screen-card">
+          <img src="ipad-typography.jpg" alt="Talewood on iPad with the typography panel open: text size, six typefaces, alignment, paragraph spacing, line spacing and margins" width="1376" height="1032" loading="lazy" decoding="async">
+          <figcaption class="talewood-screen-caption"><strong>Make each book’s page your own</strong><span>iPad</span></figcaption>
+        </figure>
+        <figure class="talewood-screen-card">
+          <img src="ipad-search.jpg" alt="Find in Book on iPad: searching The Solar System for rings lists matches in the Saturn and Uranus chapters" width="1376" height="1032" loading="lazy" decoding="async">
+          <figcaption class="talewood-screen-caption"><strong>Search the whole book</strong><span>iPad</span></figcaption>
         </figure>
         <figure class="talewood-screen-card">
           <img src="contents.jpg" alt="Talewood displaying the Saturn chapter with Saturn highlighted in the table of contents" width="1280" height="800" loading="lazy" decoding="async">
@@ -269,12 +241,12 @@
 
     <section class="talewood-section" id="privacy">
       <div class="talewood-privacy">
-        <div><p class="eyebrow">06 · Private by design</p><h2>Your reading stays yours.</h2><p>Your books, reading positions and preferences stay on your devices and in your own private iCloud, which the developer cannot access. When Apple Intelligence is available, selected text and nearby context are processed by Apple’s on-device Foundation Models. Talewood has no server and collects nothing.</p></div>
+        <div><p class="eyebrow">06 · Private by design</p><h2>Your reading stays yours.</h2><p>Your books, reading positions and preferences stay on your devices and in your own private iCloud, which the developer cannot access. When Apple Intelligence is available, selected text and nearby context are processed by Apple’s on-device Foundation Models; other translations use Apple’s Translate on your device. Talewood has no server and collects nothing.</p></div>
         <div class="talewood-privacy-points"><div><span>01</span> No in-app book store</div><div><span>02</span> Your library in your own iCloud</div><div><span>03</span> On-device help when supported</div></div>
       </div>
     </section>
   </main>
 
-  <footer class="talewood-footer"><p class="talewood-footer-mark"><img class="talewood-mark" src="app-icon.png" alt=""> Talewood · 1.0 for Mac, iPhone and iPad.</p><p><a href="privacy/">Privacy Policy</a> · <a href="support/">Support</a> · <a href="../">Back to Mike Smahin’s site</a></p></footer>
+  <footer class="talewood-footer"><p class="talewood-footer-mark"><img class="talewood-mark" src="app-icon.png" alt=""> Talewood · 1.0 for Mac, iPhone, iPad and iPhone Duo.</p><p><a href="privacy/">Privacy Policy</a> · <a href="support/">Support</a> · <a href="../">Back to Mike Smahin’s site</a></p></footer>
 </body>
 </html>
