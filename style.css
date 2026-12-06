@@ -152,3 +152,4 @@ footer a:hover{color:var(--text)}
 #playable-ads .featured>.card:not(.wide){grid-column:auto}
 
 .media.tidemarch{background:#071c2d}
+.media.mindweigh{background:#e3ece9}.media.mindweigh img{object-fit:cover;object-position:center}.card:hover .media.mindweigh img{transform:none}
