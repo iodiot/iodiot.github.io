@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- A sun that cools from warm to mint as it settles on a level horizon:
+       a feeling calming down once it has been worked through -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde8d7"/>
+      <stop offset="1" stop-color="#f7c7ad"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2a07f"/>
+      <stop offset="1" stop-color="#9edcd2"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f6f6a"/>
+      <stop offset="1" stop-color="#1d4f4b"/>
+    </linearGradient>
+    <clipPath id="above">
+      <rect width="512" height="292"/>
+    </clipPath>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+  <circle cx="256" cy="292" r="104" fill="url(#sun)" clip-path="url(#above)"/>
+  <rect y="292" width="512" height="220" fill="url(#sea)"/>
+  <g fill="none" stroke-linecap="round" stroke-width="10">
+    <path d="M90 292h332" stroke="#fdf3e7"/>
+    <path d="M176 346h160M216 392h80" stroke="#9edcd2" stroke-opacity=".7"/>
+  </g>
+</svg>
