@@ -3,13 +3,15 @@
 // are served from the cache once fetched.
 // Other sites on the same address have caches of their own, so ours are told by the name
 const PREFIX = 'mindweigh-'
-const CACHE = `${PREFIX}v3`
+const CACHE = `${PREFIX}v4`
 const STATIC = [
   './manifest.webmanifest',
   './icon.svg',
   './icon-192.png',
   './icon-512.png',
+  './page.css',
   './support/',
+  './privacy/',
 ]
 
 // Caches index.html together with the scripts and styles it points to,
@@ -61,13 +63,15 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return
 
   if (request.mode === 'navigate') {
-    // The support page is beside the app; stored as the app's page it would replace it offline
+    // Support and the privacy policy are beside the app; stored as the app's page it would replace it offline
     const { origin, pathname } = new URL(request.url)
     const isApp = [self.registration.scope, `${self.registration.scope}index.html`].includes(
       origin + pathname,
     )
-    const isSupport = origin + pathname === `${self.registration.scope}support/`
-    const saved = () => caches.match(isSupport ? './support/' : './index.html')
+    const beside = ['support/', 'privacy/'].find(
+      (page) => origin + pathname === self.registration.scope + page,
+    )
+    const saved = () => caches.match(beside ? `./${beside}` : './index.html')
     event.respondWith(
       fetch(request)
         .then(async (response) => {
