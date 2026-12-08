@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Familiar Chat — Private, on-device chat for Mac, iPhone and iPad</title>
-  <meta name="description" content="A private chat app for Apple's on-device model on Mac, iPhone and iPad. Wikipedia, weather and currency lookups, chats synced through your own iCloud, no account and no tracking.">
+  <title>Familiar Chat — Private, on-device chat for Mac, iPhone, iPad and iPhone Duo</title>
+  <meta name="description" content="A private chat app for Apple's on-device model on Mac, iPhone, iPad and iPhone Duo. Ask about photos, places and the weather, with chats synced through your own iCloud, no account and no tracking.">
   <link rel="canonical" href="https://iodiot.github.io/familiar-local/">
   <meta name="theme-color" content="#0b0d12">
   <meta property="og:type" content="website">
@@ -12,68 +12,126 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://iodiot.github.io/familiar-local/">
   <meta property="og:title" content="Familiar Chat — Private, on-device chat">
-  <meta property="og:description" content="Chat with Apple's on-device model on Mac, iPhone and iPad.">
-  <meta property="og:image" content="https://iodiot.github.io/assets/shots/familiar-chat-dark-2026.jpg">
-  <meta property="og:image:alt" content="Familiar Chat in dark mode on Mac">
+  <meta property="og:description" content="Chat with Apple's on-device model on Mac, iPhone, iPad and iPhone Duo.">
+  <meta property="og:image" content="https://iodiot.github.io/familiar-local/card-duo.jpg">
+  <meta property="og:image:alt" content="Familiar Chat on a half-folded iPhone Duo, with the chat list beside an answer about the Golden Gate Bridge">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Familiar Chat — Private, on-device chat">
-  <meta name="twitter:description" content="Chat with Apple's on-device model on Mac, iPhone and iPad.">
+  <meta name="twitter:description" content="Chat with Apple's on-device model on Mac, iPhone, iPad and iPhone Duo.">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../style.css?v=10">
+  <link rel="preload" as="image" href="duo-fold.webp" type="image/webp" fetchpriority="high">
   <style>
     .familiar-nav .brand{display:flex;align-items:center;gap:10px}
     .familiar-mark{width:27px;height:27px;display:block}
+    .familiar-footer-mark .familiar-mark{width:20px;height:20px}
     .familiar-nav nav{align-items:center}
     .familiar-nav .btn{padding:8px 13px;font-size:13px}
     .familiar-main{overflow:hidden}
-    .familiar-hero{max-width:none;min-width:0;min-height:620px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(420px,1.08fr);align-items:center;gap:42px;padding:78px 0 66px}
-    .familiar-hero-copy,.familiar-stage{min-width:0}
+    .familiar-hero{max-width:none;min-height:640px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(430px,1.15fr);align-items:center;gap:42px;padding:72px 0 60px}
     .familiar-hero-copy{max-width:560px}
-    .familiar-hero-copy>.eyebrow{display:inline-flex;align-items:center;gap:0;max-width:100%;padding:8px 12px;border:1px solid rgba(169,153,255,.24);border-radius:999px;background:linear-gradient(100deg,rgba(143,121,255,.12),rgba(124,245,212,.025));color:#c9bdff;font-size:11px;line-height:1;letter-spacing:.07em;white-space:nowrap}
-    .familiar-hero-copy>.eyebrow span{white-space:nowrap}
+    .familiar-hero-copy>.eyebrow{display:inline-flex;align-items:center;max-width:100%;padding:8px 12px;border:1px solid rgba(169,153,255,.24);border-radius:999px;background:linear-gradient(100deg,rgba(143,121,255,.12),rgba(124,245,212,.025));color:#c9bdff;font-size:11px;line-height:1;letter-spacing:.07em;white-space:nowrap}
     .familiar-hero-copy>.eyebrow span+span::before{content:"·";display:inline-block;margin:0 9px;color:#8e80db}
-    .familiar-hero h1{max-width:560px;font-size:clamp(48px,7vw,78px);letter-spacing:-.055em}
-    .familiar-hero .lead{max-width:525px}
+    .familiar-hero h1{max-width:640px;font-size:clamp(42px,4.8vw,58px);letter-spacing:-.05em}
+    .familiar-hero .lead{max-width:520px}
     .familiar-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:28px}
-    .familiar-note{margin:14px 0 0;color:var(--dim);font:12px/1.7 var(--mono)}
-    .familiar-stage{position:relative;margin:0;display:grid;place-items:center;isolation:isolate}
-    .familiar-glow{position:absolute;width:84%;height:72%;border-radius:50%;filter:blur(64px);background:radial-gradient(circle,rgba(143,121,255,.22),rgba(124,245,212,.08) 48%,transparent 72%);z-index:-1}
-    .familiar-hero-shot{position:relative;display:block;width:100%;height:auto;border:1px solid #343444;border-radius:16px;box-shadow:0 32px 90px rgba(0,0,0,.46)}
-    .familiar-status{display:flex;align-items:center;gap:9px;margin:17px 0 0;color:#d5d0eb;font:12px var(--mono)}
-    .familiar-status::before{content:"";width:7px;height:7px;border-radius:50%;background:#7cf5d4;box-shadow:0 0 12px rgba(124,245,212,.5)}
+    .familiar-status{display:flex;align-items:center;gap:9px;margin:17px 0 0;color:#d5d0eb;font:12px/1.5 var(--mono)}
+    .familiar-status::before{content:"";flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:#f0c36b;box-shadow:0 0 12px rgba(240,195,107,.55)}
+    .familiar-note{margin:12px 0 0;color:var(--dim);font:12px/1.7 var(--mono)}
+    .familiar-stage{position:relative;min-width:0;margin:0;display:grid;place-items:center;isolation:isolate}
+    .familiar-glow{position:absolute;width:88%;height:80%;border-radius:50%;filter:blur(64px);background:radial-gradient(circle,rgba(143,121,255,.38),rgba(124,245,212,.08) 52%,transparent 74%);z-index:-1}
+    .familiar-hero-shot{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 28px 46px rgba(0,0,0,.5))}
     .familiar-section{padding-top:74px}
     .familiar-section-head{max-width:700px;margin-bottom:28px}
-    .familiar-section-head h2{display:block;margin:0 0 10px}
-    .familiar-section-head p{margin:0;color:var(--muted)}
-    .familiar-spotlight{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,.75fr);gap:28px;align-items:center;padding:32px;border:1px solid #38324f;border-radius:var(--radius);background:radial-gradient(560px 300px at 0% 0%,rgba(143,121,255,.12),transparent 70%),linear-gradient(140deg,#171522,#11151d 68%)}
-    .familiar-spotlight .eyebrow{color:#baadff}
-    .familiar-spotlight h2{display:block;margin:8px 0 12px;font-size:clamp(27px,3.4vw,38px);letter-spacing:-.035em;line-height:1.12}
+    .familiar-duo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:center}
+    .familiar-duo-points{display:grid;gap:20px;margin:26px 0 0;padding:0;list-style:none}
+    .familiar-duo-points li{padding-left:16px;border-left:2px solid #8f79ff}
+    .familiar-duo-points strong{display:block;margin-bottom:3px;font-size:16px;font-weight:600;letter-spacing:-.01em}
+    .familiar-duo-points span{color:var(--muted);font-size:14px}
+    .familiar-duo-stage{position:relative;margin:0;padding:0 0 11% 9%}
+    .familiar-duo-stage img{width:100%;height:auto;filter:drop-shadow(0 22px 34px rgba(0,0,0,.5))}
+    .familiar-duo-stage .is-closed{position:absolute;left:0;bottom:0;width:34%}
+    .familiar-spotlight{padding:34px;border:1px solid #38324f;border-radius:var(--radius);background:radial-gradient(560px 300px at 0% 0%,rgba(143,121,255,.12),transparent 70%),linear-gradient(140deg,#171522,#11151d 68%)}
+    .familiar-spotlight-intro{max-width:760px;margin-bottom:26px}
+    .familiar-spotlight .eyebrow,.familiar-privacy .eyebrow{color:#baadff}
+    .familiar-spotlight h2{display:block;margin:8px 0 13px;font-size:clamp(27px,3.4vw,38px);letter-spacing:-.035em;line-height:1.12}
     .familiar-spotlight p{margin:0;color:var(--muted)}
-    .familiar-model-card{padding:20px;border:1px solid #39344d;border-radius:14px;background:rgba(12,13,19,.65)}
-    .familiar-model-label{display:flex;align-items:center;gap:9px;color:#e3defa;font-weight:600}
-    .familiar-model-spark{display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:#28223f;color:#c5b9ff}
-    .familiar-model-card p{margin:12px 0 0;font-size:13px}
-    .familiar-model-card small{display:block;margin-top:15px;padding-top:13px;border-top:1px solid #2b2935;color:#bcb1e8;font:11px var(--mono)}
+    .familiar-shots{display:grid;grid-template-columns:1fr 3.3fr;gap:18px;align-items:start}
+    .familiar-shot{min-width:0;margin:0;overflow:hidden;border:1px solid #343044;border-radius:13px;background:#12111a;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+    .familiar-shot img{display:block;width:100%;height:auto;background:#f4f4f8}
+    .familiar-shot figcaption{padding:13px 15px;color:#e3defa;font-size:12px}
+    .familiar-shot figcaption span{display:block;margin-top:3px;color:var(--dim);font-size:11px}
     .familiar-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
     .familiar-tile{min-height:195px;padding:22px;background:linear-gradient(180deg,var(--panel),#10131a);border:1px solid var(--line);border-radius:var(--radius)}
-    .familiar-tile-icon{display:grid;place-items:center;width:38px;height:38px;margin-bottom:22px;border-radius:11px;background:#211c35;border:1px solid #3d345e;color:#c2b4ff;font-size:17px}
+    .familiar-tile-icon{display:grid;place-items:center;width:38px;height:38px;margin-bottom:22px;border-radius:11px;background:#211c35;border:1px solid #3d345e;color:#c2b4ff}
+    .familiar-tile-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
     .familiar-tile h3{margin:0 0 8px;font-size:17px;letter-spacing:-.02em}
     .familiar-tile p{margin:0;color:var(--muted);font-size:14px}
-    .familiar-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:steps}
-    .familiar-step{position:relative;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel);counter-increment:steps}
-    .familiar-step::before{content:"0" counter(steps);display:block;margin-bottom:20px;color:#b6aaff;font:12px var(--mono)}
+    .familiar-footnote{margin:18px 0 0;color:var(--dim);font-size:13px}
+    .familiar-screens{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .familiar-screen{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#171b24,#10131a);box-shadow:0 24px 55px rgba(0,0,0,.22)}
+    .familiar-screen img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#f4f4f8}
+    .familiar-screen figcaption{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 17px;color:#dce1e9;font-size:12px}
+    .familiar-screen figcaption span{color:var(--dim);font:10px var(--mono);text-transform:uppercase;letter-spacing:.07em}
+    .familiar-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;counter-reset:steps}
+    .familiar-step{padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--panel);counter-increment:steps}
+    .familiar-step::before{content:"0" counter(steps);display:block;margin-bottom:14px;color:#b6aaff;font:12px var(--mono)}
     .familiar-step h3{margin:0 0 7px;font-size:16px}
     .familiar-step p{margin:0;color:var(--muted);font-size:14px}
-    .familiar-privacy{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:32px;align-items:center;padding:32px;border:1px solid #38324f;border-radius:var(--radius);background:radial-gradient(580px 260px at 100% 0%,rgba(143,121,255,.10),transparent 62%),linear-gradient(135deg,#171522,#11151d)}
+    .familiar-privacy{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:32px;align-items:center;padding:34px;border:1px solid #38324f;border-radius:var(--radius);background:radial-gradient(580px 260px at 100% 0%,rgba(143,121,255,.10),transparent 62%),linear-gradient(135deg,#171522,#11151d)}
     .familiar-privacy h2{display:block;margin:0 0 12px}
     .familiar-privacy p{max-width:650px;margin:0;color:var(--muted)}
+    .familiar-privacy p+p{margin-top:14px}
     .familiar-privacy-points{display:grid;gap:11px}
     .familiar-privacy-points div{display:flex;gap:10px;align-items:center;color:#d8d2ea;font-size:13px}
     .familiar-privacy-points span{color:#b6aaff;font:12px var(--mono)}
     .familiar-footer{margin-top:76px}
     .familiar-footer-mark{display:flex;align-items:center;gap:8px}
-    @media(max-width:900px){.familiar-hero{grid-template-columns:minmax(0,1fr);gap:25px;padding-top:70px}.familiar-hero-copy{max-width:720px}.familiar-tiles,.familiar-steps{grid-template-columns:1fr 1fr}.familiar-spotlight,.familiar-privacy{grid-template-columns:1fr}}
-    @media(max-width:600px){.familiar-nav nav{display:none}.familiar-hero{padding-top:55px;min-height:auto}.familiar-hero-copy>.eyebrow{padding:7px 9px;font-size:clamp(8px,2.35vw,10px);letter-spacing:.035em}.familiar-hero-copy>.eyebrow span+span::before{margin:0 6px}.familiar-tiles,.familiar-steps{grid-template-columns:1fr}.familiar-spotlight,.familiar-privacy{padding:23px}}
+    .familiar-credit{flex-basis:100%;font-size:12px}
+    @media(max-width:900px){
+      /* One column, with iPhone Duo right under the headline. */
+      .familiar-hero{grid-template-columns:minmax(0,1fr);gap:0;min-height:0;padding:56px 0 24px}
+      .familiar-hero-copy{display:contents}
+      .familiar-hero-copy>*{order:2}
+      .familiar-hero-copy>.eyebrow,.familiar-hero h1,.familiar-hero .role{order:0}
+      .familiar-hero-copy>.eyebrow{justify-self:start;margin-bottom:16px}
+      .familiar-stage{order:1;margin:30px 0 8px}
+      .familiar-hero h1{font-size:clamp(44px,8vw,68px)}
+      .familiar-hero .lead{max-width:640px}
+      .familiar-tiles{grid-template-columns:1fr 1fr}
+      .familiar-privacy,.familiar-duo{grid-template-columns:minmax(0,1fr)}
+      .familiar-duo{gap:34px}
+    }
+    @media(max-width:700px){
+      .familiar-shots{grid-template-columns:minmax(0,1fr)}.familiar-shot.is-phone{width:min(100%,270px);justify-self:center}
+      .familiar-steps{grid-template-columns:minmax(0,1fr)}
+      .familiar-step{display:grid;grid-template-columns:28px minmax(0,1fr);padding:18px}.familiar-step::before{grid-row:1/3;margin:4px 0 0}
+    }
+    @media(max-width:600px){
+      .familiar-nav nav{display:flex}.familiar-nav nav a:not(.btn){display:none}
+      .familiar-hero{padding-top:34px}
+      .familiar-hero-copy>.eyebrow{padding:7px 10px;font-size:10px;letter-spacing:.04em}.familiar-hero-copy>.eyebrow span+span::before{margin:0 6px}
+      .familiar-hero h1{font-size:clamp(38px,12vw,52px)}
+      .familiar-hero .role{font-size:19px;line-height:1.4}
+      .familiar-hero .lead{margin-top:16px;font-size:17px}
+      .familiar-stage{margin:24px -8px 4px}
+      .familiar-actions{margin-top:22px}.familiar-actions .btn{flex:1 1 auto;justify-content:center;padding:13px 16px}
+      .familiar-section{padding-top:56px}.familiar-section-head{margin-bottom:22px}
+      .familiar-section h2{line-height:1.2}
+      .familiar-section-head .section-lead{margin-bottom:0}
+      .familiar-spotlight,.familiar-privacy{padding:22px}
+      .familiar-tiles{grid-template-columns:minmax(0,1fr);gap:12px}
+      .familiar-tile{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:14px;min-height:0;padding:18px}
+      .familiar-tile-icon{grid-row:1/3;margin:0}.familiar-tile h3{margin-bottom:5px}
+      /* The screenshots swipe sideways, each wide enough to read. */
+      .familiar-screens{display:flex;gap:12px;margin:0 -20px;padding:0 20px 12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}
+      .familiar-screens::-webkit-scrollbar{display:none}
+      .familiar-screen{flex:0 0 88%;scroll-snap-align:start;box-shadow:none}
+      .familiar-screen figcaption{padding:12px 14px}
+      .familiar-steps{margin-top:8px}
+      .familiar-footer{margin-top:56px}
+    }
+    @media(max-width:350px){.familiar-hero-copy>.eyebrow{padding:7px 9px;font-size:9px;letter-spacing:0}.familiar-hero-copy>.eyebrow span+span::before{margin:0 5px}}
   </style>
 </head>
 <body>
@@ -81,67 +139,106 @@
   <header class="nav familiar-nav">
     <a class="brand" href="../" aria-label="Mike Smahin home"><img class="familiar-mark" src="icon.svg" alt="">Familiar Chat</a>
     <nav aria-label="Main navigation">
+      <a href="#duo">iPhone Duo</a>
+      <a href="#ai">On-device AI</a>
       <a href="#features">Features</a>
-      <a href="#how-it-works">How it works</a>
+      <a href="#devices">Devices</a>
       <a href="#privacy">Privacy</a>
-      <a class="btn" href="https://apps.apple.com/app/id6826722530" target="_blank" rel="noopener">App Store</a>
+      <a class="btn" href="support/">Support</a>
     </nav>
   </header>
 
   <main class="familiar-main">
     <section class="hero familiar-hero" id="top">
       <div class="familiar-hero-copy">
-        <p class="eyebrow"><span>Private, on-device chat</span><span>Mac · iPhone · iPad</span></p>
+        <p class="eyebrow"><span>Private chat</span><span>iCloud sync</span><span>On-device AI</span></p>
         <h1>Keep the conversation close.</h1>
-        <p class="role">A private chat app for Apple’s on-device model.</p>
+        <p class="role">A private chat app for Mac, iPhone, iPad and iPhone Duo.</p>
         <p class="lead">Ask questions, write, plan and learn. Replies are written right on your device by Apple Intelligence, not on a server, and your chats follow you through your own iCloud.</p>
         <div class="familiar-actions">
-          <a class="btn primary" href="https://apps.apple.com/app/id6826722530" target="_blank" rel="noopener">Get it on the App Store</a>
-          <a class="btn" href="#features">Explore Familiar Chat</a>
+          <a class="btn primary" href="https://apps.apple.com/app/id6826722530" target="_blank" rel="noopener">Get it for Mac</a>
+          <a class="btn" href="#duo">See it on iPhone Duo</a>
         </div>
-        <p class="familiar-status">On the App Store for Mac, iPhone and iPad</p>
-        <p class="familiar-note">Requires a device that supports Apple Intelligence, with it turned on and its model downloaded: a Mac with Apple silicon on macOS 26, iPhone 15 Pro or later, or an iPad with A17 Pro or M1 and later on iOS or iPadOS 26.</p>
+        <p class="familiar-status">Version 1.1 · Coming soon</p>
+        <p class="familiar-note">This page shows version 1.1; version 1.0 for Mac is on the App Store now. Needs Apple Intelligence and macOS, iOS or iPadOS 26 or later.</p>
       </div>
-      <figure class="familiar-stage" aria-label="Familiar Chat window">
+      <figure class="familiar-stage">
         <div class="familiar-glow"></div>
-        <img class="familiar-hero-shot" src="../assets/shots/familiar-chat-dark-2026.jpg" alt="Familiar Chat in dark mode on Mac, answering a question about tomorrow’s weather in Paris with a link to its source" width="1440" height="932" fetchpriority="high">
+        <img class="familiar-hero-shot" src="duo-fold.webp" alt="Familiar Chat on a half-folded iPhone Duo: the chat list on the left and an answer about the Golden Gate Bridge with its photo across the fold" width="1600" height="1151" fetchpriority="high">
       </figure>
     </section>
 
-    <section class="familiar-section" id="local-ai">
-      <div class="familiar-spotlight">
+    <section class="familiar-section" id="duo">
+      <div class="familiar-duo">
         <div>
-          <p class="eyebrow">01 · On-device AI</p>
-          <h2>Think with a model that runs on your device.</h2>
-          <p>Familiar Chat talks to Apple’s Foundation Models framework directly. No hosted AI provider receives your chat, there is no server in between, and the app works without an account.</p>
+          <h2><span>01</span> Opens up with you</h2>
+          <p class="section-lead">On iPhone Duo there is room for every chat, and for the one you are in.</p>
+          <ul class="familiar-duo-points">
+            <li><strong>Chats and a conversation, side by side</strong><span>Open iPhone Duo and your chat list stays next to the answer you are reading.</span></li>
+            <li><strong>Close it and carry on</strong><span>The same chat moves to the outer screen, ready for your next question.</span></li>
+            <li><strong>Buttons by the camera</strong><span>New Chat, Text Size and Share sit at the side of the outer screen, so the conversation gets the rest.</span></li>
+          </ul>
         </div>
-        <div class="familiar-model-card">
-          <div class="familiar-model-label"><span class="familiar-model-spark">✦</span>Apple Foundation Models</div>
-          <p>Each chat keeps its own context. Try a reply again for a different answer, or start a new chat at any time.</p>
-          <small>ON YOUR MAC, IPHONE AND IPAD</small>
+        <figure class="familiar-duo-stage">
+          <img src="duo-dark.webp" alt="Familiar Chat in dark appearance on an open iPhone Duo: the chat list beside a list of coffee shops near Union Square from Apple Maps" width="1800" height="1295" loading="lazy" decoding="async">
+          <img class="is-closed" src="duo-closed.webp" alt="A restaurant bill split three ways on the outer screen of a closed iPhone Duo" width="900" height="1272" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="familiar-section" id="ai">
+      <div class="familiar-spotlight">
+        <div class="familiar-spotlight-intro">
+          <p class="eyebrow">02 · On-device AI</p>
+          <h2>Show it a picture.<br>Ask it anything.</h2>
+          <p>Familiar Chat talks to Apple’s Foundation Models directly, with no hosted AI service in between. Add a photo or a screenshot and ask what it shows or what it says: the picture is understood on your device and stays there.</p>
+        </div>
+        <div class="familiar-shots">
+          <figure class="familiar-shot is-phone">
+            <img src="iphone-picture.jpg" alt="Familiar Chat on iPhone splitting a photographed restaurant bill three ways with a 20% tip" width="640" height="1391" loading="lazy" decoding="async">
+            <figcaption>Ask about a photo<span>It never leaves your device.</span></figcaption>
+          </figure>
+          <figure class="familiar-shot">
+            <img src="mac-wikipedia.jpg" alt="Familiar Chat on Mac answering a question about the Golden Gate Bridge with a photo and a link to Wikipedia" width="1600" height="1000" loading="lazy" decoding="async">
+            <figcaption>Or let it find one<span>Answers that use the web link to their sources.</span></figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
     <section class="familiar-section" id="features">
       <div class="familiar-section-head">
-        <h2><span>02</span> Answers that can look things up</h2>
-        <p>The model can reach a few trusted sources when a question needs facts it doesn’t have.</p>
+        <h2><span>03</span> Answers that can look things up</h2>
+        <p class="section-lead">When a question needs facts the model doesn’t have, it can check a few trusted sources, or your own calendar.</p>
       </div>
       <div class="familiar-tiles">
-        <article class="familiar-tile"><div class="familiar-tile-icon">W</div><h3>Wikipedia</h3><p>Facts, short summaries and pictures, with links to the articles they came from.</p></article>
-        <article class="familiar-tile"><div class="familiar-tile-icon">☀</div><h3>Weather and time</h3><p>Today and the coming days for any place from Open-Meteo, plus the time in other cities.</p></article>
-        <article class="familiar-tile"><div class="familiar-tile-icon">€</div><h3>Numbers, exactly</h3><p>Calculations, dates, unit conversions and currencies at the European Central Bank’s daily rates.</p></article>
-        <article class="familiar-tile"><div class="familiar-tile-icon">↗</div><h3>Links you share</h3><p>Paste a web page and ask for a summary or for the part you need.</p></article>
-        <article class="familiar-tile"><div class="familiar-tile-icon">{}</div><h3>Made for reading</h3><p>Headings, lists, tables and code with syntax highlighting and a Copy button. Light or dark, at the text size you like.</p></article>
-        <article class="familiar-tile"><div class="familiar-tile-icon">⌕</div><h3>Your chats, in order</h3><p>Search, rename, share and delete chats. Titles are written for you after the first reply.</p></article>
+        <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.500-5-2-8-1.500v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500v-13C17 4 14 4.500 12 6zm0 0v13"/></svg></div><h3>Wikipedia</h3><p>Facts, short summaries and pictures, with links to the articles they came from.</p></article>
+        <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.600 5.600 7 7m10 10 1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg></div><h3>Weather</h3><p>Hour by hour and for the week, for any place or where you are, with storm and weather alerts in the US.</p></article>
+        <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></div><h3>Places nearby</h3><p>Cafés, pharmacies and shops from Apple Maps, and how long it takes to get there.</p></article>
+        <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4m8-4v4"/></svg></div><h3>Your day</h3><p>Ask what’s on tomorrow, or say “remind me to call mom at 6”. Your calendar and reminders are read on your device.</p></article>
+        <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v6M4 7h6m4 0h6M5 15l4 4m0-4-4 4m9-3.500h6m-6 3h6"/></svg></div><h3>Numbers, exactly</h3><p>Tips and bill splits, loan payments, dates, units, and currencies at the European Central Bank’s daily rates.</p></article>
+        <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></svg></div><h3>Links you share</h3><p>Paste a web page and ask for a summary or for the part you need.</p></article>
+        <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></div><h3>Say it</h3><p>Dictate a message with the microphone button. Your speech is turned into text on your device.</p></article>
+        <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M13.500 5l-3 14"/></svg></div><h3>Made for reading</h3><p>Headings, lists, tables and code with syntax highlighting and a Copy button. Light or dark, at the text size you like.</p></article>
+        <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.700-4.700"/></svg></div><h3>Chats you can find</h3><p>Search, rename, share and delete chats. Short titles are written for you.</p></article>
       </div>
+      <p class="familiar-footnote">Pictures, places, the calendar and reminders need macOS, iOS or iPadOS 27.</p>
     </section>
 
-    <section class="familiar-section" id="how-it-works">
+    <section class="familiar-section" id="devices">
       <div class="familiar-section-head">
-        <h2><span>03</span> One app, all your devices.</h2>
-        <p>Native SwiftUI apps for Mac, iPhone and iPad, sold as one App Store product.</p>
+        <h2><span>04</span> One app, all your devices</h2>
+        <p class="section-lead">Native SwiftUI apps for Mac, iPhone, iPad and iPhone Duo, as one App Store product.</p>
+      </div>
+      <div class="familiar-screens" aria-label="Familiar Chat screenshots">
+        <figure class="familiar-screen">
+          <img src="mac-welcome.jpg" alt="A new chat in Familiar Chat on Mac, with ideas such as Ask about a picture, Find a place and Check the weather" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><strong>A new chat, with ideas to start from</strong><span>Mac</span></figcaption>
+        </figure>
+        <figure class="familiar-screen">
+          <img src="ipad-places.jpg" alt="Familiar Chat on iPad listing coffee shops near Union Square in San Francisco" width="1280" height="800" loading="lazy" decoding="async">
+          <figcaption><strong>Places from Apple Maps</strong><span>iPad</span></figcaption>
+        </figure>
       </div>
       <div class="familiar-steps">
         <article class="familiar-step"><h3>Ask on any device</h3><p>The reply is written on the device you are using, by its own Apple Intelligence model.</p></article>
@@ -152,12 +249,12 @@
 
     <section class="familiar-section" id="privacy">
       <div class="familiar-privacy">
-        <div><p class="eyebrow">04 · Private by design</p><h2>Your chats stay yours.</h2><p>Familiar Chat does not send your chats to a hosted AI service or to the developer. Web lookups send only a search term, a place name, currency codes or the link you paste, and you can turn them off at any time. There is no account, no ads and no analytics.</p><p style="margin-top:14px"><a class="orig" href="privacy/">Read the privacy policy</a></p></div>
-        <div class="familiar-privacy-points"><div><span>01</span>No account or sign-in</div><div><span>02</span>No hosted AI backend</div><div><span>03</span>Chats in your private iCloud</div><div><span>04</span>Web lookups you can turn off</div></div>
+        <div><p class="eyebrow">05 · Private by design</p><h2>Your chats stay yours.</h2><p>Familiar Chat does not send your chats to a hosted AI service or to the developer. Web lookups send only the details a lookup needs, such as a search term, a place or the link you paste, and you can turn them off at any time.</p><p><a class="orig" href="privacy/">Read the privacy policy</a></p></div>
+        <div class="familiar-privacy-points"><div><span>01</span>No account, no ads, no tracking</div><div><span>02</span>No hosted AI service</div><div><span>03</span>Chats in your private iCloud</div><div><span>04</span>Web lookups you can turn off</div></div>
       </div>
     </section>
   </main>
 
-  <footer class="familiar-footer"><p class="familiar-footer-mark"><img class="familiar-mark" src="icon.svg" alt=""> Familiar Chat · Mac, iPhone and iPad · App Store.</p><p><a href="privacy/">Privacy</a> · <a href="support/">Support</a> · <a href="https://apps.apple.com/app/id6826722530" target="_blank" rel="noopener">App Store</a> · <a href="../">Back to Mike Smahin’s site</a></p></footer>
+  <footer class="familiar-footer"><p class="familiar-footer-mark"><img class="familiar-mark" src="icon.svg" alt=""> Familiar Chat for Mac, iPhone, iPad and iPhone Duo.</p><p><a href="privacy/">Privacy Policy</a> · <a href="support/">Support</a> · <a href="https://apps.apple.com/app/id6826722530" target="_blank" rel="noopener">App Store</a> · <a href="../">Back to Mike Smahin’s site</a></p><p class="familiar-credit">Golden Gate Bridge photo in the screenshots: <a href="https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg" target="_blank" rel="noopener">Frank Schulenburg</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p></footer>
 </body>
 </html>
