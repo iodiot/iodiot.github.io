@@ -28,7 +28,7 @@
       <div>
         <p class="guide-eyebrow">Live data · React / TypeScript / Three.js</p>
         <h1 id="page-title">Read the signal on a <em>living Earth.</em></h1>
-        <p class="guide-lead">A live earthquake dashboard that connects the USGS feed to a 3D globe, searchable event list, timeline, charts and KPIs—one synchronized view of seismic activity.</p>
+        <p class="guide-lead">A live earthquake dashboard that connects the USGS feed to a 3D globe, searchable event list, timeline, charts and stats—one synchronized view of seismic activity.</p>
         <ul class="guide-tags" aria-label="Technologies">
           <li>React 19</li><li>TypeScript</li><li>Three.js / R3F</li><li>zustand</li><li>USGS GeoJSON</li>
         </ul>
@@ -40,7 +40,7 @@
       <div class="guide-hero-visual">
         <div class="guide-visual-orbit" aria-hidden="true"></div>
         <figure class="guide-hero-image">
-          <img src="../assets/shots/globe-dashboard.webp" alt="Seismic Globe dashboard with a 3D Earth, earthquake markers, event list, filters, timeline and magnitude chart" width="960" height="540">
+          <img src="../assets/shots/globe-dashboard.webp" alt="Globe Dashboard with a 3D Earth, earthquake markers, event list, filters, timeline and magnitude chart" width="960" height="540">
           <figcaption class="guide-image-caption"><span>USGS REAL-TIME FEED</span><span>GLOBE + DASHBOARD</span></figcaption>
         </figure>
       </div>
@@ -76,17 +76,17 @@
                 <button class="guide-step-button" type="button" data-step="render">5 · Render</button>
               </div>
               <div class="guide-step-panel" data-panel="fetch"><h3>Start with the month feed</h3><p>On load, the app requests the public M2.5+ GeoJSON feed for the past 30 days. It needs no API key and supports browser requests from the demo.</p></div>
-              <div class="guide-step-panel" data-panel="parse" hidden><h3>Normalize once at the edge</h3><p>The parser drops malformed records, rounds magnitude to one decimal place, extracts a region, converts tsunami flags and keeps coordinates, depth, felt reports, significance and alert level in a typed event.</p></div>
+              <div class="guide-step-panel" data-panel="parse" hidden><h3>Normalize once at the edge</h3><p>The parser drops malformed records and anything that is not an earthquake, rounds magnitude to one decimal place, converts the tsunami flag and keeps coordinates, depth and place in a small typed event.</p></div>
               <div class="guide-step-panel" data-panel="merge" hidden><h3>Refresh only the recent window</h3><p>Every five minutes, a smaller 24-hour feed is fetched and merged by event ID. Newer records replace older copies; the resulting array stays sorted newest first.</p></div>
-              <div class="guide-step-panel" data-panel="select" hidden><h3>Derive views from shared state</h3><p>Range, minimum magnitude, region query, sorting, selection and playback cursor live in one Zustand store. Memoized selectors calculate the visible records and summaries.</p></div>
-              <div class="guide-step-panel" data-panel="render" hidden><h3>Update the dashboard as one system</h3><p>The globe, virtualized list, KPI cards, timeline and magnitude histogram read the same derived event set, so selecting or scrubbing does not leave a panel behind.</p></div>
+              <div class="guide-step-panel" data-panel="select" hidden><h3>Derive views from shared state</h3><p>Range, minimum magnitude, place search, sorting, selection and playback cursor live in one zustand store. Two small hooks derive the filtered and the visible events from it.</p></div>
+              <div class="guide-step-panel" data-panel="render" hidden><h3>Update the dashboard as one system</h3><p>The globe, event list, stats, timeline and magnitude histogram read the same derived event set, so selecting or scrubbing does not leave a panel behind.</p></div>
             </div>
           </div>
           <div class="guide-split" style="margin-top:17px">
             <div class="guide-panel">
               <p class="guide-panel-kicker">Resilient loading</p>
               <h3>Live feed first, labelled snapshot if needed</h3>
-              <p>If the network or USGS is unavailable, the app loads a bundled snapshot instead. The dashboard labels the data as a snapshot and shows a banner so the fallback is visible to the reader.</p>
+              <p>If the network or USGS is unavailable, the app loads a bundled snapshot instead. The header labels the data as a snapshot with its date, so the fallback is visible to the reader.</p>
             </div>
             <figure class="guide-figure">
               <svg viewBox="0 0 720 260" role="img" aria-label="Live and fallback earthquake data paths" aria-describedby="feed-desc">
@@ -115,8 +115,8 @@
           </div>
           <div class="guide-cards" style="margin-top:17px">
             <div class="guide-mini-card"><span class="icon" aria-hidden="true">ID</span><strong>Identity and time</strong><p>USGS event ID and timestamp support stable merging and newest-first ordering.</p></div>
-            <div class="guide-mini-card"><span class="icon" aria-hidden="true">⌖</span><strong>Place and depth</strong><p>Longitude, latitude, depth, place and normalized region position the event on the globe and support search.</p></div>
-            <div class="guide-mini-card"><span class="icon" aria-hidden="true">M</span><strong>Magnitude and impact</strong><p>Magnitude, significance, tsunami flag, felt reports, alert level and magnitude type power the details and summaries.</p></div>
+            <div class="guide-mini-card"><span class="icon" aria-hidden="true">⌖</span><strong>Place and depth</strong><p>Longitude, latitude, depth and place position the event on the globe and support search.</p></div>
+            <div class="guide-mini-card"><span class="icon" aria-hidden="true">M</span><strong>Magnitude and tsunami flag</strong><p>Magnitude sets marker size and colour; both values power the details and the stats.</p></div>
           </div>
         </section>
 
@@ -134,7 +134,7 @@
   "properties": {
     "mag": 2.7,
     "place": "17 km SSW of Jal, New Mexico",
-    "sig": 112, "tsunami": 0, "felt": null
+    "tsunami": 0, "type": "earthquake"
   }
 }</code></pre>
               <div class="guide-table-wrap">
@@ -143,8 +143,8 @@
                   <tbody>
                     <tr><td>coordinates</td><td>lon −103.289°, lat 31.978°, depth 5.4 km (GeoJSON order is longitude, latitude, depth)</td></tr>
                     <tr><td>mag 2.7</td><td>Rounded to one decimal place; stored as 2.7</td></tr>
-                    <tr><td>place</td><td>Kept for display and search; the final comma-separated part gives region “New Mexico”</td></tr>
-                    <tr><td>sig / tsunami / felt</td><td>112 / false / 0 — null felt reports become zero, and tsunami is true only when the source flag is 1</td></tr>
+                    <tr><td>place</td><td>Kept as is for display and search</td></tr>
+                    <tr><td>tsunami / type</td><td>false — the flag is true only when the source value is 1; rows of any type other than “earthquake”, such as quarry blasts, are skipped</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -174,21 +174,19 @@
             <div class="guide-table-wrap">
               <table class="guide-table">
                 <caption>Three events used in the worked calculation</caption>
-                <thead><tr><th>USGS ID</th><th>Place</th><th>Magnitude</th><th>Significance</th><th>Tsunami</th><th>Felt</th></tr></thead>
+                <thead><tr><th>USGS ID</th><th>Place</th><th>Magnitude</th><th>Tsunami</th></tr></thead>
                 <tbody>
-                  <tr><td>us6000u3fy</td><td>Jal, New Mexico</td><td>2.7</td><td>112</td><td>No</td><td>0</td></tr>
-                  <tr><td>us6000u3ft</td><td>South Sandwich Islands region</td><td>5.1</td><td>400</td><td>No</td><td>0</td></tr>
-                  <tr><td>us6000u3fl</td><td>Lovington, New Mexico</td><td>3.3</td><td>168</td><td>No</td><td>0</td></tr>
+                  <tr><td>us6000u3fy</td><td>Jal, New Mexico</td><td>2.7</td><td>No</td></tr>
+                  <tr><td>us6000u3ft</td><td>South Sandwich Islands region</td><td>5.1</td><td>No</td></tr>
+                  <tr><td>us6000u3fl</td><td>Lovington, New Mexico</td><td>3.3</td><td>No</td></tr>
                 </tbody>
               </table>
             </div>
             <div class="guide-cards" style="margin-top:17px">
               <div class="guide-mini-card"><span class="icon" aria-hidden="true">Σ</span><strong>Event count · 3</strong><p>One count for each event in the filtered set.</p></div>
               <div class="guide-mini-card"><span class="icon" aria-hidden="true">↑</span><strong>Strongest · M5.1</strong><p>Maximum magnitude: max(2.7, 5.1, 3.3) = 5.1.</p></div>
-              <div class="guide-mini-card"><span class="icon" aria-hidden="true">μ</span><strong>Mean · M3.70</strong><p>(2.7 + 5.1 + 3.3) ÷ 3 = 3.70.</p></div>
-              <div class="guide-mini-card"><span class="icon" aria-hidden="true">S</span><strong>Significant · 0</strong><p>Count events with USGS significance score ≥ 600; none of these three qualify.</p></div>
+              <div class="guide-mini-card"><span class="icon" aria-hidden="true">μ</span><strong>Average · M3.7</strong><p>(2.7 + 5.1 + 3.3) ÷ 3 = 3.7.</p></div>
               <div class="guide-mini-card"><span class="icon" aria-hidden="true">T</span><strong>Tsunami · 0</strong><p>Count records whose normalized tsunami flag is true.</p></div>
-              <div class="guide-mini-card"><span class="icon" aria-hidden="true">F</span><strong>Felt reports · 0</strong><p>Sum the felt-report counts; missing values were normalized to zero.</p></div>
             </div>
           </div>
 
@@ -212,7 +210,7 @@
                 <li>7 days → six-hour buckets</li>
                 <li>30 days → one-day buckets</li>
               </ul>
-              <p>The chart counts events per bucket and records each bucket’s maximum magnitude. It keeps the full filtered time window while playback moves the visible globe, list and KPI set.</p>
+              <p>The chart counts events per bucket and records each bucket’s maximum magnitude. It keeps the full filtered time window while playback moves the visible globe, list and stats.</p>
             </div>
           </div>
         </section>
@@ -220,20 +218,20 @@
         <section class="guide-section" id="state">
           <div class="guide-section-head">
             <span class="guide-section-number">03</span>
-            <div><h2>One source of truth, several synchronized views</h2><p>Each panel subscribes to the part of the dashboard state it needs. Memoized selectors prevent repeated filtering work when multiple panels read the same results.</p></div>
+            <div><h2>One source of truth, several synchronized views</h2><p>Each panel subscribes to the part of the dashboard state it needs and derives its events with the same small hooks.</p></div>
           </div>
           <figure class="guide-figure">
             <svg viewBox="0 0 900 340" role="img" aria-label="Shared earthquake state feeds five dashboard views" aria-describedby="state-desc">
-                <desc id="state-desc">A Zustand store holds the dataset and user selections. A memoized derivation pipeline filters and sorts events, then supplies the globe, event list, KPI cards, time histogram and magnitude histogram.</desc>
+                <desc id="state-desc">A Zustand store holds the dataset and user selections. Two hooks filter the events and cut them at the playback cursor, then supply the globe, event list, stats, time histogram and magnitude histogram.</desc>
               <defs><marker id="state-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#29e2e8" stroke-width="1.5"/></marker></defs>
               <rect x="32" y="118" width="174" height="94" rx="14" fill="#101b30" stroke="#a08cff" stroke-opacity=".65"/>
               <text x="72" y="157" fill="#d5ceff" font-size="15" font-family="ui-monospace,monospace">Zustand</text>
-              <text x="56" y="181" fill="#9badc4" font-size="11" font-family="ui-monospace,monospace">dataset · filters · cursor</text>
+              <text x="56" y="181" fill="#9badc4" font-size="11" font-family="ui-monospace,monospace">data · filters · cursor</text>
               <rect x="276" y="91" width="228" height="148" rx="14" fill="#10203a" stroke="#29e2e8" stroke-opacity=".62"/>
-              <text x="309" y="125" fill="#baf9f5" font-size="13" font-family="ui-monospace,monospace">Memoized selectors</text>
-              <text x="308" y="153" fill="#9badc4" font-size="11" font-family="ui-monospace,monospace">range → magnitude → query</text>
-              <text x="308" y="177" fill="#9badc4" font-size="11" font-family="ui-monospace,monospace">→ playback cursor → sorted</text>
-              <text x="308" y="205" fill="#7489a4" font-size="10" font-family="ui-monospace,monospace">derive once per input change</text>
+              <text x="309" y="125" fill="#baf9f5" font-size="13" font-family="ui-monospace,monospace">Derived hooks</text>
+              <text x="308" y="153" fill="#9badc4" font-size="11" font-family="ui-monospace,monospace">useFiltered: the filters</text>
+              <text x="308" y="177" fill="#9badc4" font-size="11" font-family="ui-monospace,monospace">useVisible: up to cursor</text>
+              <text x="308" y="205" fill="#7489a4" font-size="10" font-family="ui-monospace,monospace">useMemo in each component</text>
               <path d="M209 165h57" stroke="#29e2e8" stroke-width="2" marker-end="url(#state-arrow)"/>
               <g fill="#101b30" stroke="#3b5875">
                 <rect x="594" y="22" width="226" height="48" rx="11"/><rect x="594" y="84" width="226" height="48" rx="11"/>
@@ -242,7 +240,7 @@
               </g>
               <g fill="#e8f4ff" font-size="12" font-family="ui-monospace,monospace">
                 <text x="621" y="52">3D globe + markers</text><text x="621" y="114">Event list</text>
-                <text x="621" y="176">KPI cards</text><text x="621" y="238">Time histogram</text>
+                <text x="621" y="176">Stats</text><text x="621" y="238">Time histogram</text>
                 <text x="621" y="300">Magnitude histogram</text>
               </g>
               <path d="M505 164h45V46h35M550 108h35M550 170h35M550 232h35M550 294h35" fill="none" stroke="#29e2e8" stroke-opacity=".7" stroke-width="1.5"/>
@@ -250,7 +248,7 @@
             </svg>
             <figcaption>Filtering and playback determine one visible set. The full filtered set remains available to the timeline histogram behind the playback cursor.</figcaption>
           </figure>
-          <div class="guide-callout"><b>Small subscriptions</b><p>Components select only the state they need. Expensive derived arrays are memoized by input identity, so the same filter result can serve several panels without recomputing it for each one.</p></div>
+          <div class="guide-callout"><b>Small subscriptions</b><p>Components select only the state they need, and derived arrays are wrapped in <code>useMemo</code>. Filtering a month of events takes well under a millisecond, so each panel can simply do it itself.</p></div>
         </section>
 
         <section class="guide-section" id="globe">
@@ -305,7 +303,7 @@
         <section class="guide-section" id="time">
           <div class="guide-section-head">
             <span class="guide-section-number">05</span>
-            <div><h2>Filter the past, replay it and share a view</h2><p>Time range, magnitude, region, sorting, selection and playback are all part of the dashboard state.</p></div>
+            <div><h2>Filter the past, replay it and share a view</h2><p>Time range, magnitude, place search, sorting, selection and playback are all part of the dashboard state.</p></div>
           </div>
           <div class="guide-panel" data-range-tabs>
             <p class="guide-panel-kicker">Choose a time window</p>
@@ -321,7 +319,7 @@
             <div class="guide-panel">
               <p class="guide-panel-kicker">Timeline playback</p>
               <h3>Scrub the whole window or watch it unfold</h3>
-              <p>The time histogram doubles as a scrubber. Drag the cursor to limit the visible events to a moment in the selected window; press Play to replay the full window in 20 seconds. The globe, list, KPIs and magnitude chart follow the cursor together.</p>
+              <p>The time histogram doubles as a scrubber. Drag the cursor to limit the visible events to a moment in the selected window; press Play to replay the full window in 20 seconds. The globe, list, stats and magnitude chart follow the cursor together.</p>
               <div class="guide-timeline" aria-label="Illustrative timeline showing a movable playback cursor">
                 <span class="guide-timeline-label">START</span>
                 <div class="guide-timeline-track">
@@ -333,7 +331,7 @@
             <div class="guide-panel">
               <p class="guide-panel-kicker">Search and share</p>
               <h3>Make a dashboard view portable</h3>
-              <p>Region search is debounced and supports region suggestions; the event list can be sorted by latest or strongest. The URL stores the selected range, minimum magnitude, search query, sort and selected event, so the Share action can reproduce a useful view.</p>
+              <p>Place search filters as you type, and the event list can be sorted by latest or strongest. The URL keeps the range, minimum magnitude, search and selected event, so copying the address reproduces the view.</p>
               <pre class="guide-code"><code>?range=30d&amp;mag=4.5
 &amp;q=Japan&amp;sel=us6000…</code></pre>
             </div>
@@ -341,28 +339,28 @@
           <div class="guide-cards" style="margin-top:17px">
             <div class="guide-mini-card"><span class="icon" aria-hidden="true">R</span><strong>Three time ranges</strong><p>24 hours, seven days and thirty days set the time window used for event filtering and chart buckets.</p></div>
             <div class="guide-mini-card"><span class="icon" aria-hidden="true">M</span><strong>Magnitude threshold</strong><p>The slider sets the minimum magnitude; clicking a magnitude-chart bar can set that threshold too.</p></div>
-            <div class="guide-mini-card"><span class="icon" aria-hidden="true">Q</span><strong>Region query</strong><p>Search filters place names and regions, with chips for the most active regions in the current window.</p></div>
+            <div class="guide-mini-card"><span class="icon" aria-hidden="true">Q</span><strong>Place search</strong><p>A case-insensitive search over place names, such as Japan or Alaska.</p></div>
           </div>
         </section>
 
         <section class="guide-section" id="resilience">
           <div class="guide-section-head">
             <span class="guide-section-number">06</span>
-            <div><h2>Make the dashboard usable when the feed is not</h2><p>Data clarity, keyboard access and reduced motion are part of the interface, not afterthoughts.</p></div>
+            <div><h2>Make the dashboard usable when the feed is not</h2><p>If USGS is down, the reader still gets data, and can see how old it is.</p></div>
           </div>
           <div class="guide-cards">
             <div class="guide-mini-card"><span class="icon" aria-hidden="true">!</span><strong>Honest fallback</strong><p>A bundled offline snapshot is marked clearly when the live USGS request cannot be completed.</p></div>
-            <div class="guide-mini-card"><span class="icon" aria-hidden="true">⌨</span><strong>Keyboard support</strong><p>The event list is an accessible listbox. Arrow keys, Home, End and Page Up / Page Down move through events.</p></div>
-            <div class="guide-mini-card"><span class="icon" aria-hidden="true">◐</span><strong>Comfortable motion</strong><p>Dark and light themes are supported. Reduced-motion preferences turn off auto-rotation, marker pulses and camera flights.</p></div>
+            <div class="guide-mini-card"><span class="icon" aria-hidden="true">↻</span><strong>Quiet refresh</strong><p>The five-minute refresh skips hidden tabs, and a failed request just keeps the current data until the next try.</p></div>
+            <div class="guide-mini-card"><span class="icon" aria-hidden="true">▯</span><strong>Phones too</strong><p>On narrow screens the layout turns into one column, with the globe on top and the list below.</p></div>
           </div>
           <div class="guide-split" style="margin-top:17px">
             <div class="guide-panel">
-              <p class="guide-panel-kicker">Keyboard shortcuts</p>
+              <p class="guide-panel-kicker">Controls</p>
               <ul class="guide-list">
-                <li><code>/</code> — focus region search</li>
-                <li><code>Space</code> — play or pause the timeline</li>
-                <li><code>Esc</code> — clear the current selection</li>
-                <li><code>T</code> — change the theme</li>
+                <li>Drag to rotate the globe, scroll to zoom</li>
+                <li>Click a marker or a list row to select an event</li>
+                <li>Drag on the timeline to go back in time</li>
+                <li>Click a magnitude bar to set the minimum</li>
               </ul>
             </div>
             <div class="guide-panel">
@@ -377,9 +375,9 @@
           </div>
           <div class="guide-sources" style="margin-top:24px" aria-label="Project resources">
             <a href="https://github.com/iodiot/globe-dashboard/blob/main/src/data/usgs.ts" target="_blank" rel="noopener">Feed parser + fallback ↗</a>
-            <a href="https://github.com/iodiot/globe-dashboard/blob/main/src/data/filters.ts" target="_blank" rel="noopener">Filter + KPI calculations ↗</a>
-            <a href="https://github.com/iodiot/globe-dashboard/blob/main/src/state/selectors.ts" target="_blank" rel="noopener">Memoized selectors ↗</a>
-            <a href="https://github.com/iodiot/globe-dashboard/blob/main/src/components/globe/Markers.tsx" target="_blank" rel="noopener">Instanced markers ↗</a>
+            <a href="https://github.com/iodiot/globe-dashboard/blob/main/src/data/quakes.ts" target="_blank" rel="noopener">Filters + stats ↗</a>
+            <a href="https://github.com/iodiot/globe-dashboard/blob/main/src/state/store.ts" target="_blank" rel="noopener">Store + derived hooks ↗</a>
+            <a href="https://github.com/iodiot/globe-dashboard/blob/main/src/globe/Markers.tsx" target="_blank" rel="noopener">Instanced markers ↗</a>
             <a href="https://github.com/iodiot/globe-dashboard/blob/main/README.md" target="_blank" rel="noopener">Project notes ↗</a>
           </div>
         </section>
