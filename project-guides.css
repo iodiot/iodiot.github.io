@@ -29,6 +29,9 @@ body.guide::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:no
 .progress-track{position:fixed;z-index:50;inset:0 0 auto;height:3px;background:rgba(255,255,255,.04)}
 .progress-track i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--guide-accent),var(--guide-purple));box-shadow:0 0 14px rgba(41,226,232,.55)}
 .guide-topbar{position:sticky;z-index:40;top:0;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:68px;padding:12px clamp(18px,4vw,56px);border-bottom:1px solid rgba(136,170,222,.13);background:rgba(7,11,21,.82);backdrop-filter:blur(16px)}
+/* On phones the header scrolls away with the page. In-app browsers such as Telegram's draw the page
+   under their own bar, and a sticky header hung below it with the text showing above. */
+@media (max-width:640px){html{scroll-padding-top:20px}.guide-topbar{position:static}}
 .guide-brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:720;letter-spacing:.01em;white-space:nowrap}
 .guide-brand-mark{display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(41,226,232,.3);border-radius:10px;background:rgba(41,226,232,.08);color:var(--guide-accent);font:700 12px var(--guide-mono)}
 .guide-brand span:last-child{color:var(--guide-muted);font-weight:500}
