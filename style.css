@@ -14,6 +14,9 @@ img{display:block;max-width:100%;height:auto}
              radial-gradient(700px 500px at -10% 10%,rgba(124,245,212,.10),transparent 60%)}
 .nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:16px;
   padding:14px clamp(20px,5vw,56px);background:rgba(11,13,18,.72);backdrop-filter:blur(12px);border-bottom:1px solid rgba(35,40,56,.6)}
+/* On phones the header scrolls away with the page. In-app browsers such as Telegram's draw the page
+   under their own bar, and a sticky header hung below it with the text showing above. */
+@media (max-width:640px){html{scroll-padding-top:20px}.nav{position:static}}
 .brand{font-weight:700;text-decoration:none;letter-spacing:.2px}
 .nav nav{display:flex;gap:22px;flex-wrap:wrap}
 .nav nav a{color:var(--muted);text-decoration:none;font-size:14px}
