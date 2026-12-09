@@ -9,7 +9,7 @@
 <meta property="og:description" content="15+ years in frontend engineering, real-time applications and 3D for the web. TypeScript, React, Three.js, WebGL/WebGPU.">
 <meta name="theme-color" content="#0b0d12">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0d12'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='30' fill='%237cf5d4'>MS</text></svg>">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 <style>
   .hero-identity{display:flex;align-items:center;gap:clamp(12px,1.67vw,24px)}
   .hero-avatar-wrap{position:relative;width:clamp(68px,20vw,104px);height:clamp(68px,20vw,104px);flex:0 0 auto;isolation:isolate}
@@ -340,15 +340,23 @@
     <p class="section-lead">A step-by-step series on 3D for the web, written for frontend developers.</p>
     <div class="grid">
       <article class="card wide">
-        <a class="media" href="https://iodiot.github.io/3d-tutorial/part-7-performance/" aria-label="Open Part 7 of the Three.js from Scratch tutorial"><img src="assets/shots/threejs-tutorial-part-7.webp" alt="Part 7 stress test: a field of 5,000 colourful little shapes stretching to the horizon, drawn in just a handful of draw calls with InstancedMesh in Three.js" loading="lazy" width="960" height="600"></a>
+        <a class="media series" href="https://iodiot.github.io/3d-tutorial/part-1-first-scene/" aria-label="Open Part 1: Your First Scene"><img src="assets/shots/threejs-tutorial.webp" alt="Three.js from Scratch cover: a lit brick cube on a tiled floor, with a tray of material spheres" loading="lazy" width="1200" height="630"></a>
         <div class="body">
-          <h3>Three.js from Scratch <small>2026 · parts 1–7 of 8</small></h3>
-          <p>From a first lit cube to shaders and WebGPU, with diagrams, real screenshots and a live demo in every part. The early parts take you from your first scene to your own shaders and on to TSL. The new Part 7 is all about speed: squeeze thousands of objects into a few draw calls with InstancedMesh and BatchedMesh, add LOD and culling, clean up after yourself, and only render when something actually changes.</p>
-          <ul class="tags"><li>Three.js</li><li>WebGPU</li><li>TSL</li><li>Performance</li><li>Tutorial</li></ul>
+          <h3>Three.js from Scratch <small>2026 · 8 parts</small></h3>
+          <p>The series is complete in eight parts, from a first lit cube to shaders, WebGPU and physics. Diagrams, screenshots and a live demo in every part.</p>
+          <ul class="tags"><li>Three.js</li><li>WebGL</li><li>WebGPU</li><li>Tutorial</li></ul>
+          <ol class="series-parts">
+            <li><a href="https://iodiot.github.io/3d-tutorial/part-1-first-scene/" title="Your First Scene" aria-label="Part 1: Your First Scene">1</a></li>
+            <li><a href="https://iodiot.github.io/3d-tutorial/part-2-geometry-materials-textures/" title="Geometry, Materials and Textures" aria-label="Part 2: Geometry, Materials and Textures">2</a></li>
+            <li><a href="https://iodiot.github.io/3d-tutorial/part-3-models-shadows-environment/" title="Models, Light and Shadows" aria-label="Part 3: Models, Light and Shadows">3</a></li>
+            <li><a href="https://iodiot.github.io/3d-tutorial/part-4-shaders/" title="Your First Shaders" aria-label="Part 4: Your First Shaders">4</a></li>
+            <li><a href="https://iodiot.github.io/3d-tutorial/part-5-webgpu-tsl/" title="WebGPU and TSL" aria-label="Part 5: WebGPU and TSL">5</a></li>
+            <li><a href="https://iodiot.github.io/3d-tutorial/part-6-post-processing/" title="Post-Processing and Bloom" aria-label="Part 6: Post-Processing and Bloom">6</a></li>
+            <li><a href="https://iodiot.github.io/3d-tutorial/part-7-performance/" title="Faster Frames" aria-label="Part 7: Faster Frames">7</a></li>
+            <li><a href="https://iodiot.github.io/3d-tutorial/part-8-interaction-physics/" title="Grab, Throw, Collide" aria-label="Part 8: Grab, Throw, Collide">8</a></li>
+          </ol>
           <div class="actions">
-            <a class="btn" href="https://iodiot.github.io/3d-tutorial/part-1-first-scene/">Part 1</a>
-            <a class="btn primary" href="https://iodiot.github.io/3d-tutorial/part-7-performance/">Part 7</a>
-            <a class="btn" href="https://iodiot.github.io/3d-tutorial/demos/part-7/" target="_blank" rel="noopener">Live demo</a>
+            <a class="btn primary" href="https://iodiot.github.io/3d-tutorial/part-1-first-scene/">Part 1</a>
             <a class="btn" href="https://iodiot.github.io/3d-tutorial/">All parts</a>
           </div>
         </div>
@@ -413,6 +421,8 @@
     <p class="section-lead">Tutorials on 3D for the web, and posts on math, physics and programming.</p>
     <h3 class="writing-sub"><a class="pt" href="https://iodiot.github.io/3d-tutorial/">Three.js tutorials</a> <small>new · Three.js, WebGL &amp; WebGPU · <a class="orig" href="https://iodiot.github.io/3d-tutorial/">all parts →</a></small></h3>
     <ul class="posts tutorials">
+      <li class="post"><a class="pt" href="https://iodiot.github.io/3d-tutorial/part-8-interaction-physics/">Three.js from Scratch, Part 8: Grab, Throw, Collide</a>
+        <span class="pm"><time datetime="2026-12-08">Dec 2026</time><span class="topic tut">tutorial</span><a class="orig" href="https://iodiot.github.io/3d-tutorial/demos/part-8/" target="_blank" rel="noopener">live demo</a></span></li>
       <li class="post"><a class="pt" href="https://iodiot.github.io/3d-tutorial/part-7-performance/">Three.js from Scratch, Part 7: Faster Frames</a>
         <span class="pm"><time datetime="2026-11-04">Nov 2026</time><span class="topic tut">tutorial</span><a class="orig" href="https://iodiot.github.io/3d-tutorial/demos/part-7/" target="_blank" rel="noopener">live demo</a></span></li>
       <li class="post"><a class="pt" href="https://iodiot.github.io/3d-tutorial/part-6-post-processing/">Three.js from Scratch, Part 6: Post-Processing and Bloom</a>
