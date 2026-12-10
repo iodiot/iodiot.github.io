@@ -1,0 +1,69 @@
+:root{
+  --land:#F3E6CF;--sheet:#FDF8EE;--ink:#2B2D5C;--text:#4A2E22;--muted:#8A6A5A;
+  --sun:#FFC53D;--shade:#5B7BF0;--court:#3D8CC4;--terracotta:#E3A27C;--park:#B8C99A;--sea:#8FC1D2;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--land);color:var(--text);font:17px/1.55 var(--serif)}
+a{color:var(--ink)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;color:var(--text)}
+.brand img{width:36px;height:36px;border-radius:9px;box-shadow:0 1px 3px rgba(74,46,34,.25)}
+header.top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+header.top nav a{text-decoration:none;color:var(--text)}
+header.top nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:40px 0 64px}
+.hero h1{font-size:clamp(38px,5.4vw,60px);line-height:1.05;letter-spacing:-.02em;margin:0 0 18px}
+.hero .lead{font-size:20px;color:var(--text);margin:0 0 22px;max-width:520px}
+.eyebrow{font-style:italic;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-size:13px;margin:0 0 14px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--sheet);border-radius:999px;padding:11px 20px;font-weight:700;text-decoration:none;font-size:16px}
+.pill.soft{background:var(--sheet);color:var(--text);box-shadow:0 1px 4px rgba(74,46,34,.15)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{color:var(--muted);font-size:14px;margin:14px 0 0}
+.phone{border-radius:38px;overflow:hidden;box-shadow:0 24px 50px rgba(43,45,92,.25),0 0 0 9px #1d1e33;max-width:330px;margin:0 auto;background:#1d1e33}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.phones .phone:last-child{margin-top:56px}
+section{padding:56px 0;border-top:1px solid rgba(74,46,34,.12)}
+section h2{font-size:clamp(28px,3.6vw,40px);margin:0 0 10px;letter-spacing:-.01em}
+section .sub{color:var(--muted);margin:0 0 30px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--sheet);border-radius:22px;padding:22px 22px 20px;box-shadow:0 1px 4px rgba(74,46,34,.08)}
+.card h3{margin:12px 0 6px;font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:#fff;background:var(--ink)}
+.dot.sun{background:var(--sun);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.dot.shade{background:var(--shade)}
+.dot.court{background:var(--court)}
+.dot.wind{background:#1F7A99}
+.dot.terra{background:var(--terracotta);color:var(--ink)}
+.dot.park{background:var(--park);color:var(--ink)}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.legend{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.legend li{display:flex;gap:12px;align-items:center}
+.legend span.sw{flex:0 0 22px;height:22px;border-radius:6px}
+.privacy{background:var(--ink);color:var(--sheet);border-radius:28px;padding:40px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px}
+.privacy h2{color:var(--sheet)}
+.privacy p{color:#d9d6ee;margin:0}
+.privacy ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px}
+.privacy li::before{content:"● ";color:var(--sun)}
+.privacy a{color:var(--sun)}
+footer{padding:34px 0 50px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+.doc{max-width:760px;padding:30px 0 60px}
+.doc h1{font-size:clamp(36px,5vw,52px);margin:10px 0 6px}
+.doc h2{font-size:22px;margin:32px 0 8px}
+.doc p,.doc li{color:var(--text)}
+.doc .updated{color:var(--muted);font-size:14px;font-style:italic}
+@media (max-width:820px){
+  .hero,.split,.privacy{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr}
+  header.top nav{display:none}
+  .phones .phone:last-child{margin-top:28px}
+}
+@media (max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .privacy{padding:28px}
+}
