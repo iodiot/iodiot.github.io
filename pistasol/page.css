@@ -40,7 +40,7 @@ section .sub{color:var(--muted);margin:0 0 30px;max-width:640px}
 .dot.wind{background:#1F7A99}
 .dot.terra{background:var(--terracotta);color:var(--ink)}
 .dot.park{background:var(--park);color:var(--ink)}
-.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
 .legend{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
 .legend li{display:flex;gap:12px;align-items:center}
 .legend span.sw{flex:0 0 22px;height:22px;border-radius:6px}
