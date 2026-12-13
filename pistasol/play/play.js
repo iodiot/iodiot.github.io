@@ -11,7 +11,7 @@
   let code = 0n
   for (const letter of asked) code = code * 62n + BigInt(digits.indexOf(letter))
   const take = bits => { const low = code & (1n << bits) - 1n; code >>= bits; return Number(low) }
-  const minutes = take(23n), court = take(29n), city = {"1344": "barcelona", "3797": "kyiv", "1980": "madrid", "335": "marbella", "958": "porto", "3549": "valencia"}[code]
+  const minutes = take(23n), court = take(29n), city = {"1344": "barcelona", "3797": "kyiv", "1980": "madrid", "1053": "malaga", "335": "marbella", "958": "porto", "3549": "valencia"}[code]
   if (!city) return
   const at = id => document.getElementById(id)
 
