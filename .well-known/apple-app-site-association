@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "4JQ8X9VKSU.io.github.iodiot.pistasol"
+        ],
+        "components": [
+          {
+            "/": "/pistasol/play/*"
+          }
+        ]
+      }
+    ]
+  }
+}
