@@ -1,0 +1,11 @@
+.play{max-width:620px;margin:0 auto;padding:22px 22px 0}
+.play h1{font-size:clamp(42px,11vw,64px);line-height:1.05;letter-spacing:-.02em;color:var(--ink);margin:34px 0 14px}
+.play .club{font-size:25px;font-weight:700;line-height:1.25;margin:0}
+.play .address{color:var(--muted);font-size:16px;margin:4px 0 0}
+.play .when{display:inline-block;background:var(--ink);color:var(--sheet);border-radius:999px;padding:9px 18px;font-weight:700;margin:16px 0 0}
+.play .actions{margin:26px 0 0}
+.play .store{background:var(--terracotta);color:var(--ink)}
+.play .store:hover{background:#eab393}
+.play [hidden]{display:none}
+/* of the preview picture only the app: the words are on the page already */
+.shot{width:min(100% - 44px,330px);height:auto;aspect-ratio:56/63;object-fit:cover;object-position:right;margin:22px auto 48px}
