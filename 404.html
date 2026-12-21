@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Not found</title>
-  <script>if (location.pathname.startsWith('/pistasol/play/')) location.replace('/pistasol/play/' + location.search)</script>
+  <script>const play = location.pathname.match('^(/pistasol)?/play/(?=.)'); if (play) location.replace(play[0] + location.search)</script>
   <style>body{font-family:Georgia,serif;max-width:560px;margin:80px auto;padding:0 22px;color:#2B2D5C}</style>
 </head>
 <body><h1>Not found</h1><p>There is nothing at this address. <a href="/">iodiot.github.io</a></p></body>
