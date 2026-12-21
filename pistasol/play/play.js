@@ -11,7 +11,7 @@
   let code = 0n
   for (const letter of asked) code = code * 62n + BigInt(digits.indexOf(letter))
   const take = bits => { const low = code & (1n << bits) - 1n; code >>= bits; return Number(low) }
-  const minutes = take(23n), court = take(29n), city = {"2324": "alicante", "1344": "barcelona", "1946": "canarias", "1197": "granada", "3765": "krakow", "3797": "kyiv", "2075": "lisboa", "1980": "madrid", "1053": "malaga", "3421": "mallorca", "335": "marbella", "1443": "milano", "3751": "murcia", "958": "porto", "2455": "roma", "568": "sevilla", "3549": "valencia", "2863": "warszawa"}[code]
+  const minutes = take(23n), court = take(29n), city = {"2324": "alicante", "1344": "barcelona", "1946": "canarias", "1197": "granada", "3765": "krakow", "3797": "kyiv", "2075": "lisboa", "1980": "madrid", "1053": "malaga", "3421": "mallorca", "335": "marbella", "778": "miami", "1443": "milano", "3751": "murcia", "958": "porto", "2455": "roma", "568": "sevilla", "3549": "valencia", "2863": "warszawa"}[code]
   if (!city) return
   const at = id => document.getElementById(id)
 
@@ -27,7 +27,7 @@
   at('club').textContent = words.court
   at('game').hidden = false
   try {
-    const known = await (await fetch('/pistasol/play/' + city + '.json?v=2026122040')).json()
+    const known = await (await fetch('/pistasol/play/' + city + '.json?v=2026122123')).json()
     const club = known.clubs[known.courts[court]]
     if (!club) return
     const [title, address, lat, lon] = club
