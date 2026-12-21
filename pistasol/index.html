@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pista Sol — Sun and shade on padel courts</title>
-  <meta name="description" content="A free iPhone app that shows which padel courts in Barcelona, Madrid, Rome, Milan, Lisbon, Seville, the Canary Islands, Mallorca, Granada, València, Murcia, Málaga, Alicante, Porto, Marbella, Warsaw, Kraków and Kyiv are in the sun or in the shade at any hour, which end gets the sun in the eyes, the weather and wind, and what each club has.">
+  <meta name="description" content="A free iPhone app that shows which padel courts in Barcelona, Madrid, Rome, Milan, Lisbon, Seville, the Canary Islands, Mallorca, Granada, València, Murcia, Málaga, Alicante, Porto, Marbella, Warsaw, Kraków and Kyiv are in the sun or in the shade at any hour, which end gets the sun in the eyes, the weather and wind, and what each club has. With a widget for a favourite club.">
   <link rel="canonical" href="https://iodiot.github.io/pistasol/">
   <meta name="theme-color" content="#F3E6CF">
   <meta name="apple-itunes-app" content="app-id=6845448587">
@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="app-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="app-icon.png">
-  <link rel="stylesheet" href="page.css?v=4">
+  <link rel="stylesheet" href="page.css?v=5">
 </head>
 <body>
   <div class="wrap">
@@ -25,6 +25,7 @@
       <a class="brand" href="./"><img src="app-icon.png" alt="" width="36" height="36">Pista Sol</a>
       <nav aria-label="Page sections">
         <a href="#features">Features</a>
+        <a href="#widget">The widget</a>
         <a href="#map">The map</a>
         <a href="#privacy">Privacy</a>
         <a href="support/">Support</a>
@@ -36,12 +37,12 @@
         <div>
           <p class="eyebrow">Free iPhone app · Padel</p>
           <h1>Find the padel court that’s in the shade.</h1>
-          <p class="lead">Pista Sol shows the padel courts of Barcelona, Madrid, Rome, Milan, Lisbon, Seville, the Canary Islands, Mallorca, Granada, València, Murcia, Málaga, Alicante, Porto, Marbella, Warsaw, Kraków and Kyiv on a warm Mediterranean map. Pick a court and a time, and see where the shadows of nearby buildings and trees fall, which end gets the sun in the eyes, and how the wind crosses the court.</p>
+          <p class="lead">Pista Sol shows the padel courts of eighteen cities, from Barcelona and Madrid to Rome, Warsaw and Kyiv, on a warm Mediterranean map. Pick a court and a time, and see where the shadows of nearby buildings and trees fall, which end gets the sun in the eyes, and how the wind crosses the court.</p>
           <div class="actions">
             <a class="pill store" href="https://apps.apple.com/app/id6845448587">Get it on the App Store</a>
             <a class="pill soft" href="support/">Support</a>
           </div>
-          <p class="note">Free, for iPhone. In English, Spanish, Catalan, Italian, Portuguese and Ukrainian. No account, no ads.</p>
+          <p class="note">Free, for iPhone and iPhone Duo. In English, Spanish, Catalan, Italian, Brazilian Portuguese, Polish and Ukrainian. No account, no ads.</p>
         </div>
         <div class="phones">
           <div class="phone"><img src="card.jpg?v=8" alt="Pista Sol showing court 7 of Club Padel Artós in Barcelona at 18:30: a ring round the court with the sun on it, the court partly in the shade and all of it from 19:30, wind 11 km/h" width="552" height="1200"></div>
@@ -55,13 +56,32 @@
         <div class="grid">
           <div class="card"><div class="dot sun">☀</div><h3>Sun or shade, by the hour</h3><p>Drag the slider through the day or pick another date. Shadows move with it, right on the court, and a ring round it shows where the sun is and when it reaches the court.</p></div>
           <div class="card"><div class="dot court">≡</div><h3>Where to play</h3><p>Pull the card up for the clubs near you at that hour: how many courts are in the sun, in the shade or under a roof, how far they are and until when they are open.</p></div>
-          <div class="card"><div class="dot terra">★</div><h3>Your clubs and your friends</h3><p>Star a club and it comes first. Invite friends with a picture of the court, the day, the hour and the sun; the link opens the app right there.</p></div>
+          <div class="card"><div class="dot terra">★</div><h3>Your clubs and your friends</h3><p>Star a club and it comes first. Invite friends with a picture of the court, the day, the hour and the sun; the link names the club in the chat and opens the app right there.</p></div>
           <div class="card"><div class="dot terra">A</div><h3>Sun in the eyes</h3><p>See which end, A or B, faces a low sun and until when — useful for late-afternoon games.</p></div>
           <div class="card"><div class="dot wind">➚</div><h3>Wind across the court</h3><p>An arrow on the court’s diagram shows where the wind blows and how strong, so you know which way lobs will drift.</p></div>
           <div class="card"><div class="dot court">°</div><h3>Weather and warnings</h3><p>Rain, snow and thick cloud turn every open court to shade. Temperature, gusts, UV and heat for the hour and, after rain, by about what hour the court should be dry.</p></div>
-          <div class="card"><div class="dot">☕</div><h3>What the club has</h3><p>Café, changing rooms, lockers, racket rental and parking from the club’s own website; metro, buses, shared bikes and cafés nearby. Directions, website and phone in one tap.</p></div>
+          <div class="card"><div class="dot">☕</div><h3>What the club has</h3><p>Café, restaurant, padel shop, gym, pool, changing rooms, lockers, racket rental and parking, as the club’s own website says; metro, buses, shared bikes and cafés nearby. Directions, website and phone in one tap.</p></div>
           <div class="card"><div class="dot sun">●</div><h3>How a court plays</h3><p>Too much sand, a low bounce, puddles after rain: see what players say about a court, and add your own word. No names.</p></div>
           <div class="card"><div class="dot wind">✓</div><h3>Right, and getting better</h3><p>Something wrong? Tap the wrench and send the right numbers, hours or roofs for the whole club at once.</p></div>
+        </div>
+      </section>
+
+      <section id="widget">
+        <div class="split widget">
+          <div>
+            <h2>Your club on the Home Screen.</h2>
+            <p class="sub">Star a club and add the Pista Sol widget: it says whether the courts are in the sun or in the shade now, and when that changes.</p>
+            <ul class="ticks">
+              <li>In the wide one, a strip of the next twelve hours: yellow for sun, blue for shade</li>
+              <li>The weather at the club; under rain or thick cloud, no court is in the sun</li>
+              <li>A small one for the Lock Screen</li>
+              <li>Tap it and the app opens on the club</li>
+            </ul>
+          </div>
+          <div class="widgets">
+            <img src="widget-medium.png" alt="The wide widget: Club Padel Artós, 22 degrees, in the sun, shade from 18:30, and a strip of hours from 10 to 21, yellow until the evening and then blue" width="960" height="450" loading="lazy">
+            <img src="widget-small.png" alt="The small widget: Club Padel Artós, in the sun, shade from 18:30, 22 degrees" width="460" height="461" loading="lazy">
+          </div>
         </div>
       </section>
 
@@ -73,7 +93,14 @@
           </div>
           <div>
             <h2>A map made for the sun.</h2>
-            <p class="sub">Cities drawn in warm colours, with the courts as the heroes: over 9,800 of them in Barcelona, Madrid, Rome, Milan, Lisbon, Seville, the Canary Islands, Mallorca, Granada, València, Murcia, Málaga, Alicante, Porto, Marbella, Warsaw, Kraków, Kyiv and the towns around each, with more cities to come.</p>
+            <p class="sub">Cities drawn in warm colours, with the courts as the heroes: over 9,800 of them in eighteen cities and the towns around each, with more to come.</p>
+            <dl class="cities">
+              <dt>Spain</dt><dd>Barcelona, Madrid, Seville, València, Málaga, Alicante, Murcia, Granada, Marbella, Mallorca and the Canary Islands</dd>
+              <dt>Portugal</dt><dd>Lisbon and Porto</dd>
+              <dt>Italy</dt><dd>Rome and Milan</dd>
+              <dt>Poland</dt><dd>Warsaw and Kraków</dd>
+              <dt>Ukraine</dt><dd>Kyiv</dd>
+            </dl>
             <ul class="legend">
               <li><span class="sw" style="background:var(--sun)"></span>Court in the sun at the chosen time</li>
               <li><span class="sw" style="background:var(--shade)"></span>Court in the shade of buildings, trees or clouds</li>

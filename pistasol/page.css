@@ -44,6 +44,15 @@ section .sub{color:var(--muted);margin:0 0 30px;max-width:640px}
 .legend{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
 .legend li{display:flex;gap:12px;align-items:center}
 .legend span.sw{flex:0 0 22px;height:22px;border-radius:6px}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.ticks li{display:flex;gap:12px}
+.ticks li::before{content:"●";color:var(--sun);-webkit-text-stroke:1px var(--ink);flex:0 0 auto}
+.widgets{display:grid;gap:22px;justify-items:start}
+.widgets img{filter:drop-shadow(0 12px 22px rgba(43,45,92,.2))}
+.widgets img:last-child{width:47.9%;justify-self:end}
+.cities{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0 0 24px;font-size:16px}
+.cities dt{font-weight:700}
+.cities dd{margin:0}
 .privacy{background:var(--ink);color:var(--sheet);border-radius:28px;padding:40px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px}
 .privacy h2{color:var(--sheet)}
 .privacy p{color:#d9d6ee;margin:0}
