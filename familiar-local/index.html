@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Familiar Chat — Private, on-device chat for Mac, iPhone, iPad and iPhone Duo</title>
-  <meta name="description" content="A private chat app for Apple's on-device model on Mac, iPhone, iPad and iPhone Duo. Ask about photos, places and the weather, with chats synced through your own iCloud, no account and no tracking.">
+  <meta name="description" content="A private chat app for Apple's on-device model on Mac, iPhone, iPad and iPhone Duo. Ask about documents, photos, places and the weather, with chats synced through your own iCloud, no account and no tracking.">
   <link rel="canonical" href="https://iodiot.github.io/familiar-local/">
   <meta name="theme-color" content="#0b0d12">
   <meta property="og:type" content="website">
@@ -68,6 +68,12 @@
     .familiar-tile h3{margin:0 0 8px;font-size:17px;letter-spacing:-.02em}
     .familiar-tile p{margin:0;color:var(--muted);font-size:14px}
     .familiar-footnote{margin:18px 0 0;color:var(--dim);font-size:13px}
+    .familiar-spotlight .familiar-tiles{margin-top:4px}
+    .familiar-tile.is-wide{grid-column:span 2}
+    .familiar-app-icons{display:grid;grid-template-columns:repeat(7,minmax(0,44px));gap:10px;margin:18px 0 0;padding:0;list-style:none}
+    .familiar-app-icons img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:23%;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 6px 14px rgba(0,0,0,.3)}
+    .familiar-spotlight .familiar-free{margin:18px 0 0;padding:14px 16px;border:1px solid #38324f;border-radius:12px;background:rgba(143,121,255,.06);color:#d8d2ea!important;font-size:14px}
+    .familiar-free strong{color:#fff;font-weight:600}
     .familiar-screens{display:grid;grid-template-columns:1fr 1fr;gap:20px}
     .familiar-screen{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#171b24,#10131a);box-shadow:0 24px 55px rgba(0,0,0,.22)}
     .familiar-screen img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;background:#f4f4f8}
@@ -99,6 +105,7 @@
       .familiar-hero h1{font-size:clamp(44px,8vw,68px)}
       .familiar-hero .lead{max-width:640px}
       .familiar-tiles{grid-template-columns:1fr 1fr}
+      .familiar-tiles.is-three .familiar-tile:last-child{grid-column:1/-1;min-height:0}
       .familiar-privacy,.familiar-duo{grid-template-columns:minmax(0,1fr)}
       .familiar-duo{gap:34px}
     }
@@ -123,6 +130,8 @@
       .familiar-tiles{grid-template-columns:minmax(0,1fr);gap:12px}
       .familiar-tile{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:14px;min-height:0;padding:18px}
       .familiar-tile-icon{grid-row:1/3;margin:0}.familiar-tile h3{margin-bottom:5px}
+      .familiar-tile.is-wide{grid-column:auto}.familiar-tile.is-wide .familiar-app-icons{grid-column:1/-1}
+      .familiar-app-icons{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:14px}
       /* The screenshots swipe sideways, each wide enough to read. */
       .familiar-screens{display:flex;gap:12px;margin:0 -20px;padding:0 20px 12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none}
       .familiar-screens::-webkit-scrollbar{display:none}
@@ -141,8 +150,10 @@
     <nav aria-label="Main navigation">
       <a href="#duo">iPhone Duo</a>
       <a href="#ai">On-device AI</a>
+      <a href="#documents">Documents</a>
       <a href="#features">Features</a>
       <a href="#devices">Devices</a>
+      <a href="#pro">Pro</a>
       <a href="#privacy">Privacy</a>
       <a class="btn" href="support/">Support</a>
     </nav>
@@ -154,13 +165,13 @@
         <p class="eyebrow"><span>Private chat</span><span>iCloud sync</span><span>On-device AI</span></p>
         <h1>Keep the conversation close.</h1>
         <p class="role">A private chat app for Mac, iPhone, iPad and iPhone Duo.</p>
-        <p class="lead">Ask questions, write, plan and learn. Replies are written right on your device by Apple Intelligence, not on a server, and your chats follow you through your own iCloud.</p>
+        <p class="lead">Ask questions, write, plan and learn. Replies are written right on your device by Apple Intelligence, and your chats follow you through your own iCloud.</p>
         <div class="familiar-actions">
           <a class="btn primary" href="https://apps.apple.com/app/id6826722530" target="_blank" rel="noopener">Get it for Mac</a>
           <a class="btn" href="#duo">See it on iPhone Duo</a>
         </div>
         <p class="familiar-status">Version 1.1 · Coming soon</p>
-        <p class="familiar-note">This page shows version 1.1; version 1.0 for Mac is on the App Store now. Needs Apple Intelligence and macOS, iOS or iPadOS 26 or later.</p>
+        <p class="familiar-note">This page shows version 1.1; version 1.0 for Mac is on the App Store now. Version 1.1 needs Apple Intelligence and macOS, iOS or iPadOS 27 or later.</p>
       </div>
       <figure class="familiar-stage">
         <div class="familiar-glow"></div>
@@ -206,29 +217,44 @@
       </div>
     </section>
 
+    <section class="familiar-section" id="documents">
+      <div class="familiar-section-head">
+        <h2><span>03</span> Long documents, long chats</h2>
+        <p class="section-lead">Ask about a PDF or a text file. For the long ones there is Apple’s larger model, off until you turn it on.</p>
+      </div>
+      <div class="familiar-tiles is-three">
+        <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><h3>Documents</h3><p>Add a PDF or a text file and ask about it, or send it with no words for a summary. Its text is read on your device.</p></article>
+        <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.960A5.500 5.500 0 0 1 17 8.500a4.500 4.500 0 0 1 .5 9.500z"/></svg></div><h3>Private Cloud Compute, if you want it</h3><p>Optional and off by default. Apple’s larger model has about four times the room, for long documents and long chats. Apple says your data is used only to answer you and isn’t stored.</p></article>
+        <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/></svg></div><h3>Some things never leave</h3><p>Chats with pictures, contacts or Health data are always answered on your device, even with Private Cloud Compute on.</p></article>
+      </div>
+    </section>
+
     <section class="familiar-section" id="features">
       <div class="familiar-section-head">
-        <h2><span>03</span> Answers that can look things up</h2>
+        <h2><span>04</span> Answers that can look things up</h2>
         <p class="section-lead">When a question needs facts the model doesn’t have, it can check a few trusted sources, or your own calendar.</p>
       </div>
       <div class="familiar-tiles">
         <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.500-5-2-8-1.500v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500v-13C17 4 14 4.500 12 6zm0 0v13"/></svg></div><h3>Wikipedia</h3><p>Facts, short summaries and pictures, with links to the articles they came from.</p></article>
         <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.600 5.600 7 7m10 10 1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg></div><h3>Weather</h3><p>Hour by hour and for the week, for any place or where you are, with storm and weather alerts in the US.</p></article>
+        <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.500 3.800 5.500 3.800 9s-1.300 6.500-3.800 9c-2.500-2.500-3.800-5.500-3.800-9S9.500 5.500 12 3z"/></svg></div><h3>Countries</h3><p>Population, area, economy, languages, currency and the highest point, from the World Bank and Wikidata.</p></article>
+        <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7.500c-1.500-1-5-1.500-6.500 1.500S5 16 7.500 19c1.500 1.800 3 1.500 4.500 1 1.500.500 3 .800 4.500-1 2.500-3 3.500-7 2-10S13.500 6.500 12 7.500z"/><path d="M12 7.500c0-2 1-3.500 3-4.500"/></svg></div><h3>Food and books</h3><p>Calories and nutrients of foods from Open Food Facts, and books by title, subject or author from Open Library.</p></article>
         <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></div><h3>Places nearby</h3><p>Cafés, pharmacies and shops from Apple Maps, and how long it takes to get there.</p></article>
         <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4m8-4v4"/></svg></div><h3>Your day</h3><p>Ask what’s on tomorrow, or say “remind me to call mom at 6”. Your calendar and reminders are read on your device.</p></article>
         <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v6M4 7h6m4 0h6M5 15l4 4m0-4-4 4m9-3.500h6m-6 3h6"/></svg></div><h3>Numbers, exactly</h3><p>Tips and bill splits, loan payments, dates, units, and currencies at the European Central Bank’s daily rates.</p></article>
         <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></svg></div><h3>Links you share</h3><p>Paste a web page and ask for a summary or for the part you need.</p></article>
+        <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h2m2.500-4v8M12 5v14m3.500-10v6M18 12h2"/></svg></div><h3>Siri and Shortcuts</h3><p>Say “Ask Familiar Chat”, or use it in a shortcut. On the Mac, ask about any text you select from the Services menu.</p></article>
         <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg></div><h3>Say it</h3><p>Dictate a message with the microphone button. Your speech is turned into text on your device.</p></article>
         <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M13.500 5l-3 14"/></svg></div><h3>Made for reading</h3><p>Headings, lists, tables and code with syntax highlighting and a Copy button. Light or dark, at the text size you like.</p></article>
         <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.700-4.700"/></svg></div><h3>Chats you can find</h3><p>Search, rename, share and delete chats. Short titles are written for you.</p></article>
       </div>
-      <p class="familiar-footnote">Pictures, places, the calendar and reminders need macOS, iOS or iPadOS 27.</p>
+      <p class="familiar-footnote">With Private Cloud Compute on, Apple’s larger model chooses its own lookups.</p>
     </section>
 
     <section class="familiar-section" id="devices">
       <div class="familiar-section-head">
-        <h2><span>04</span> One app, all your devices</h2>
-        <p class="section-lead">Native SwiftUI apps for Mac, iPhone, iPad and iPhone Duo, as one App Store product.</p>
+        <h2><span>05</span> One app, all your devices</h2>
+        <p class="section-lead">Native SwiftUI apps for Mac, iPhone, iPad and iPhone Duo, as one App Store product. In English, German, Spanish, French, Italian, Japanese, Korean and Brazilian Portuguese.</p>
       </div>
       <div class="familiar-screens" aria-label="Familiar Chat screenshots">
         <figure class="familiar-screen">
@@ -247,10 +273,44 @@
       </div>
     </section>
 
+    <section class="familiar-section" id="pro">
+      <div class="familiar-spotlight">
+        <div class="familiar-spotlight-intro">
+          <p class="eyebrow">06 · Familiar Pro</p>
+          <h2>Make it yours.</h2>
+          <p>Familiar Pro is an optional subscription or a one-time purchase. It adds a few things on top of the app, and takes nothing away from it.</p>
+        </div>
+        <div class="familiar-tiles">
+          <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><h3>About You</h3><p>Tell Familiar Chat about yourself once, such as where you live or how you like answers, and every chat remembers it.</p></article>
+          <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/></svg></div><h3>Templates</h3><p>Summarize, translate, fix and reply in one tap, plus templates of your own.</p></article>
+          <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/></svg></div><h3>Widgets</h3><p>For the Home Screen, the Lock Screen and Control Center.</p></article>
+          <article class="familiar-tile"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="m9 6 .500-3h5l.500 3M9 18l.500 3h5l.500-3"/></svg></div><h3>Apple Watch</h3><p>Ask by voice from your wrist, with widgets for the watch face. The answer comes from Familiar Chat on your iPhone.</p></article>
+          <article class="familiar-tile is-wide"><div class="familiar-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.500"/><path d="m9 15 3-6 3 6m-5-2h4"/></svg></div><h3>14 app icons</h3><p>Special app icons, each in its own style.</p>
+          <ul class="familiar-app-icons" aria-label="The Familiar Pro app icons">
+            <li><img src="icons/neon.png" alt="Neon" title="Neon" width="44" height="44" loading="lazy" decoding="async"></li>
+            <li><img src="icons/ink.png" alt="Ink" title="Ink" width="44" height="44" loading="lazy" decoding="async"></li>
+            <li><img src="icons/pixel.png" alt="Pixel" title="Pixel" width="44" height="44" loading="lazy" decoding="async"></li>
+            <li><img src="icons/bubble.png" alt="Bubble" title="Bubble" width="44" height="44" loading="lazy" decoding="async"></li>
+            <li><img src="icons/night-city.png" alt="Night City" title="Night City" width="44" height="44" loading="lazy" decoding="async"></li>
+            <li><img src="icons/sunset-84.png" alt="Sunset 84" title="Sunset 84" width="44" height="44" loading="lazy" decoding="async"></li>
+            <li><img src="icons/vinyl.png" alt="Vinyl" title="Vinyl" width="44" height="44" loading="lazy" decoding="async"></li>
+            <li><img src="icons/candy.png" alt="Candy" title="Candy" width="44" height="44" loading="lazy" decoding="async"></li>
+            <li><img src="icons/terminal.png" alt="Terminal" title="Terminal" width="44" height="44" loading="lazy" decoding="async"></li>
+            <li><img src="icons/origami.png" alt="Origami" title="Origami" width="44" height="44" loading="lazy" decoding="async"></li>
+            <li><img src="icons/buddies.png" alt="Buddies" title="Buddies" width="44" height="44" loading="lazy" decoding="async"></li>
+            <li><img src="icons/black-gold.png" alt="Black &amp; Gold" title="Black &amp; Gold" width="44" height="44" loading="lazy" decoding="async"></li>
+            <li><img src="icons/aurora.png" alt="Aurora" title="Aurora" width="44" height="44" loading="lazy" decoding="async"></li>
+            <li><img src="icons/pop-art.png" alt="Pop Art" title="Pop Art" width="44" height="44" loading="lazy" decoding="async"></li>
+          </ul></article>
+        </div>
+        <p class="familiar-free"><strong>Free for everyone:</strong> chat, pictures, documents, every lookup and Private Cloud Compute.</p>
+      </div>
+    </section>
+
     <section class="familiar-section" id="privacy">
       <div class="familiar-privacy">
-        <div><p class="eyebrow">05 · Private by design</p><h2>Your chats stay yours.</h2><p>Familiar Chat does not send your chats to a hosted AI service or to the developer. Web lookups send only the details a lookup needs, such as a search term, a place or the link you paste, and you can turn them off at any time.</p><p><a class="orig" href="privacy/">Read the privacy policy</a></p></div>
-        <div class="familiar-privacy-points"><div><span>01</span>No account, no ads, no tracking</div><div><span>02</span>No hosted AI service</div><div><span>03</span>Chats in your private iCloud</div><div><span>04</span>Web lookups you can turn off</div></div>
+        <div><p class="eyebrow">07 · Private by design</p><h2>Your chats stay yours.</h2><p>Familiar Chat does not send your chats to the developer or to a hosted AI service. Replies are written on your device, and go to Apple’s Private Cloud Compute only if you turn it on. Web lookups send only the details a lookup needs, such as a search term, a place or the link you paste, and you can turn them off at any time.</p><p><a class="orig" href="privacy/">Read the privacy policy</a></p></div>
+        <div class="familiar-privacy-points"><div><span>01</span>No account, no ads, no tracking</div><div><span>02</span>Apple’s cloud only if you turn it on</div><div><span>03</span>Chats in your private iCloud</div><div><span>04</span>Web lookups you can turn off</div></div>
       </div>
     </section>
   </main>
