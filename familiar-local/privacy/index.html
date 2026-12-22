@@ -30,25 +30,27 @@
   <main class="privacy-main">
     <p class="eyebrow">Privacy</p>
     <h1>Your chats stay yours.</h1>
-    <p class="privacy-date">Familiar Chat for Mac, iPhone and iPad · Updated 3 December 2026</p>
+    <p class="privacy-date">Familiar Chat for Mac, iPhone and iPad. Updated 22 December 2026</p>
 
     <h2>The short version</h2>
     <ul>
-      <li>Replies are written by Apple’s on-device model, not by a hosted AI service.</li>
+      <li>Replies are written by Apple’s on-device model. Only if you turn on Private Cloud Compute are they written by Apple’s larger model on Apple’s servers.</li>
       <li>Your chats are saved on your device and in your own private iCloud. The developer cannot see them.</li>
       <li>There is no account, no sign-in, no ads, no analytics and no tracking.</li>
       <li>Web lookups send only short search terms, place names, currency codes and the links you paste, and you can turn them off.</li>
       <li>Your location, calendar, reminders, contacts and Health data are used only when you ask about them, and only with your permission.</li>
       <li>Dictation is recognized on your device. Your voice is never recorded, stored or sent anywhere.</li>
       <li>Pictures you add to a message are understood on your device and stay on it.</li>
+      <li>Documents you add are read on your device, and go to Apple’s Private Cloud Compute only if you turned it on.</li>
     </ul>
-
     <h2>Information the app handles</h2>
     <p>Familiar Chat does not collect personal information and does not send anything to the developer. The app has no server of its own. What you type, the replies and your settings stay on your devices and in your private iCloud account.</p>
-
     <h2>On-device model</h2>
-    <p>When you send a message, Familiar Chat passes it to Apple’s Foundation Models framework, which runs the Apple Intelligence model on your device. Your prompts and the replies are not sent to the developer or to a hosted AI service. The model needs a device that supports Apple Intelligence, with Apple Intelligence turned on; availability and languages depend on Apple.</p>
-
+    <p>When you send a message, Familiar Chat passes it to Apple’s Foundation Models framework, which runs the Apple Intelligence model on your device. Your prompts and the replies are not sent to the developer or to a hosted AI service, unless you turn on Private Cloud Compute, described below. The model needs a device that supports Apple Intelligence, with Apple Intelligence turned on; availability and languages depend on Apple.</p>
+    <h2>Private Cloud Compute, only if you turn it on</h2>
+    <p>On macOS, iOS and iPadOS 27 Familiar Chat asks once whether to use Apple’s larger model on Private Cloud Compute; you can change your answer in Settings. Until you turn it on, replies are written on your device.</p>
+    <p>When it is on, your message, the earlier messages of that chat, the text of a document you added to it and what a lookup returned for it, such as calendar events or reminders you asked about, are sent to Apple’s Private Cloud Compute servers to write the reply. Apple says this data is used only to answer the request, is not stored and is not accessible to Apple. Nothing is sent to the developer.</p>
+    <p>A chat that has a picture, or a question about your contacts or Health data, is answered on your device instead, and so are all its later messages. If Private Cloud Compute can’t be reached or its daily limit is used up, the reply is written on your device.</p>
     <h2>Web lookups</h2>
     <p>To answer some questions, the model can look things up on the web. Only the details needed for the lookup are sent, never the whole chat:</p>
     <ul>
@@ -63,49 +65,46 @@
       <li><strong>NHTSA</strong> (US): a vehicle’s make, model and year, to fetch its safety recalls.</li>
       <li><strong>openFDA</strong> (US): the name of a medicine, to fetch its official label, or a food or brand, to fetch FDA food recalls.</li>
       <li><strong>CoinGecko</strong>: the name of a cryptocurrency, to fetch its price.</li>
+      <li><strong>World Bank</strong>: the name of a country, to fetch its population, area, economy and life expectancy.</li>
+      <li><strong>Wikidata</strong>: a country’s code, to fetch its capital, languages, currency, highest point and area.</li>
+      <li><strong>Open Food Facts</strong>: the name of a food or product, to fetch its calories and nutrients.</li>
+      <li><strong>Open Library</strong>: a book’s title, a subject or an author’s name, to find books.</li>
       <li><strong>Frankfurter</strong>: currency codes, to fetch the European Central Bank’s daily exchange rates.</li>
       <li><strong>Web pages you share</strong>: when you paste a link and ask about it, the app opens that page to read it.</li>
     </ul>
     <p>These services see the request and your IP address, as with any web request, and handle it under their own privacy policies. Familiar Chat does not send them any identifier for you or your device. You can turn web lookups off with the Web lookups button under the message field or in Settings; with them off, the app makes no web requests to answer you.</p>
-
     <h2>Pictures</h2>
     <p>You can add a photo, a screenshot or an image file to a message and ask about it. Apple’s model on your device reads the picture to answer; the picture is not sent to the developer, to any web service or to Apple’s servers, even when Private Cloud Compute is turned on. Familiar Chat keeps a smaller copy of the picture on the device it was added on, with its chat, and deletes it when you delete the chat. Pictures are not copied to iCloud, so your other devices show that a message had a photo but not the photo itself. The camera is used only when you take a picture to ask about, after you allow camera access.</p>
-
+    <h2>About You and Familiar Pro</h2>
+    <p>With Familiar Pro you can write a few lines about yourself in Settings &gt; About You, such as where you live or how you like answers. Familiar Chat keeps them on the device you wrote them on and gives them to the model with your messages: on your device, or on Apple’s Private Cloud Compute if you turned it on. They are not sent to the developer. Your own templates are kept on the device the same way.</p>
+    <p>Familiar Pro is bought through the App Store. Apple handles the payment; the developer receives no payment details and does not know who you are.</p>
+    <p>On Apple Watch, with Familiar Pro, a question you ask goes to Familiar Chat on your paired iPhone, which answers it as it answers any message. The watch keeps your recent questions and answers on itself, for the app and its widgets.</p>
+    <h2>Documents</h2>
+    <p>You can add a PDF or a text file to a message and ask about it. Familiar Chat reads its text on your device and passes it to the model with your message: Apple’s model on your device, or Apple’s Private Cloud Compute if you turned it on. The document is not sent to the developer or to any web service. Familiar Chat keeps the document’s text on the device it was added on, with its chat, and deletes it when you delete the chat. It is not copied to iCloud, so your other devices show the document’s name but not its text.</p>
     <h2>Location</h2>
     <p>When you ask about the weather or places near you, Familiar Chat asks for your location, the first time with the system’s permission prompt. It is used only for that answer: rounded to about a kilometre and sent to Open-Meteo for the weather, or used by Apple Maps to search nearby. The app does not store your location or track it in the background. You can turn location access off in the system’s Privacy &amp; Security settings at any time.</p>
-
     <h2>Calendar and reminders</h2>
-    <p>When you ask about your schedule or your reminders, or ask Familiar Chat to add an event or a reminder, it reads or adds them on your device with Apple’s EventKit, after you allow access. Your events and reminders are never sent to the developer or to any web service; the model on your device uses them only to answer you. Translation of longer texts uses Apple’s translator on your device.</p>
-
+    <p>When you ask about your schedule or your reminders, or ask Familiar Chat to add an event or a reminder, it reads or adds them on your device with Apple’s EventKit, after you allow access. Your events and reminders are never sent to the developer or to any web service; the model uses them only to answer you: on your device, or on Apple’s Private Cloud Compute if you turned it on. Translation of longer texts uses Apple’s translator on your device.</p>
     <h2>Contacts</h2>
     <p>When you ask about someone’s birthday, phone number, email or address, or about upcoming birthdays, Familiar Chat looks them up in your contacts on your device, after you allow access. Your contacts are never sent to the developer or to any web service, and the app does not keep a copy; the model on your device uses them only to answer you.</p>
-
     <h2>Health</h2>
     <p>On iPhone and iPad, when you ask about your steps, walking distance, active calories, sleep, heart rate or weight, Familiar Chat reads that data from Apple’s Health app on your device, after you allow access for each kind of data. It only reads; it never writes to Health. Health data is never sent to the developer, to any web service or to Apple’s servers, is not stored by the app, is not used for advertising, and is used only to answer you. You can change access in the Health app under Sharing &gt; Apps.</p>
-
     <h2>Shortcuts</h2>
     <p>When you ask Familiar Chat to run one of your shortcuts, it asks the Shortcuts app to run the shortcut with that name. What the shortcut does is up to the shortcut.</p>
-
     <h2>Dictation</h2>
     <p>The microphone button in the message field lets you dictate a message. Familiar Chat uses the microphone only while that button is on, after you allow microphone access. Your speech is turned into text on your device by Apple’s speech recognition, and the text appears in the message field for you to check and send. The audio is not recorded, stored or sent to the developer or anyone else. The first time you dictate in a language, your device may download that language’s speech recognition model from Apple, as it does for the keyboard’s dictation.</p>
-
     <h2>iCloud sync</h2>
     <p>Chats are saved on your device and copied to the private database of your own iCloud account through Apple’s CloudKit, so they appear on your other devices signed in to the same Apple Account. Only you can read this database; the developer has no access to it. If you are not signed in to iCloud, chats stay on the device only.</p>
-
     <h2>Storage and deletion</h2>
     <p>Delete a chat from the chat list or from the chat’s menu. Deleting a chat removes it from this device and from your iCloud, and from your other devices when they next sync. Deleting the app removes the chats saved on that device; chats in iCloud stay until you delete them in the app on another device or remove the app’s data in your iCloud settings.</p>
-
     <h2>Support links</h2>
-    <p>If you choose Privacy Policy or Support in the app, it opens this website in your browser. If you email the developer, your message and email address are used only to reply to you.</p>
-
+    <p>The privacy policy and the support page open in the app. The website and the App Store open in your browser or the App Store app. If you email the developer, your message and email address are used only to reply to you.</p>
     <h2>Children</h2>
     <p>Familiar Chat does not collect information from anyone, including children.</p>
-
     <h2>Changes</h2>
-    <p>If this policy changes, the new version will be posted on this page with a new date.</p>
-
+    <p>If this policy changes, the new version will be posted here and on the website with a new date.</p>
     <h2>Contact</h2>
-    <p>For questions about this policy, <a class="orig" href="mailto:iodiot@gmail.com?subject=Familiar%20Chat%20privacy">email the developer</a>. For help with the app, see the <a class="orig" href="../support/">support page</a>.</p>
+    <p>For questions about this policy, <a class="orig" href="mailto:iodiot@gmail.com?subject=Familiar%20Chat%20privacy">email the developer</a>. For help with the app, see Support in Settings.</p>
   </main>
   <footer><p>Familiar Chat · Privacy Policy</p><p><a href="../support/">Support</a> · <a href="../">Back to Familiar Chat</a> · <a href="../../">Mike Smahin’s site</a></p></footer>
 </body>
