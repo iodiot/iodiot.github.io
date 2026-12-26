@@ -3,10 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070b15">
+  <meta name="theme-color" content="#0d1013">
   <meta name="description" content="Guide — WebGPU Crowd: a visual technical walkthrough of GPU-resident boids, spatial hashing, compute passes and instanced rendering.">
   <title>Guide — WebGPU Crowd · Mike Smahin</title>
-  <link rel="stylesheet" href="../project-guides.css?v=20261209">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230d1013'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23eda63c'>MS</text></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@800;900&family=Instrument+Sans:ital,wght@0,400..700&display=swap">
+  <link rel="stylesheet" href="../project-guides.css?v=20261226">
   <script src="../project-guides.js" defer></script>
 </head>
 <body class="guide guide-crowd">
@@ -14,7 +17,7 @@
   <div class="progress-track" aria-hidden="true"><i id="guide-progress"></i></div>
   <header class="guide-topbar">
     <a class="guide-brand" href="../" aria-label="Mike Smahin portfolio">
-      <span class="guide-brand-mark">MS</span><span>Mike Smahin</span><span>/ Guide — WebGPU Crowd</span>
+      <span>Mike Smahin</span><span>/ Guide — WebGPU Crowd</span>
     </a>
     <nav class="guide-toplinks" aria-label="Project links">
       <a href="../">Portfolio</a>
@@ -38,10 +41,9 @@
         </div>
       </div>
       <div class="guide-hero-visual">
-        <div class="guide-visual-orbit" aria-hidden="true"></div>
         <figure class="guide-hero-image">
-          <img src="../assets/shots/webgpu-crowd.webp" alt="A dense crowd of small, brightly coloured agents moving around circular obstacles on a dark grid" width="960" height="540">
-          <figcaption class="guide-image-caption"><span>UP TO 100K AGENTS · GPU COMPUTE</span><span>REAL DEMO CAPTURE</span></figcaption>
+          <img src="../assets/shots/webgpu-crowd-20k.jpg" alt="A dense crowd of 20,000 small, brightly coloured agents moving around round pillars" width="1800" height="1125">
+          <figcaption class="guide-image-caption"><span>Up to 100,000 agents, moved by GPU compute</span><span>Capture from the demo</span></figcaption>
         </figure>
       </div>
     </section>
@@ -119,24 +121,24 @@
               <svg viewBox="0 0 720 320" role="img" aria-label="Spatial grid with a nine-cell neighbour search" aria-describedby="crowd-grid-desc">
                 <desc id="crowd-grid-desc">An example agent at the centre checks the surrounding three by three grid cells. Nearby agents are highlighted; distant cells are skipped.</desc>
                 <defs>
-                  <pattern id="crowd-grid" width="54" height="44" patternUnits="userSpaceOnUse"><path d="M54 0H0V44" fill="none" stroke="#253955" stroke-width="1"/></pattern>
-                  <linearGradient id="crowd-focus" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#29e2e8" stop-opacity=".28"/><stop offset="1" stop-color="#a08cff" stop-opacity=".13"/></linearGradient>
+                  <pattern id="crowd-grid" width="54" height="44" patternUnits="userSpaceOnUse"><path d="M54 0H0V44" fill="none" stroke="#3a424a" stroke-width="1"/></pattern>
+                  <linearGradient id="crowd-focus" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#eda63c" stop-opacity=".28"/><stop offset="1" stop-color="#7fb0cc" stop-opacity=".13"/></linearGradient>
                 </defs>
-                <rect x="86" y="35" width="540" height="220" rx="12" fill="url(#crowd-grid)" stroke="#2b405e"/>
-                <rect x="302" y="79" width="162" height="132" rx="7" fill="url(#crowd-focus)" stroke="#29e2e8" stroke-width="2"/>
-                <g fill="#8ca0bb" opacity=".8">
+                <rect x="86" y="35" width="540" height="220" rx="12" fill="url(#crowd-grid)" stroke="#454c54"/>
+                <rect x="302" y="79" width="162" height="132" rx="7" fill="url(#crowd-focus)" stroke="#eda63c" stroke-width="2"/>
+                <g fill="#aaa394" opacity=".8">
                   <circle cx="136" cy="58" r="5"/><circle cx="245" cy="105" r="5"/><circle cx="570" cy="81" r="5"/>
                   <circle cx="191" cy="189" r="5"/><circle cx="518" cy="230" r="5"/><circle cx="597" cy="189" r="5"/>
                 </g>
-                <g fill="#52e6df">
+                <g fill="#eda63c">
                   <circle cx="329" cy="101" r="6"/><circle cx="389" cy="91" r="6"/><circle cx="442" cy="122" r="6"/>
                   <circle cx="351" cy="179" r="6"/><circle cx="460" cy="187" r="6"/><circle cx="318" cy="150" r="6"/>
                 </g>
-                <circle cx="388" cy="145" r="12" fill="#fff" stroke="#29e2e8" stroke-width="5"/>
-                <path d="M388 146 510 74" fill="none" stroke="#29e2e8" stroke-width="1.5" stroke-dasharray="5 6"/>
-                <rect x="493" y="43" width="129" height="34" rx="8" fill="#101b30" stroke="#29e2e8" stroke-opacity=".5"/>
-                <text x="507" y="65" fill="#d7f8f7" font-size="13" font-family="ui-monospace,monospace">query 3 × 3 cells</text>
-                <text x="87" y="284" fill="#8b9eb6" font-size="12" font-family="ui-monospace,monospace">2-unit cells · neighbours farther away are not visited</text>
+                <circle cx="388" cy="145" r="12" fill="#fff" stroke="#eda63c" stroke-width="5"/>
+                <path d="M388 146 510 74" fill="none" stroke="#eda63c" stroke-width="1.5" stroke-dasharray="5 6"/>
+                <rect x="493" y="43" width="129" height="34" rx="8" fill="#1c2126" stroke="#eda63c" stroke-opacity=".5"/>
+                <text x="507" y="65" fill="#f3e3c3" font-size="13" font-family="ui-monospace,monospace">query 3 × 3 cells</text>
+                <text x="87" y="284" fill="#aaa394" font-size="12" font-family="ui-monospace,monospace">2-unit cells · neighbours farther away are not visited</text>
               </svg>
               <figcaption>Illustrative layout, not to scale. The 3 × 3 neighbourhood is sufficient because cell size is at least the neighbour radius.</figcaption>
             </figure>
@@ -181,19 +183,19 @@ for (var dy = -1; dy &lt;= 1; dy++) {
             <figure class="guide-figure">
               <svg viewBox="0 0 720 290" role="img" aria-label="Steering forces around a pedestrian" aria-describedby="crowd-rules-desc">
                 <desc id="crowd-rules-desc">A central agent combines arrows for separation, alignment, cohesion, goal seeking and obstacle avoidance into a resulting direction.</desc>
-                <defs><marker id="crowd-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#29e2e8" stroke-width="1.5"/></marker></defs>
-                <circle cx="272" cy="145" r="83" fill="none" stroke="#2b405e" stroke-dasharray="4 6"/>
-                <circle cx="272" cy="145" r="18" fill="#fff" stroke="#29e2e8" stroke-width="5"/>
-                <g fill="#7aa7ff"><circle cx="228" cy="100" r="8"/><circle cx="333" cy="117" r="8"/><circle cx="229" cy="191" r="8"/></g>
+                <defs><marker id="crowd-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 8 4 0 8" fill="none" stroke="#eda63c" stroke-width="1.5"/></marker></defs>
+                <circle cx="272" cy="145" r="83" fill="none" stroke="#454c54" stroke-dasharray="4 6"/>
+                <circle cx="272" cy="145" r="18" fill="#fff" stroke="#eda63c" stroke-width="5"/>
+                <g fill="#7f9fd0"><circle cx="228" cy="100" r="8"/><circle cx="333" cy="117" r="8"/><circle cx="229" cy="191" r="8"/></g>
                 <g fill="#ff9e76"><circle cx="358" cy="173" r="8"/><circle cx="303" cy="214" r="8"/></g>
-                <circle cx="470" cy="180" r="38" fill="#211c35" stroke="#a08cff" stroke-width="2"/>
-                <path d="M290 139 418 100" fill="none" stroke="#29e2e8" stroke-width="3" marker-end="url(#crowd-arrow)"/>
-                <path d="M290 151 418 167" fill="none" stroke="#a08cff" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#crowd-arrow)"/>
-                <text x="110" y="54" fill="#b8c9de" font-size="13" font-family="ui-monospace,monospace">LOCAL NEIGHBOURS</text>
-                <text x="449" y="185" fill="#d8cef9" font-size="11" font-family="ui-monospace,monospace">OBSTACLE</text>
-                <text x="431" y="73" fill="#74eeeb" font-size="12" font-family="ui-monospace,monospace">weighted force</text>
-                <text x="431" y="151" fill="#bdaeff" font-size="12" font-family="ui-monospace,monospace">safe flow around</text>
-                <text x="85" y="267" fill="#8b9eb6" font-size="12" font-family="ui-monospace,monospace">BOIDS RULES + GOALS + OBSTACLE AVOIDANCE</text>
+                <circle cx="470" cy="180" r="38" fill="#1c2126" stroke="#7fb0cc" stroke-width="2"/>
+                <path d="M290 139 418 100" fill="none" stroke="#eda63c" stroke-width="3" marker-end="url(#crowd-arrow)"/>
+                <path d="M290 151 418 167" fill="none" stroke="#7fb0cc" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#crowd-arrow)"/>
+                <text x="110" y="54" fill="#d8cfbc" font-size="13" font-family="ui-monospace,monospace">LOCAL NEIGHBOURS</text>
+                <text x="449" y="185" fill="#cfe0e9" font-size="11" font-family="ui-monospace,monospace">OBSTACLE</text>
+                <text x="431" y="73" fill="#eda63c" font-size="12" font-family="ui-monospace,monospace">weighted force</text>
+                <text x="431" y="151" fill="#a9cbdd" font-size="12" font-family="ui-monospace,monospace">safe flow around</text>
+                <text x="85" y="267" fill="#aaa394" font-size="12" font-family="ui-monospace,monospace">BOIDS RULES + GOALS + OBSTACLE AVOIDANCE</text>
               </svg>
               <figcaption>Each thread computes one agent’s new velocity and position from its local neighbourhood and per-agent goal metadata.</figcaption>
             </figure>
@@ -226,7 +228,7 @@ for (var dy = -1; dy &lt;= 1; dy++) {
             </div>
           </div>
           <figure class="guide-image-wide">
-            <img src="../assets/shots/webgpu-crowd.webp" alt="Thousands of colourful agents streaming around obstacles, demonstrating the instanced crowd rendering" width="960" height="540" loading="lazy">
+            <img src="../assets/shots/webgpu-crowd-close.jpg" alt="A close view of colourful agents streaming around a pillar, showing the instanced crowd rendering" width="1800" height="1125" loading="lazy" decoding="async">
             <figcaption>The demo keeps both agent state and neighbour lookup data in GPU buffers between frames.</figcaption>
           </figure>
         </section>
