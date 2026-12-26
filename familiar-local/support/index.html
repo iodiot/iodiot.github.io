@@ -1,40 +1,30 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Support — Familiar Chat</title>
-  <meta name="description" content="Help and contact for Familiar Chat on Mac, iPhone and iPad.">
-  <link rel="canonical" href="https://iodiot.github.io/familiar-local/support/">
-  <meta name="theme-color" content="#0b0d12">
-  <link rel="icon" href="../icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../style.css?v=21">
-  <style>
-    .support-nav .brand{display:flex;align-items:center;gap:10px}
-    .support-mark{width:27px;height:27px;display:block}
-    .support-main{max-width:820px;min-height:65vh;padding-top:70px}
-    .support-main h1{font-size:clamp(40px,6vw,62px)}
-    .support-main h2{margin-top:36px;font-size:22px}
-    .support-main h3{margin:26px 0 6px;font-size:16px}
-    .support-main p,.support-main li{color:var(--muted)}
-    .support-main li{margin:8px 0}
-    .support-contact{margin-top:28px;padding:22px;border:1px solid #38324f;border-radius:var(--radius);background:linear-gradient(135deg,#171522,#11151d)}
-    .support-contact p{margin:0}
-    .support-contact .btn{display:inline-block;margin-top:16px}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — Familiar Chat</title>
+<meta name="description" content="Help and contact for Familiar Chat on Mac, iPhone and iPad.">
+<link rel="canonical" href="https://iodiot.github.io/familiar-local/support/">
+<meta name="theme-color" content="#C8BDFF">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../familjen.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../page.css">
 </head>
-<body>
-  <div class="bg" aria-hidden="true"></div>
-  <header class="nav support-nav">
-    <a class="brand" href="../" aria-label="Familiar Chat home"><img class="support-mark" src="../icon.svg" alt="">Familiar Chat</a>
-    <nav aria-label="Main navigation"><a href="../">Project page</a><a href="../privacy/">Privacy</a></nav>
-  </header>
-  <main class="support-main">
-    <p class="eyebrow">Support</p>
-    <h1>Help with Familiar Chat.</h1>
+<body class="paper">
+  <div class="cap">
+    <div class="wrap">
+      <header>
+        <a class="brand" href="../"><img src="../icon.svg" alt="">Familiar Chat</a>
+        <nav aria-label="Pages"><a href="../">Home</a><a href="../privacy/">Privacy</a></nav>
+      </header>
+      <h1>Help with Familiar Chat.</h1>
+    </div>
+  </div>
+  <main class="doc wrap">
 
     <p>Found a problem or have a question? Email the developer. Please include your device model, its macOS, iOS or iPadOS version, and the Familiar Chat version (on Mac: Familiar Chat → About Familiar Chat; on iPhone and iPad: Settings in the app).</p>
-    <p><a class="orig" href="mailto:iodiot@gmail.com?subject=Familiar%20Chat%20support">Email support</a></p>
+    <p><a href="mailto:iodiot@gmail.com?subject=Familiar%20Chat%20support" class="pill">Email support</a></p>
     <h2>Requirements</h2>
     <ul>
       <li>A device that supports Apple Intelligence: a Mac with Apple silicon on macOS 27 or later, iPhone 15 Pro or later on iOS 27 or later, or an iPad with A17 Pro or M1 and later on iPadOS 27 or later.</li>
@@ -65,6 +55,6 @@
     <h3>What is Private Cloud Compute?</h3>
     <p>Apple’s larger model, which runs on Apple’s servers and has room for a longer conversation. It is off unless you turn it on in Settings. Apple sets a daily limit; when it is reached, or without a connection, replies are written on your device.</p>
   </main>
-  <footer><p>Familiar Chat · Support</p><p><a href="../">Back to Familiar Chat</a> · <a href="../../">Mike Smahin’s site</a></p></footer>
+  <div class="foot"><footer class="wrap"><p>Familiar Chat</p><p><a href="../">Home</a> · <a href="../privacy/">Privacy</a> · <a href="../../">Mike Smahin</a></p></footer></div>
 </body>
 </html>
