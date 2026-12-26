@@ -7,34 +7,18 @@
 <meta name="description" content="Mike Smahin, Senior Frontend / 3D Engineer in Barcelona. TypeScript, React, Three.js, WebGL/WebGPU, Unity/C#.">
 <meta property="og:title" content="Mike Smahin · Senior Frontend / 3D Engineer">
 <meta property="og:description" content="15+ years in frontend engineering, real-time applications and 3D for the web. TypeScript, React, Three.js, WebGL/WebGPU.">
-<meta name="theme-color" content="#0b0d12">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0d12'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='30' fill='%237cf5d4'>MS</text></svg>">
-<link rel="stylesheet" href="style.css?v=21">
-<style>
-  .hero-identity{display:flex;align-items:center;gap:clamp(12px,1.67vw,24px)}
-  .hero-avatar-wrap{position:relative;width:clamp(68px,20vw,104px);height:clamp(68px,20vw,104px);flex:0 0 auto;isolation:isolate}
-  .hero-avatar{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 42%;border-radius:50%}
-  .hero-kuzmich{position:absolute;z-index:2;top:calc(18% - 22px);right:calc(14% - 22px);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;text-decoration:none;cursor:pointer}
-  .hero-kuzmich img{display:block;width:clamp(22px,5.8vw,29px);height:auto;max-width:none;transform:rotate(4deg);filter:drop-shadow(0 2px 4px #0009);transition:transform .2s ease,filter .2s ease}
-  .hero-kuzmich:hover img,.hero-kuzmich:focus-visible img{transform:translateY(-2px) rotate(4deg) scale(1.08);filter:drop-shadow(0 2px 7px #4cddc080)}
-  .hero-kuzmich:focus-visible{outline:2px solid #7cf5d4;outline-offset:1px}
-  .hero-kuzmich::after{content:"✦";position:absolute;right:1px;top:-7px;color:#ffcc57;font-size:11px;line-height:1;pointer-events:none}
-  #seat-the-family .media img{object-position:50% 50%}
-  #bmw-m5-f10 .media img{object-fit:cover;object-position:50% 62%}
-  #bmw-m5-f10 .actions{align-items:center}
-  #bmw-m5-f10 .btn.route{padding:6px 11px;font-size:12.5px;opacity:.85}
-  #bmw-m5-f10 .btn.route::before{content:"";width:6px;height:6px;margin-right:6px;border-radius:50%;background:#7cf5d4}
-  @media(prefers-reduced-motion:reduce){.hero-kuzmich img{transition:none}}
-  @media(max-width:600px){.hero h1{font-size:clamp(34px,9.7vw,48px)}}
-  @media(max-width:380px){.hero h1{font-size:32px}}
-</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230d1013'/><text x='50%' y='56%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23eda63c'>MS</text></svg>">
+<meta name="theme-color" content="#0d1013">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@800;900&family=Instrument+Sans:ital,wght@0,400..700&display=swap">
+<link rel="stylesheet" href="scene.css?v=1">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
-
 <header class="nav">
   <a class="brand" href="#top">Mike&nbsp;Smahin</a>
-  <nav>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sections">Menu</button>
+  <nav id="sections">
     <a href="#demos">Demos</a>
     <a href="#playable-ads">Playable Ads</a>
     <a href="#work">Graphics</a>
@@ -44,82 +28,39 @@
     <a href="#writing">Writing</a>
   </nav>
 </header>
-
-<main id="top">
-  <section class="hero">
-    <div class="hero-text">
-      <div class="hero-identity">
-        <div class="hero-avatar-wrap">
-          <img class="hero-avatar" src="assets/mike-avatar.jpg?v=20261025" alt="Illustrated portrait of Mike Smahin" width="640" height="640">
-          <a class="hero-kuzmich" href="kuzmich/" aria-label="Meet Kuzmich the cat" title="Meet Kuzmich">
-            <img src="assets/kuzmich-badge.webp?v=1" alt="" width="84" height="88" decoding="async">
-          </a>
-        </div>
-        <div class="hero-name">
-          <p class="eyebrow">Barcelona, Spain</p>
-          <h1>Mike Smahin</h1>
-        </div>
-      </div>
-      <p class="role">Senior Frontend / 3D Engineer</p>
-      <p class="lead">15+ years building software, with a focus on frontend engineering, real-time applications and 3D for the web and games.
+<div class="hero" id="top">
+  <canvas id="c" role="img" aria-label="The Scream in sunglasses, painted with thousands of moving brush strokes"></canvas>
+  <a class="cat" href="kuzmich/" aria-label="Meet Kuzmich the cat" title="Meet Kuzmich"><img src="assets/kuzmich-badge.webp" alt="" width="84" height="88"></a>
+  <div class="say">
+    <h1>Mike <br>Smahin</h1>
+    <p class="role">Senior Frontend / 3D Engineer in Barcelona</p>
+    <p class="lead">15+ years building software, with a focus on frontend engineering, real-time applications and 3D for the web and games.
         TypeScript, React, Angular, Three.js, WebGL &amp; WebGPU, Unity / C#.</p>
-      <div class="links">
+    <div class="links">
         <a class="btn primary" href="mailto:iodiot@gmail.com">iodiot@gmail.com</a>
         <a class="btn" href="https://github.com/iodiot" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/mike-smahin-48608226" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="cv.pdf?v=2" target="_blank" rel="noopener">CV (PDF)</a>
+        <a class="btn" href="cv.pdf?v=3" target="_blank" rel="noopener">CV (PDF)</a>
       </div>
-      <ul class="stack">
-        <li>TypeScript</li><li>React</li><li>Angular</li><li>Three.js</li><li>WebGL</li><li>WebGPU</li><li>Unity / C#</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="demos">
-    <h2><span>01</span> Featured demos</h2>
-    <p class="section-lead">Mindweigh is for iPhone, iPad and iPhone Duo, and also runs in any phone or desktop browser. Pista Sol is for iPhone, iPhone Duo and Apple Watch, and Talewood and Familiar Chat are apps for Mac, iPhone, iPad and iPhone Duo; the remaining demos run live in the browser. Dungeon Dash works on phones, the globe and bubbles.js use WebGL, and the crowd and ocean demos need a WebGPU-capable browser such as recent Chrome or Edge.</p>
+  </div>
+</div>
+<main>
+<section id="demos">
+    <h2>Featured demos</h2>
+    <p class="section-lead">Apps, games and 3D experiments of my own. The apps are free to download, and the demos run right in your browser.</p>
     <div class="featured">
-      <article class="card big" id="mindweigh">
-        <a class="media mindweigh" href="https://mindweigh.netlify.app/" target="_blank" rel="noopener" aria-label="Open the Mindweigh web app">
-          <img src="assets/shots/mindweigh.jpg?v=2" alt="Mindweigh on an open iPhone Duo and two iPhones: the diary with its calendar of moods beside an opened thought record, picking feelings from coloured bubbles, and statistics with a mood chart" width="1440" height="900" loading="lazy" decoding="async">
-        </a>
-        <div class="body">
-          <h3>Mindweigh <small>2026 · free on the App Store and the web</small></h3>
-          <p>A private journal for your mood and the thoughts behind it, for iPhone, iPad, iPhone Duo and the web. A note takes seconds; a hard thought can be taken apart on five cards, a common exercise in cognitive behavioural therapy, with voice input and guiding questions. Feelings are floating bubbles that grow with use, and a calendar counts the days without something you want to leave behind. Statistics become a PDF for the next appointment, and an open iPhone Duo shows the diary as two pages. No accounts, no server, ten languages. The app is React Native and shares its TypeScript core with the website; it adds Apple Health, on-device suggestions and sync through your own iCloud. The website is plain React without state, UI, chart or animation libraries, works offline and is covered by unit and end-to-end tests: press “See an example” there to look around.</p>
-          <ul class="tags"><li>React</li><li>React Native</li><li>TypeScript</li><li>Vite</li><li>React Router</li><li>CSS Modules</li><li>PWA</li><li>Jest</li><li>Playwright</li><li>10 languages</li></ul>
-          <div class="actions">
-            <a class="btn primary" href="https://apps.apple.com/app/id6843608283" target="_blank" rel="noopener">App Store</a>
-            <a class="btn" href="https://mindweigh.netlify.app/" target="_blank" rel="noopener">Open the web app</a>
-          </div>
-        </div>
-      </article>
       <article class="card big" id="pistasol">
         <a class="media" href="https://pistasol.netlify.app/" target="_blank" rel="noopener" aria-label="Open the Pista Sol project page">
           <img src="pistasol/card-portfolio.jpg?v=10" alt="Pista Sol on two iPhones, an open iPhone Duo and an Apple Watch: a club’s week of sun and shade, a court with its card beside the map, the plan of a match, and the club’s courts under the day’s arc" width="1440" height="900" loading="lazy" decoding="async">
         </a>
         <div class="body">
-          <h3>Pista Sol <small>2026 · free on the App Store</small></h3>
-          <p>A free iPhone app for padel players: a warm, hand-styled map that shows whether a court will be in the sun or in the shade at the hour you want to play. Drag through the day and the shadows of nearby buildings and trees move across the courts, worked out on the phone from real building heights and the sun’s position. The court card says which end gets the sun in the eyes, how the wind crosses the court and the best time to play, and a widget keeps a favourite club on the Home Screen. Pista Sol Pro adds the club’s week, a plan for the match and an Apple Watch app. Over 10,800 courts in twenty-seven cities in Europe, the United States and Mexico, in seven languages.</p>
-          <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>iOS</li><li>MapLibre</li><li>WeatherKit</li><li>WidgetKit</li><li>watchOS</li><li>StoreKit 2</li><li>Python</li><li>OpenStreetMap</li><li>Solar geometry</li></ul>
+          <h3>Pista Sol <small>2026 · Free on the App Store</small></h3>
+          <p>A map of padel courts that shows which are in the sun and which are in the shade at any hour. Shadows are computed on the phone from building heights and the sun’s position. <span class="rest">A day slider moves the shadows of buildings and trees across each court. The court card shows which end faces the sun, how the wind crosses the court and the best time to play. A widget keeps a favourite club on the Home Screen. Pista Sol Pro adds the club’s week, a match plan and an Apple Watch app. Covers over 10,800 courts in twenty-seven cities in Europe, the United States and Mexico, in seven languages.</span></p><button class="more" type="button" aria-expanded="false" aria-label="Read more about Pista Sol">Read more</button>
+          <ul class="tags"><li>iOS</li><li>watchOS</li><li>SwiftUI</li><li>MapLibre</li><li>Python</li></ul>
           <div class="actions">
             <a class="btn primary" href="https://apps.apple.com/app/id6845448587" target="_blank" rel="noopener">App Store</a>
             <a class="btn" href="https://pistasol.netlify.app/" target="_blank" rel="noopener">Project page</a>
             <a class="btn" href="https://iodiot.github.io/blog/pista-sol-data/">The data behind it</a>
-          </div>
-        </div>
-      </article>
-      <article class="card big wide" id="seat-the-family">
-        <a class="media" href="https://seatthefamily.com/" target="_blank" rel="noopener" aria-label="Open the Seat the Family website">
-          <img src="assets/shots/seat-the-family.jpg" alt="Seat the Family: the seating tab with the guest list and round tables, and a paper-style wedding invitation with reply buttons on a phone" width="1440" height="900" loading="lazy" decoding="async">
-        </a>
-        <div class="body">
-          <h3>Seat the Family <small>2026 · web app</small></h3>
-          <p>A wedding seating planner, live with payments. A greedy scoring algorithm fills the tables, keeping families together and feuding guests apart; randomised tests check it on 1,500 generated weddings. Guest lists import from CSV or Excel with delimiter and column detection, and the room plan is a draggable, zoomable SVG with round, square and long tables.</p>
-          <p>The front end is plain JavaScript with no framework or bundler, down to its own date, time and list pickers. Plans are saved in the browser with no accounts, or online behind a private link that two partners can edit at once, with a three-way merge keeping both sets of changes. Serverless functions handle family invitations and RSVPs, email, a QR “find your table” page for guests and Stripe payment checks. Pages are prerendered in six languages.</p>
-          <ul class="tags"><li>JavaScript</li><li>SVG</li><li>Netlify Functions</li><li>Netlify Blobs</li><li>Stripe</li><li>Resend</li><li>node:test</li><li>6 languages</li></ul>
-          <div class="actions">
-            <a class="btn primary" href="https://seatthefamily.com/" target="_blank" rel="noopener">Visit site</a>
-            <span class="private-note">Private repository</span>
           </div>
         </div>
       </article>
@@ -128,13 +69,41 @@
           <img src="talewood/card-duo.jpg" alt="A book open in Talewood on a half-folded iPhone Duo, with a ribbon bookmark between the pages" width="1440" height="900" loading="lazy" decoding="async">
         </a>
         <div class="body">
-          <h3>Talewood <small>2026 · free on the App Store</small></h3>
-          <p>An e-book reader for Mac, iPhone, iPad and iPhone Duo with on-device explanations and translations. On iPhone Duo a book opens as a two-page spread across the fold, and a ribbon bookmark comes down between the pages as you fold it. Books and reading positions sync through your own iCloud, so a book you read on one device continues on another. Start with the included guide to the Solar System.</p>
-          <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>macOS</li><li>iOS</li><li>CloudKit</li><li>EPUB · FB2 · DOCX · TXT</li><li>On-device AI</li></ul>
+          <h3>Talewood <small>2026 · Free on the App Store</small></h3>
+          <p>An e-book reader for Mac, iPhone and iPad with explanations and translations generated on the device. Books and reading positions sync through iCloud. <span class="rest">Opens EPUB, FB2, DOCX and TXT files. On iPhone Duo a book becomes a two-page spread across the fold, and a ribbon bookmark drops between the pages as the phone folds. A guide to the Solar System is included.</span></p><button class="more" type="button" aria-expanded="false" aria-label="Read more about Talewood">Read more</button>
+          <ul class="tags"><li>iOS</li><li>macOS</li><li>SwiftUI</li><li>CloudKit</li></ul>
           <div class="actions">
             <a class="btn primary" href="https://apps.apple.com/app/id6826629091" target="_blank" rel="noopener">App Store</a>
             <a class="btn" href="https://talewood.netlify.app/" target="_blank" rel="noopener">Project page</a>
             <a class="btn" href="https://talewood.netlify.app/support/" target="_blank" rel="noopener">Support</a>
+          </div>
+        </div>
+      </article>
+      <article class="card big wide" id="seat-the-family">
+        <a class="media" href="https://seatthefamily.com/" target="_blank" rel="noopener" aria-label="Open the Seat the Family website">
+          <img src="assets/shots/seat-the-family.jpg" alt="Seat the Family: the seating tab with the guest list and round tables, and a paper-style wedding invitation with reply buttons on a phone" width="1440" height="900" loading="lazy" decoding="async">
+        </a>
+        <div class="body">
+          <h3>Seat the Family <small>2026 · Web app</small></h3>
+          <p>A wedding seating planner with online payments. A greedy scoring algorithm fills the tables, keeping families together and feuding guests apart. <span class="rest">Randomised tests check the algorithm on 1,500 generated weddings. Guest lists import from CSV and Excel, and the room plan is a draggable, zoomable SVG. The front end is plain JavaScript with no framework or bundler. Plans are stored in the browser, or online behind a private link that two partners can edit at once, with a three-way merge. Serverless functions handle invitations, RSVPs, email, a QR table finder and Stripe payment checks. Pages are prerendered in six languages.</span></p><button class="more" type="button" aria-expanded="false" aria-label="Read more about Seat the Family">Read more</button>
+          <ul class="tags"><li>Web</li><li>JavaScript</li><li>SVG</li><li>Netlify</li><li>Stripe</li></ul>
+          <div class="actions">
+            <a class="btn primary" href="https://seatthefamily.com/" target="_blank" rel="noopener">Visit site</a>
+            <span class="private-note">Private code</span>
+          </div>
+        </div>
+      </article>
+      <article class="card big" id="mindweigh">
+        <a class="media mindweigh" href="https://mindweigh.netlify.app/" target="_blank" rel="noopener" aria-label="Open the Mindweigh web app">
+          <img src="assets/shots/mindweigh.jpg?v=2" alt="Mindweigh on an open iPhone Duo and two iPhones: the diary with its calendar of moods beside an opened thought record, picking feelings from coloured bubbles, and statistics with a mood chart" width="1440" height="900" loading="lazy" decoding="async">
+        </a>
+        <div class="body">
+          <h3>Mindweigh <small>2026 · Free on the App Store and the web</small></h3>
+          <p>A private journal for moods and thoughts, with a five-card exercise from cognitive behavioural therapy. The React Native app and the React website share one TypeScript core. <span class="rest">Entries support voice input, feelings are bubbles that grow with use, and statistics export to PDF. There are no accounts and no server. The app adds Apple Health, on-device suggestions and iCloud sync, and shows the diary as two pages on an open iPhone Duo. The website uses no state, UI, chart or animation libraries, works offline and is covered by unit and end-to-end tests. Available in ten languages.</span></p><button class="more" type="button" aria-expanded="false" aria-label="Read more about Mindweigh">Read more</button>
+          <ul class="tags"><li>iOS</li><li>Web</li><li>React Native</li><li>React</li><li>TypeScript</li></ul>
+          <div class="actions">
+            <a class="btn primary" href="https://apps.apple.com/app/id6843608283" target="_blank" rel="noopener">App Store</a>
+            <a class="btn" href="https://mindweigh.netlify.app/" target="_blank" rel="noopener">Open the web app</a>
           </div>
         </div>
       </article>
@@ -143,9 +112,9 @@
           <img src="familiar-local/card-duo-open.jpg" alt="Familiar Chat on an open iPhone Duo, with the chat list beside an answer about the Golden Gate Bridge and its photo" width="1440" height="900" loading="lazy" decoding="async">
         </a>
         <div class="body">
-          <h3>Familiar Chat <small>2026 · free on the Mac App Store</small></h3>
-          <p>A private chat app for Mac, iPhone, iPad and iPhone Duo that talks to Apple’s Foundation Models, so replies are written on the device, not on a server. For long documents and long chats you can turn on Apple’s larger model on Private Cloud Compute; it is off until you do. On iPhone Duo your chats and a conversation sit side by side, and closing it moves the chat to the outer screen. Ask about a PDF, a photo, the weather, places nearby or your calendar. Familiar Pro adds an Apple Watch app, widgets and templates. Chats sync through your own iCloud, with no account and no tracking.</p>
-          <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>macOS</li><li>iOS</li><li>watchOS</li><li>CloudKit</li><li>Apple Foundation Models</li><li>Private Cloud Compute</li><li>App Intents</li><li>WidgetKit</li><li>StoreKit 2</li><li>8 languages</li></ul>
+          <h3>Familiar Chat <small>2026 · Free on the Mac App Store</small></h3>
+          <p>A private chat app for Mac, iPhone and iPad built on Apple’s Foundation Models. Replies are generated on the device, with no account and no tracking. <span class="rest">Answers questions about PDFs, photos, the weather, nearby places and the calendar. Apple’s larger model on Private Cloud Compute is available for long documents and chats, and is off by default. Chats sync through iCloud. On iPhone Duo the chat list and a conversation sit side by side, and closing the phone moves the chat to the outer screen. Familiar Pro adds an Apple Watch app, widgets and templates.</span></p><button class="more" type="button" aria-expanded="false" aria-label="Read more about Familiar Chat">Read more</button>
+          <ul class="tags"><li>iOS</li><li>macOS</li><li>watchOS</li><li>SwiftUI</li><li>CloudKit</li></ul>
           <div class="actions">
             <a class="btn primary" href="https://apps.apple.com/app/id6826722530" target="_blank" rel="noopener">App Store</a>
             <a class="btn" href="https://familiarchat.netlify.app/" target="_blank" rel="noopener">Project page</a>
@@ -154,15 +123,15 @@
         </div>
       </article>
       <article class="card big wide" id="bmw-m5-f10">
-        <a class="media" href="bmw-driver/" target="_blank" rel="noopener" aria-label="Play the BMW M5 F10 driving demo">
-          <img src="assets/shots/bmw-m5-f10.jpg?rev=rain1" alt="A BMW M5 F10 at night in the rain, its tail lamps streaking the wet motorway, oncoming headlights ahead" width="1280" height="704" loading="lazy" decoding="async">
+        <a class="media" href="bmw-driver/" target="_blank" rel="noopener" aria-label="Play BMW Driver">
+          <img src="assets/shots/bmw-driver-snow.jpg" alt="A BMW caked in snow on a winter motorway at dusk, its right turn signal lit and MIKE on the number plate" width="1800" height="1125" loading="lazy" decoding="async">
         </a>
         <div class="body">
-          <h3>BMW M5 F10 <small>Driving simulation</small></h3>
-          <p>A real-time BMW M5 F10 driving simulation in Three.js and WebGL2: tyre and suspension physics, an M DCT gearbox and DSC, grip from asphalt to snow. A procedural motorway every visit, plus a real route rebuilt from OpenStreetMap and SRTM data. Traffic on the intelligent driver model, an autopilot that runs from police chases, a day and night cycle with weather in custom GLSL, and Web Audio engine sound with live radio.</p>
-          <ul class="tags"><li>Three.js</li><li>WebGL2</li><li>Vehicle physics</li><li>GLSL</li><li>glTF</li><li>Web Audio</li></ul>
+          <h3>BMW Driver <small>2026 · Browser demo</small></h3>
+          <p>A BMW driving simulation in Three.js and WebGL2. It models the tyres, suspension, M DCT gearbox and DSC, with grip that changes from asphalt to snow. <span class="rest">The motorway is procedural and different on every visit; a second route is rebuilt from OpenStreetMap and SRTM data. Traffic follows the intelligent driver model, and an autopilot drives until a key is pressed. The day and night cycle and the weather use custom GLSL. Engine sound and live radio run on Web Audio.</span></p><button class="more" type="button" aria-expanded="false" aria-label="Read more about BMW Driver">Read more</button>
+          <ul class="tags"><li>Web</li><li>Three.js</li><li>WebGL2</li><li>GLSL</li></ul>
           <div class="actions">
-            <a class="btn primary" href="bmw-driver/" target="_blank" rel="noopener">Live Demo</a>
+            <a class="btn primary" href="bmw-driver/" target="_blank" rel="noopener">Live demo</a>
             <a class="btn route" href="bmw-driver/?zp" target="_blank" rel="noopener" title="Dnipro to Zaporizhzhia on the N-08">Zaporizhzhia</a>
             <a class="btn" href="https://github.com/iodiot/bmw-driver" target="_blank" rel="noopener">Code</a>
           </div>
@@ -170,12 +139,12 @@
       </article>
       <article class="card big">
         <a class="media" href="https://iodiot.github.io/webgpu-ocean/" target="_blank" rel="noopener" aria-label="Open WebGPU Ocean live demo">
-          <img src="assets/shots/webgpu-ocean.webp" alt="WebGPU Ocean screenshot: sunset over the sea" width="960" height="540" loading="lazy">
+          <img src="assets/shots/webgpu-ocean-sunset.jpg" alt="WebGPU Ocean: a low sun over dark waves with its reflection on the water" width="1800" height="1125" loading="lazy" decoding="async">
         </a>
         <div class="body">
-          <h3>WebGPU Ocean</h3>
-          <p>A living ocean in your browser, built on Three.js and WebGPU. Every wave is simulated on the GPU in real time, from long 250&nbsp;m swells down to ripples a few centimetres across. Crests sharpen and break into foam, the water mirrors the sky, sparkles in the sun and glows where light shines through thin waves. Pick the weather: Calm, Breeze or Storm.</p>
-          <ul class="tags"><li>Three.js</li><li>WebGPURenderer</li><li>TSL compute</li><li>FFT</li><li>TypeScript</li></ul>
+          <h3>WebGPU Ocean <small>2026 · Browser demo</small></h3>
+          <p>An ocean simulation in Three.js and WebGPU. FFT compute passes generate the waves on the GPU, from 250 m swells to ripples a few centimetres across. <span class="rest">Wave crests sharpen and break into foam. The water reflects the sky, glints in the sun and lets light through thin waves. There are three sea states: Calm, Breeze and Storm. Requires a browser with WebGPU.</span></p><button class="more" type="button" aria-expanded="false" aria-label="Read more about WebGPU Ocean">Read more</button>
+          <ul class="tags"><li>Web</li><li>Three.js</li><li>WebGPU</li><li>TypeScript</li></ul>
           <div class="actions">
             <a class="btn primary" href="https://iodiot.github.io/webgpu-ocean/" target="_blank" rel="noopener">Live demo</a>
             <a class="btn" href="https://github.com/iodiot/webgpu-ocean" target="_blank" rel="noopener">Code</a>
@@ -185,16 +154,31 @@
       </article>
       <article class="card big">
         <a class="media" href="https://iodiot.github.io/webgpu-crowd/" target="_blank" rel="noopener" aria-label="Open WebGPU Crowd live demo">
-          <img src="assets/shots/webgpu-crowd.webp" alt="WebGPU Crowd screenshot" width="960" height="540">
+          <img src="assets/shots/webgpu-crowd-20k.jpg" alt="WebGPU Crowd: 20,000 agents flowing around round pillars" width="1800" height="1125" loading="lazy" decoding="async">
         </a>
         <div class="body">
-          <h3>WebGPU Crowd</h3>
-          <p>Crowd simulation running entirely on the GPU: boids flocking in WebGPU compute shaders (WGSL), with a spatial hash grid for neighbour lookups. Scales from 1k to 100k agents in real time, with live controls.</p>
-          <ul class="tags"><li>WebGPU</li><li>WGSL compute</li><li>Spatial hashing</li><li>TypeScript</li><li>Vite</li></ul>
+          <h3>WebGPU Crowd <small>2026 · Browser demo</small></h3>
+          <p>A crowd simulation that runs entirely on the GPU. WebGPU compute shaders move up to 100,000 agents in real time. <span class="rest">Agents follow boids rules written in WGSL, with a spatial hash grid for neighbour lookups. Live controls change the number of agents, their behaviour and their speed. Requires a browser with WebGPU.</span></p><button class="more" type="button" aria-expanded="false" aria-label="Read more about WebGPU Crowd">Read more</button>
+          <ul class="tags"><li>Web</li><li>WebGPU</li><li>WGSL</li><li>TypeScript</li></ul>
           <div class="actions">
             <a class="btn primary" href="https://iodiot.github.io/webgpu-crowd/" target="_blank" rel="noopener">Live demo</a>
             <a class="btn" href="https://github.com/iodiot/webgpu-crowd" target="_blank" rel="noopener">Code</a>
             <a class="btn" href="guide-webgpu-crowd/">Guide</a>
+          </div>
+        </div>
+      </article>
+      <article class="card big wide">
+        <a class="media" href="https://iodiot.github.io/globe-dashboard/" target="_blank" rel="noopener" aria-label="Open Globe Dashboard live demo">
+          <img src="assets/shots/globe-dashboard-30d.jpg" alt="Globe Dashboard: 30 days of earthquakes on a 3D globe, with a list, a timeline and a magnitude chart" width="1800" height="1125" loading="lazy" decoding="async">
+        </a>
+        <div class="body">
+          <h3>Globe Dashboard <small>2026 · Browser demo</small></h3>
+          <p>An earthquake dashboard on a 3D globe, fed by the USGS real-time feed. Every event is an instanced marker, and recent events pulse in a shader. <span class="rest">Selecting an event moves the camera to it. Filters, statistics and SVG charts stay in sync with the globe, a timeline replays the past month, and the URL stores the whole view. If the feed is unreachable, the page shows a labelled snapshot.</span></p><button class="more" type="button" aria-expanded="false" aria-label="Read more about Globe Dashboard">Read more</button>
+          <ul class="tags"><li>Web</li><li>React</li><li>Three.js</li><li>TypeScript</li></ul>
+          <div class="actions">
+            <a class="btn primary" href="https://iodiot.github.io/globe-dashboard/" target="_blank" rel="noopener">Live demo</a>
+            <a class="btn" href="https://github.com/iodiot/globe-dashboard" target="_blank" rel="noopener">Code</a>
+            <a class="btn" href="guide-globe-dashboard/">Guide</a>
           </div>
         </div>
       </article>
@@ -203,37 +187,22 @@
           <img src="assets/shots/dungeon-dash-20261112.webp" alt="Dungeon Dash gameplay: a green-robed mage, chained stone presses and rune coins in a torchlit dungeon" width="1440" height="900">
         </a>
         <div class="body">
-          <h3>Dungeon Dash</h3>
-          <p>A 3D dungeon runner with a hooded mage, animated traps, rune coins and atmospheric stone halls. Built with TypeScript and Three.js, with deterministic echo replays, touch and keyboard controls, reactive lighting and spatial sound. WebGPU rendering with a WebGL2 fallback for desktop and mobile browsers.</p>
-          <ul class="tags"><li>Three.js</li><li>WebGPU</li><li>WebGL2</li><li>TypeScript</li><li>Mobile</li></ul>
+          <h3>Dungeon Dash <small>2026 · Browser game</small></h3>
+          <p>A 3D dungeon runner in TypeScript and Three.js. It renders with WebGPU and falls back to WebGL2, on desktop and mobile. <span class="rest">The player guides a hooded mage past animated traps and collects rune coins. Echo replays are deterministic. The game supports touch and keyboard controls, with reactive lighting and spatial sound.</span></p><button class="more" type="button" aria-expanded="false" aria-label="Read more about Dungeon Dash">Read more</button>
+          <ul class="tags"><li>Web</li><li>Three.js</li><li>WebGPU</li><li>TypeScript</li></ul>
           <div class="actions">
             <a class="btn primary" href="https://iodiot.github.io/dungeon-dash-proto/" target="_blank" rel="noopener">Play online</a>
             <a class="btn" href="https://github.com/iodiot/dungeon-dash-proto" target="_blank" rel="noopener">Code</a>
           </div>
         </div>
       </article>
-      <article class="card big">
-        <a class="media" href="https://iodiot.github.io/globe-dashboard/" target="_blank" rel="noopener" aria-label="Open Globe Dashboard live demo">
-          <img src="assets/shots/globe-dashboard.webp" alt="Globe Dashboard screenshot: live earthquake dashboard around a 3D globe" width="960" height="540" loading="lazy">
-        </a>
-        <div class="body">
-          <h3>Globe Dashboard</h3>
-          <p>Live earthquake dashboard built around a 3D globe, streaming the USGS real-time feed. Every event is drawn as one instanced marker, and recent events pulse in a shader. Pick an event on the globe or in the list and the camera flies to it. Filters, stats and SVG charts stay in sync with the globe, a timeline replays the past month, and the whole view lives in the URL. Falls back to a labelled snapshot when the feed is unreachable.</p>
-          <ul class="tags"><li>React</li><li>TypeScript</li><li>Three.js / R3F</li><li>zustand</li><li>Vite</li><li>Vitest</li></ul>
-          <div class="actions">
-            <a class="btn primary" href="https://iodiot.github.io/globe-dashboard/" target="_blank" rel="noopener">Live demo</a>
-            <a class="btn" href="https://github.com/iodiot/globe-dashboard" target="_blank" rel="noopener">Code</a>
-            <a class="btn" href="guide-globe-dashboard/">Guide</a>
-          </div>
-        </div>
-      </article>
 
-      <article class="card big wide">
-        <a class="media" href="https://iodiot.github.io/bubbles.js/" target="_blank" rel="noopener" aria-label="Open bubbles.js live demo"><img src="assets/shots/bubbles-v2.webp" alt="bubbles.js: iridescent soap bubbles rendered in Three.js" loading="lazy" width="960" height="540"></a>
+      <article class="card big">
+        <a class="media" href="https://iodiot.github.io/bubbles.js/" target="_blank" rel="noopener" aria-label="Open bubbles.js live demo"><img src="assets/shots/bubbles-v3.jpg" alt="bubbles.js: thousands of iridescent soap bubbles" width="1800" height="1125" loading="lazy" decoding="async"></a>
         <div class="body">
-          <h3>bubbles.js <small>2021</small></h3>
-          <p>Thousands of iridescent soap bubbles on the GPU in Three.js: a GPGPU curl-noise simulation drawn in one instanced call, with ray-traced spheres, spectral thin-film interference and HDR reflections. Blow on them or pop them.</p>
-          <ul class="tags"><li>Three.js</li><li>GLSL</li><li>GPGPU</li><li>Instancing</li><li>Thin-film</li><li>TypeScript</li></ul>
+          <h3>bubbles.js <small>2021 · Browser demo</small></h3>
+          <p>A soap bubble simulation in Three.js. Thousands of bubbles move on the GPU and are drawn in one instanced call. <span class="rest">Curl noise drives the air flow. Each bubble is a ray-traced sphere with spectral thin-film interference and HDR reflections. The pointer blows the bubbles around, and a click pops them.</span></p><button class="more" type="button" aria-expanded="false" aria-label="Read more about bubbles.js">Read more</button>
+          <ul class="tags"><li>Web</li><li>Three.js</li><li>GLSL</li><li>TypeScript</li></ul>
           <div class="actions">
             <a class="btn primary" href="https://iodiot.github.io/bubbles.js/" target="_blank" rel="noopener">Live demo</a>
             <a class="btn" href="https://github.com/iodiot/bubbles.js" target="_blank" rel="noopener">Code</a>
@@ -244,7 +213,7 @@
   </section>
 
   <section id="playable-ads">
-    <h2><span>02</span> Playable Ads</h2>
+    <h2>Playable Ads</h2>
     <p class="section-lead">Short, interactive mobile ad concepts. Play the demos in your browser; source repositories are private.</p>
     <div class="featured">
       <article class="card big wide" id="tidemarch">
@@ -254,12 +223,12 @@
           <img src="assets/shots/tidemarch-victory.jpg" alt="TIDEMARCH victory screen with the captured castle and raised blue flag" width="405" height="720" loading="lazy" decoding="async">
         </a>
         <div class="body">
-          <h3>TIDEMARCH</h3>
-          <p>A mobile-first 3D crowd-runner playable concept. Guide a cobalt army across a sea causeway, choose arithmetic gates, dodge randomized mechanical traps and clash with red squads. Ground combat ends in a fortress siege: defeat the guardian, march through the gate and raise your blue flag. Animated GPU-instanced troops, soft shadows, moving sailboats, procedural water and a Web Audio battle score.</p>
-          <ul class="tags"><li>TypeScript</li><li>Three.js</li><li>WebGL2</li><li>GPU Instancing</li><li>Mobile · 9:16</li><li>Web Audio</li><li>Playable Ads</li></ul>
+          <h3>Tidemarch <small>2026 · Playable ad</small></h3>
+          <p>A playable ad concept: a 3D crowd runner that ends in a fortress siege. Built with Three.js for 9:16 mobile screens, with GPU-instanced troops. <span class="rest">The player leads an army along a sea causeway, chooses arithmetic gates, avoids randomised traps and fights red squads, then the fortress guardian. The scene has soft shadows, procedural water and a Web Audio score.</span></p><button class="more" type="button" aria-expanded="false" aria-label="Read more about Tidemarch">Read more</button>
+          <ul class="tags"><li>Web</li><li>Three.js</li><li>WebGL2</li><li>TypeScript</li></ul>
           <div class="actions">
             <a class="btn primary" href="tidemarch/" target="_blank" rel="noopener">Play demo</a>
-            <span class="private-note">Private repository</span>
+            <span class="private-note">Private code</span>
           </div>
         </div>
       </article>
@@ -270,12 +239,12 @@
           <img src="assets/shots/chain-reaction-result-v2.jpg" alt="Crystal Cascade end screen showing the actual run results" width="405" height="720" loading="lazy" decoding="async">
         </a>
         <div class="body">
-          <h3>Chain Reaction: Crystal Cascade</h3>
-          <p>A 30-second mobile playable ad in a glowing crystal cavern. Tap coloured cubes to build cascading combos and break the golden core's three seals. Seeded, solvable boards and limited moves reward finding the right chains, with an animated tap tutorial, reactive effects, sound and ambient music.</p>
-          <ul class="tags"><li>Three.js</li><li>WebGL2</li><li>JavaScript</li><li>Mobile · 9:16</li><li>Web Audio</li><li>Playable Ads</li></ul>
+          <h3>Chain Reaction: Crystal Cascade <small>2026 · Playable ad</small></h3>
+          <p>A 30-second playable ad: a cube puzzle in a crystal cavern. Built with Three.js for 9:16 mobile screens, with seeded, solvable boards. <span class="rest">Tapping coloured cubes builds cascading combos that break the three seals of a golden core, in a limited number of moves. The ad includes an animated tutorial, reactive effects, sound and ambient music.</span></p><button class="more" type="button" aria-expanded="false" aria-label="Read more about Chain Reaction: Crystal Cascade">Read more</button>
+          <ul class="tags"><li>Web</li><li>Three.js</li><li>WebGL2</li><li>JavaScript</li></ul>
           <div class="actions">
             <a class="btn primary" href="chain-reaction/" target="_blank" rel="noopener">Play demo</a>
-            <span class="private-note">Private repository</span>
+            <span class="private-note">Private code</span>
           </div>
         </div>
       </article>
@@ -284,12 +253,12 @@
           <img src="assets/shots/glow-rush.webp" alt="Glow Rush gameplay in three frames: the car on a neon avenue, Glow Mode in the center, and the car under a magenta sun" width="1200" height="750" loading="lazy" decoding="async">
         </a>
         <div class="body">
-          <h3>Glow Rush</h3>
-          <p>A 30-second playable ad concept for a neon night-city car runner. Players drag to steer, near misses charge a boost meter that triggers Glow Mode, and the run ends by smashing through a neon finish arch onto a store end card. It's built as a single-file HTML5 ad that exports for the major networks (AppLovin, Unity, ironSource, Google, Meta, Mintegral).</p>
-          <ul class="tags"><li>TypeScript</li><li>Three.js</li><li>WebGL2</li><li>Vite</li><li>UnrealBloom</li><li>glTF/meshopt</li><li>MRAID</li><li>Playable Ads</li><li>HTML5</li></ul>
+          <h3>Glow Rush <small>2026 · Playable ad</small></h3>
+          <p>A 30-second playable ad concept: a car runner in a neon city at night. Built with Three.js as a single HTML5 file that exports for the major ad networks. <span class="rest">The player drags to steer. Near misses charge a boost meter that triggers Glow Mode, and the run ends on a store end card. Exports cover AppLovin, Unity, ironSource, Google, Meta and Mintegral.</span></p><button class="more" type="button" aria-expanded="false" aria-label="Read more about Glow Rush">Read more</button>
+          <ul class="tags"><li>Web</li><li>Three.js</li><li>WebGL2</li><li>TypeScript</li><li>MRAID</li></ul>
           <div class="actions">
             <a class="btn primary" href="glow-rush/" target="_blank" rel="noopener">Play demo</a>
-            <span class="private-note">Private repository</span>
+            <span class="private-note">Private code</span>
           </div>
         </div>
       </article>
@@ -297,64 +266,63 @@
   </section>
 
   <section id="work">
-    <h2><span>03</span> Selected graphics work</h2>
+    <h2>Selected graphics work</h2>
     <p class="section-lead">A shipped mobile game, plus earlier experiments in GPU rendering and simulation.</p>
     <div class="grid">
       <article class="card wide game">
         <a class="media" href="https://apps.apple.com/us/app/redungeon/id1119569595" target="_blank" rel="noopener"><img src="assets/shots/redungeon.webp" alt="Redungeon App Store screenshots: endless dungeon, hardcore gameplay, special abilities" loading="lazy" width="1538" height="900"></a>
         <div class="body">
-          <h3>Redungeon <small>2016</small></h3>
-          <p>Endless dungeon crawler for iOS and Android, published by Nitrome: random, increasingly difficult dungeons, dozens of traps and unlockable characters with unique skills.</p>
-          <p><strong>Apple Editors’ Choice</strong>, rated <strong>4.6/5</strong> from 1.3K+ App Store ratings, and <strong>1M+ downloads per platform</strong>. Built in Unity / C# at Eneminds, the studio I co-founded; I built everything except the design.</p>
-          <ul class="tags"><li>Unity</li><li>C#</li><li>iOS</li><li>Android</li><li>Game</li></ul>
+          <h3>Redungeon <small>2016 · Mobile game</small></h3>
+          <p>An endless dungeon crawler for iOS and Android, published by Nitrome. <strong>App Store Editors’ Choice</strong>, rated <strong>4.6/5</strong>, with <strong>1M+ downloads per platform</strong>. <span class="rest">Dungeons are random and get harder, with dozens of traps and unlockable characters with unique skills. Built in Unity and C# at Eneminds, the studio I co-founded; I built everything except the design. The score is based on 1.3K+ App Store ratings.</span></p><button class="more" type="button" aria-expanded="false" aria-label="Read more about Redungeon">Read more</button>
+          <ul class="tags"><li>iOS</li><li>Android</li><li>Unity</li><li>C#</li></ul>
           <div class="actions">
             <a class="btn primary" href="https://apps.apple.com/us/app/redungeon/id1119569595" target="_blank" rel="noopener">App Store</a>
-            <span class="private-note">Source code is private</span>
+            <span class="private-note">Private code</span>
           </div>
         </div>
       </article>
       <article class="card">
         <a class="media" href="https://github.com/iodiot/GpuFluid" target="_blank" rel="noopener"><img src="assets/shots/gpufluid-2026.webp" alt="GpuFluid 2026: coloured dye swirling around an obstacle" loading="lazy" width="640" height="640"></a>
         <div class="body">
-          <h3>GpuFluid <small>2014 · refreshed 2026</small></h3>
-          <p>C++ / OpenGL fluid solver on the GPU: advection, buoyancy and a Jacobi pressure solve as shader passes. Refreshed in 2026 with coloured dye, vorticity confinement, a 512 grid and a cross-platform CMake + GLFW build.</p>
-          <ul class="tags"><li>C++</li><li>OpenGL</li><li>GLSL</li><li>Navier–Stokes</li></ul>
-          <a class="code-link" href="https://github.com/iodiot/GpuFluid" target="_blank" rel="noopener">View code →</a>
+          <h3>GpuFluid <small>2014 · Refreshed in 2026</small></h3>
+          <p>A fluid solver on the GPU in C++ and OpenGL. Advection, buoyancy and a Jacobi pressure solve run as shader passes. <span class="rest">The 2026 version adds coloured dye, vorticity confinement, a 512 grid and a cross-platform build with CMake and GLFW.</span></p><button class="more" type="button" aria-expanded="false" aria-label="Read more about GpuFluid">Read more</button>
+          <ul class="tags"><li>C++</li><li>OpenGL</li><li>GLSL</li></ul>
+          <div class="actions"><a class="btn" href="https://github.com/iodiot/GpuFluid" target="_blank" rel="noopener">Code</a></div>
         </div>
       </article>
       <article class="card">
         <a class="media" href="https://github.com/iodiot/GpuRayTracer" target="_blank" rel="noopener"><img src="assets/shots/gpuraytracer-2026.webp" alt="GpuRayTracer: shiny metal spheres reflecting a checkerboard floor" loading="lazy" width="960" height="600"></a>
         <div class="body">
-          <h3>GpuRayTracer <small>2015 · refreshed 2026</small></h3>
-          <p>Shiny metal spheres on an endless checkerboard, ray traced live on the GPU, with every pixel worked out in a single C++ / OpenGL shader. Light bounces twice between the spheres, shadows fall soft from an area light and the lighting slowly shifts as you watch. Refreshed in 2026 with a new look and a cross-platform CMake build.</p>
-          <ul class="tags"><li>C++</li><li>OpenGL</li><li>GLSL</li><li>Ray tracing</li></ul>
-          <a class="code-link" href="https://github.com/iodiot/GpuRayTracer" target="_blank" rel="noopener">View code →</a>
+          <h3>GpuRayTracer <small>2015 · Refreshed in 2026</small></h3>
+          <p>A real-time ray tracer in C++ and OpenGL. A single shader computes every pixel of metal spheres on an endless checkerboard. <span class="rest">Light bounces twice between the spheres, an area light casts soft shadows, and the lighting shifts slowly over time. The 2026 version adds a new look and a cross-platform CMake build.</span></p><button class="more" type="button" aria-expanded="false" aria-label="Read more about GpuRayTracer">Read more</button>
+          <ul class="tags"><li>C++</li><li>OpenGL</li><li>GLSL</li></ul>
+          <div class="actions"><a class="btn" href="https://github.com/iodiot/GpuRayTracer" target="_blank" rel="noopener">Code</a></div>
         </div>
       </article>
       <article class="card">
         <a class="media" href="https://github.com/iodiot/GpuVoxels" target="_blank" rel="noopener"><img src="assets/shots/gpuvoxels-2026.webp" alt="GpuVoxels: a voxel island with a winding blue river and autumn trees, as a sphere flies over the treetops" loading="lazy" width="720" height="405"></a>
         <div class="body">
-          <h3>GpuVoxels <small>2015 · refreshed 2026</small></h3>
-          <p>A little blocky island in autumn colours, ray cast live on the GPU from a 64×64×64 grid of voxels stored as an OpenGL 3D texture. Every pixel walks through the grid block by block until it hits the ground, a tree or the winding river, while a ball drifts over the treetops. Written in C++ and GLSL, and refreshed in 2026 with a new scene.</p>
-          <ul class="tags"><li>C++</li><li>OpenGL</li><li>GLSL</li><li>Voxel ray casting</li></ul>
-          <a class="code-link" href="https://github.com/iodiot/GpuVoxels" target="_blank" rel="noopener">View code →</a>
+          <h3>GpuVoxels <small>2015 · Refreshed in 2026</small></h3>
+          <p>A voxel ray caster in C++ and OpenGL. Each pixel steps through a 64×64×64 grid, stored as a 3D texture, until it hits a block. <span class="rest">The scene is an autumn island with trees, a winding river and a ball that drifts over the treetops. It was rebuilt for the 2026 version.</span></p><button class="more" type="button" aria-expanded="false" aria-label="Read more about GpuVoxels">Read more</button>
+          <ul class="tags"><li>C++</li><li>OpenGL</li><li>GLSL</li></ul>
+          <div class="actions"><a class="btn" href="https://github.com/iodiot/GpuVoxels" target="_blank" rel="noopener">Code</a></div>
         </div>
       </article>
     </div>
   </section>
 
   <section id="experience">
-    <h2><span>04</span> Professional highlights</h2>
+    <h2>Professional highlights</h2>
     <div class="highlights">
       <article class="hl">
         <p class="hl-org">RedCore · RedCore Town</p>
         <h3>Owned RedCore Town end to end</h3>
-        <p>Product owner and lead engineer of RedCore Town, from development to production. Revived the existing 3D web app and made it stable in production, cut scene loading <strong>3x</strong> by optimizing GLB assets, memory and S3 delivery, and built a standalone Angular app shipped as an npm package. Then created <strong>RedCore Town 2100</strong>: a huge interactive 3D city with mini-games and a fully redesigned visual identity.</p>
+        <p>Product owner and lead engineer of RedCore Town, from development to production. Revived the existing 3D web app and made it stable in production, cut the city’s load time <strong>from ~10 s to 1–2 s</strong> by optimizing GLB assets, memory and S3 delivery, and built a standalone Angular app shipped as an npm package. Then created <strong>RedCore Town 2100</strong>: a huge interactive 3D city with mini-games and a fully redesigned visual identity.</p>
       </article>
       <article class="hl">
         <p class="hl-org">Vimeo · Venues</p>
         <h3>Brought 10,000-person virtual events to life</h3>
-        <p>Led the 3D side of Vimeo Venues, a virtual conference world where thousands of attendees walk, gather and network as live avatars. Built the crowd engine from the ground up: <strong>up to 10,000 avatars at a stable 60+ FPS</strong> right in the browser on everyday laptops, owning everything from simulation and rendering to product integration in a team of 10.</p>
+        <p>Led the 3D side of Vimeo Venues, a virtual conference world where thousands of attendees walk, gather and network as live avatars. Built the crowd engine from the ground up: <strong>up to 10,000 avatars at a stable 60+ FPS</strong> right in the browser on mid-range hardware, owning everything from simulation and rendering to product integration in a team of 10.</p>
       </article>
       <article class="hl">
         <p class="hl-org">Vimeo · Live Events</p>
@@ -370,15 +338,15 @@
   </section>
 
   <section id="tutorial">
-    <h2><span>05</span> Tutorial</h2>
+    <h2>Tutorial</h2>
     <p class="section-lead">A step-by-step series on 3D for the web, written for frontend developers.</p>
     <div class="grid">
       <article class="card wide">
-        <a class="media series" href="https://iodiot.github.io/3d-tutorial/part-1-first-scene/" aria-label="Open Part 1: Your First Scene"><img src="assets/shots/threejs-tutorial.webp" alt="Three.js from Scratch cover: a lit brick cube on a tiled floor, with a tray of material spheres" loading="lazy" width="1200" height="630"></a>
+        <a class="media series" href="https://iodiot.github.io/3d-tutorial/part-1-first-scene/" aria-label="Open Part 1: Your First Scene"><img src="assets/shots/threejs-tutorial-playground.jpg" alt="The physics playground from part 8 of the series: a tower of coloured blocks among scattered shapes" width="1800" height="1125" loading="lazy" decoding="async"></a>
         <div class="body">
-          <h3>Three.js from Scratch <small>2026 · 8 parts</small></h3>
-          <p>The series is complete in eight parts, from a first lit cube to shaders, WebGPU and physics. Diagrams, screenshots and a live demo in every part.</p>
-          <ul class="tags"><li>Three.js</li><li>WebGL</li><li>WebGPU</li><li>Tutorial</li></ul>
+          <h3>Three.js from Scratch <small>2026 · Tutorial in 8 parts</small></h3>
+          <p>A tutorial series on 3D for the web, from a first lit cube to shaders, WebGPU and physics. Every part has diagrams, screenshots and a live demo. <span class="rest">The parts cover a first scene; geometry, materials and textures; models, light and shadows; shaders; WebGPU and TSL; post-processing; performance; and interaction with physics.</span></p><button class="more" type="button" aria-expanded="false" aria-label="Read more about Three.js from Scratch">Read more</button>
+          <ul class="tags"><li>Three.js</li><li>WebGL</li><li>WebGPU</li></ul>
           <ol class="series-parts">
             <li><a href="https://iodiot.github.io/3d-tutorial/part-1-first-scene/" title="Your First Scene" aria-label="Part 1: Your First Scene">1</a></li>
             <li><a href="https://iodiot.github.io/3d-tutorial/part-2-geometry-materials-textures/" title="Geometry, Materials and Textures" aria-label="Part 2: Geometry, Materials and Textures">2</a></li>
@@ -399,7 +367,7 @@
   </section>
 
   <section id="aoc">
-    <h2><span>06</span> Advent of Code</h2>
+    <h2>Advent of Code</h2>
     <p class="section-lead">Solved by hand, year after year, across five languages. Day counts are the days with a solution committed in each repo.</p>
     <div class="aoc">
       <a class="year" href="https://github.com/iodiot/Advent-of-Code-2025" target="_blank" rel="noopener">
@@ -451,92 +419,92 @@
   </section>
 
   <section id="writing">
-    <h2><span>07</span> Writing</h2>
+    <h2>Writing</h2>
     <p class="section-lead">Posts on math, physics and programming.</p>
-    <h3 class="writing-sub">Math, physics &amp; programming</h3>
-    <ul class="posts">
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/pista-sol-data/">10,000 Padel Courts and Their Shadows: The Data Behind Pista Sol</a>
+    
+    <ul class="posts"><li class="post"><a class="pt" href="https://iodiot.github.io/blog/pista-sol-data/">10,000 Padel Courts and Their Shadows: The Data Behind Pista Sol</a>
         <span class="pm"><time datetime="2026-12-12">Dec 2026</time><span class="topic prog">programming</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/apple-on-device-model/">31 Tools and 8K of Context: Getting the Most out of Apple&#x27;s On-Device Model</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/apple-on-device-model/">31 Tools and 8K of Context: Getting the Most out of Apple&#x27;s On-Device Model</a>
         <span class="pm"><time datetime="2026-12-08">Dec 2026</time><span class="topic prog">programming</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/dont-like-math/">You Don&#x27;t Like Math? Then We&#x27;re Coming to You</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/dont-like-math/">You Don&#x27;t Like Math? Then We&#x27;re Coming to You</a>
         <span class="pm"><time datetime="2012-10-23">Oct 2012</time><span class="topic math">math</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/obfuscated/">OBFUSCATED</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/obfuscated/">OBFUSCATED</a>
         <span class="pm"><time datetime="2012-10-19">Oct 2012</time><span class="topic prog">programming</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/code-comments/">// the below code needs to be commented out</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/code-comments/">// the below code needs to be commented out</a>
         <span class="pm"><time datetime="2012-10-17">Oct 2012</time><span class="topic prog">programming</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/per-aspera-ad-astra/">Per Aspera ad Astra</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/per-aspera-ad-astra/">Per Aspera ad Astra</a>
         <span class="pm"><time datetime="2012-10-10">Oct 2012</time><span class="topic phys">physics</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/mark-v-shaney/">Mark V. Shaney</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/mark-v-shaney/">Mark V. Shaney</a>
         <span class="pm"><time datetime="2012-10-05">Oct 2012</time><span class="topic prog">programming</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/how-to-draw-a-wall/">How Do You Draw a Wall?</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/how-to-draw-a-wall/">How Do You Draw a Wall?</a>
         <span class="pm"><time datetime="2012-10-05">Oct 2012</time><span class="topic prog">programming</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/how-do-you-use-your-gpu/">So How Do You Use Your GPU?</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/how-do-you-use-your-gpu/">So How Do You Use Your GPU?</a>
         <span class="pm"><time datetime="2012-10-02">Oct 2012</time><span class="topic prog">programming</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/year-11111011100/">The Year 11111011100</a>
-        <span class="pm"><time datetime="2010-10-12">Oct 2010</time><span class="topic phys">physics</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/quantum-leap/">Quantum Leap</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/year-11111011100/">The Year 11111011100</a>
+        <span class="pm"><time datetime="2010-10-12">Oct 2010</time><span class="topic phys">physics</span></span></li></ul>
+<details class="older"><summary>26 older posts</summary><ul class="posts"><li class="post"><a class="pt" href="https://iodiot.github.io/blog/quantum-leap/">Quantum Leap</a>
         <span class="pm"><time datetime="2010-10-10">Oct 2010</time><span class="topic phys">physics</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/fractal-geometry-of-nature/">The Fractal Geometry of Nature</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/fractal-geometry-of-nature/">The Fractal Geometry of Nature</a>
         <span class="pm"><time datetime="2010-09-16">Sep 2010</time><span class="topic math">math</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/the-return/">The Return</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/the-return/">The Return</a>
         <span class="pm"><time datetime="2010-08-31">Aug 2010</time><span class="topic phys">physics</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/sound-in-a-vacuum/">Sound in a Vacuum</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/sound-in-a-vacuum/">Sound in a Vacuum</a>
         <span class="pm"><time datetime="2010-08-30">Aug 2010</time><span class="topic phys">physics</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/hilbert-stories/">Stories About Hilbert</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/hilbert-stories/">Stories About Hilbert</a>
         <span class="pm"><time datetime="2010-08-25">Aug 2010</time><span class="topic math">math</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/feynman-shuttle-ice-water/">Feynman, the Shuttle and Ice Water</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/feynman-shuttle-ice-water/">Feynman, the Shuttle and Ice Water</a>
         <span class="pm"><time datetime="2010-08-15">Aug 2010</time><span class="topic phys">physics</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/moon-dust/">Moon Dust and the Collapse of Modern Science</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/moon-dust/">Moon Dust and the Collapse of Modern Science</a>
         <span class="pm"><time datetime="2010-08-08">Aug 2010</time><span class="topic phys">physics</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/saturn-rings/">Fear and Loathing in the Rings of Saturn</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/saturn-rings/">Fear and Loathing in the Rings of Saturn</a>
         <span class="pm"><time datetime="2010-08-03">Aug 2010</time><span class="topic phys">physics</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/apollo-moon-myths/">Apollo and the Moon Myths</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/apollo-moon-myths/">Apollo and the Moon Myths</a>
         <span class="pm"><time datetime="2010-07-31">Jul 2010</time><span class="topic phys">physics</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/birth-of-complexity/">The Birth of Complexity</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/birth-of-complexity/">The Birth of Complexity</a>
         <span class="pm"><time datetime="2010-07-28">Jul 2010</time><span class="topic phys">physics</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/unnatural-selection/">Unnatural Selection</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/unnatural-selection/">Unnatural Selection</a>
         <span class="pm"><time datetime="2010-06-13">Jun 2010</time><span class="topic prog">programming</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/program-evolution/">Program Evolution</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/program-evolution/">Program Evolution</a>
         <span class="pm"><time datetime="2008-04-27">Apr 2008</time><span class="topic prog">programming</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/big-lint-party/">Big Lint Party</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/big-lint-party/">Big Lint Party</a>
         <span class="pm"><time datetime="2008-04-27">Apr 2008</time><span class="topic prog">programming</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/mathematical-freedom/">Mathematical Freedom</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/mathematical-freedom/">Mathematical Freedom</a>
         <span class="pm"><time datetime="2008-04-12">Apr 2008</time><span class="topic math">math</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/elegant-whitespace/">Elegant Whitespace</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/elegant-whitespace/">Elegant Whitespace</a>
         <span class="pm"><time datetime="2008-02-11">Feb 2008</time><span class="topic prog">programming</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/whats-in-your-number/">What&#x27;s in Your Number?</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/whats-in-your-number/">What&#x27;s in Your Number?</a>
         <span class="pm"><time datetime="2008-01-05">Jan 2008</time><span class="topic math">math</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/philosophy-of-programs/">The Philosophy of Programs</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/philosophy-of-programs/">The Philosophy of Programs</a>
         <span class="pm"><time datetime="2007-11-21">Nov 2007</time><span class="topic prog">programming</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/word-generator/">Word Generator</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/word-generator/">Word Generator</a>
         <span class="pm"><time datetime="2007-11-08">Nov 2007</time><span class="topic math">math</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/an-ordinary-series/">An Ordinary Series</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/an-ordinary-series/">An Ordinary Series</a>
         <span class="pm"><time datetime="2007-11-06">Nov 2007</time><span class="topic math">math</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/monkey-and-weight/">The Monkey and the Weight</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/monkey-and-weight/">The Monkey and the Weight</a>
         <span class="pm"><time datetime="2007-10-23">Oct 2007</time><span class="topic math">math</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/a-couple-of-glitches/">A Couple of Glitches</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/a-couple-of-glitches/">A Couple of Glitches</a>
         <span class="pm"><time datetime="2007-10-05">Oct 2007</time><span class="topic prog">programming</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/magicicada/">Magicicada</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/magicicada/">Magicicada</a>
         <span class="pm"><time datetime="2007-09-12">Sep 2007</time><span class="topic math">math</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/solve-this/">Solve This</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/solve-this/">Solve This</a>
         <span class="pm"><time datetime="2007-09-02">Sep 2007</time><span class="topic math">math</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/leaf-gif/">leaf.gif</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/leaf-gif/">leaf.gif</a>
         <span class="pm"><time datetime="2007-08-23">Aug 2007</time><span class="topic math">math</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/analytical-engine/">The Analytical Engine</a>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/analytical-engine/">The Analytical Engine</a>
         <span class="pm"><time datetime="2007-08-09">Aug 2007</time><span class="topic math">math</span></span></li>
-      <li class="post"><a class="pt" href="https://iodiot.github.io/blog/a-cute-formula/">A Cute Formula</a>
-        <span class="pm"><time datetime="2007-08-05">Aug 2007</time><span class="topic math">math</span></span></li>
-    </ul>
+<li class="post"><a class="pt" href="https://iodiot.github.io/blog/a-cute-formula/">A Cute Formula</a>
+        <span class="pm"><time datetime="2007-08-05">Aug 2007</time><span class="topic math">math</span></span></li></ul></details>
     <p class="writing-more"><a class="btn" href="https://iodiot.github.io/blog/">Read the blog →</a> <a class="btn" href="https://github.com/iodiot/blog" target="_blank" rel="noopener">Source on GitHub</a></p>
   </section>
 </main>
-
 <footer>
   <p>© <span id="y">2026</span> Mike Smahin · Barcelona</p>
-  <p><a href="mailto:iodiot@gmail.com">iodiot@gmail.com</a> · <a href="https://github.com/iodiot" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/mike-smahin-48608226" target="_blank" rel="noopener">LinkedIn</a> · <a href="cv.pdf?v=2" target="_blank" rel="noopener">CV</a></p>
+  <p><a href="mailto:iodiot@gmail.com">iodiot@gmail.com</a> · <a href="https://github.com/iodiot" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/mike-smahin-48608226" target="_blank" rel="noopener">LinkedIn</a> · <a href="cv.pdf?v=3" target="_blank" rel="noopener">CV</a></p>
 </footer>
-<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+<script src="scream.js?v=1"></script>
+<script>{const n=document.querySelector('.nav'),b=n.querySelector('.menu'),set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'};b.onclick=()=>set(!n.classList.contains('open'));document.addEventListener('click',e=>{if(!n.contains(e.target)||e.target.closest('a'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}})}</script>
+<script>document.querySelectorAll('.more').forEach(b=>b.addEventListener('click',()=>{const o=b.closest('.card').classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',b.getAttribute('aria-label').replace(/^(Read more|Show less)/,o?'Show less':'Read more'));b.textContent=o?'Show less':'Read more'}))</script>
+<script>{const h=document.querySelector('h1'),f=()=>document.body.classList.toggle('past',h.getBoundingClientRect().top<64);addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()}</script>
 <script data-goatcounter="https://iodiot.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
