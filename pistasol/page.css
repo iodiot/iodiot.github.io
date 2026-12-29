@@ -15,6 +15,9 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 header.top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
 header.top nav a{text-decoration:none;color:var(--text)}
 header.top nav a:hover{text-decoration:underline}
+.brand{flex:none;white-space:nowrap}
+.lang{flex:none;font-size:15px;font-weight:700;text-decoration:none;padding:7px 14px;border-radius:999px;background:var(--sheet);box-shadow:0 1px 4px rgba(74,46,34,.15)}
+.lang:hover{background:#fff}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:40px 0 64px}
 .hero h1{font-size:clamp(38px,5.4vw,60px);line-height:1.05;letter-spacing:-.02em;margin:0 0 18px}
 .hero .lead{font-size:20px;color:var(--text);margin:0 0 22px;max-width:520px}

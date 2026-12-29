@@ -1,6 +1,8 @@
 /* iPhone Duo unfolds by itself once, and then by the slider. */
 {
 const $=(s,r=document)=>r.querySelector(s);
+// each language has its own screens; the addresses are counted from this file
+const here=document.currentScript.src,picture=(which,usual)=>new URL($('#fold').dataset[which]||usual,here).href;
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp=v=>Math.min(1,Math.max(0,v)),calm=t=>t*t*(3-2*t);
 const seenOnce=(el,then,threshold=.5)=>{const eye=new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting){eye.disconnect();then()}},{threshold});eye.observe(el)};
@@ -55,7 +57,7 @@ const seenOnce=(el,then,threshold=.5)=>{const eye=new IntersectionObserver(e=>{i
     seam.getContext('2d').drawImage(open,open.naturalWidth/2-1,0,2,open.naturalHeight,0,0,1,600);
     stage.classList.add('ready');
   };
-  const ready=Promise.all([load('duo-open.jpg?v=2'),load('duo-outer.jpg?v=2')]).then(pictures=>{
+  const ready=Promise.all([load(picture('open','duo-open.jpg?v=2')),load(picture('outer','duo-outer.jpg?v=2'))]).then(pictures=>{
     paint(pictures);
     let was=stage.offsetWidth,wait=0;
     new ResizeObserver(()=>{if(stage.offsetWidth!==was){clearTimeout(wait);wait=setTimeout(()=>{was=stage.offsetWidth;paint(pictures)},200)}}).observe(stage);

@@ -2,12 +2,15 @@
 // from the app. The shade is worked out here from them, by the app's own rules, so it glides with the time.
 // Drag the slider or the sun itself; until then the day goes by on its own while the picture is on screen.
 (async () => {
+  const here = document.currentScript.src, T = document.documentElement.lang === 'es'
+    ? {shade: 'Todas las pistas están a la sombra', sun: 'Todas las pistas están al sol', inShade: 'a la sombra', partly: 'a medias', inSun: 'al sol', pause: 'Pausa', play: 'Reproducir el día'}
+    : {shade: 'All the courts are in the shade', sun: 'All the courts are in the sun', inShade: 'in the shade', partly: 'partly', inSun: 'in the sun', pause: 'Pause', play: 'Play the day'};
   const root = document.getElementById('day'); if (!root) return;
   const canvas = root.querySelector('canvas'), range = root.querySelector('input'), clock = root.querySelector('.clock'),
     says = root.querySelector('.says'), track = root.querySelector('.track'), play = root.querySelector('.play');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let data;
-  try { data = await (await fetch('day.json?v=2')).json(); } catch { root.hidden = true; return; }
+  try { data = await (await fetch(new URL('day.json?v=2', here))).json(); } catch { root.hidden = true; return; }
   const C = {land: '#F3E4CB', crown: '#93AB74', sun: '#FFC53D', shade: '#5B7CFA', glass: 'rgba(174,140,73,.3)', ink: '#2B2D5C', line: '#fff', ring: '#E9DFD0'};
   const steps = data.steps.map(([m, a, h, c]) => ({m, a, h, c})), first = steps[0].m, last = steps[steps.length - 1].m, half = data.half;
   const RAD = Math.PI / 180, WALL = 4, LONGEST = 300, EYE = 215;   // the back wall, the longest shade and the eye over the map, in metres
@@ -118,13 +121,13 @@
     const n = [...sun.c].filter(q => q === 'h').length, some = [...sun.c].filter(q => q === 'p').length, all = sun.c.length;
     const shown = Math.round(now / 5) * 5;
     clock.textContent = time(shown);
-    says.textContent = n === all ? 'All the courts are in the shade' : n + some === 0 ? 'All the courts are in the sun'
-      : [n && `${n} in the shade`, some && `${some} partly`, `${all - n - some} in the sun`].filter(q => q && !q.startsWith('0 ')).join(' · ');
+    says.textContent = n === all ? T.shade : n + some === 0 ? T.sun
+      : [n && `${n} ${T.inShade}`, some && `${some} ${T.partly}`, `${all - n - some} ${T.inSun}`].filter(q => q && !q.startsWith('0 ')).join(' · ');
     range.value = now; range.setAttribute('aria-valuetext', `${time(shown)}. ${says.textContent}`);
   }
 
   let going = !still.matches, seen = false, before = 0;
-  const label = () => { play.setAttribute('aria-label', going ? 'Pause' : 'Play the day'); play.dataset.on = going; };
+  const label = () => { play.setAttribute('aria-label', going ? T.pause : T.play); play.dataset.on = going; };
   function frame(t) {
     if (!going || !seen) { before = 0; return; }
     if (before) { now += Math.min(t - before, 100) / 1000 * 55; if (now >= last) now = first; draw(); }
