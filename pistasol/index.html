@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pista Sol — Sun and shade on padel courts</title>
-  <meta name="description" content="A free iPhone app that shows which padel courts in Barcelona, Madrid, Rome, Milan, Lisbon, Seville, the Canary Islands, Mallorca, Granada, València, Murcia, Málaga, Alicante, Porto, Marbella, Warsaw, Kraków, Kyiv, Miami, Houston, Austin, Dallas, San Francisco, New York, Los Angeles, Palm Beach, San Diego, Mexico City, Monterrey, Guadalajara, Chihuahua and Bali are in the sun or in the shade at any hour, which end gets the sun in the eyes, the weather and wind, and what each club has. With widgets, and with Pista Sol Pro the club’s week, a plan for the match and an Apple Watch app.">
+  <meta name="description" content="A free app for iPhone and iPad that shows which padel courts in Barcelona, Madrid, Rome, Milan, Lisbon, Seville, the Canary Islands, Mallorca, Granada, València, Murcia, Málaga, Alicante, Porto, Marbella, Warsaw, Kraków, Kyiv, Miami, Houston, Austin, Dallas, San Francisco, New York, Los Angeles, Palm Beach, San Diego, Mexico City, Monterrey, Guadalajara, Chihuahua and Bali are in the sun or in the shade at any hour, which end gets the sun in the eyes, the wind across the court, when it dries after the rain, and what each club has. With widgets, and with Pista Sol Pro the club’s week, a plan for the match and an Apple Watch app.">
   <link rel="canonical" href="https://pistasol.netlify.app/">
   <meta name="theme-color" content="#F3E6CF">
   <meta name="apple-itunes-app" content="app-id=6845448587">
@@ -13,17 +13,19 @@
   <meta property="og:url" content="https://pistasol.netlify.app/">
   <meta property="og:title" content="Pista Sol — Sun and shade on padel courts">
   <meta property="og:description" content="Padel courts in Barcelona, Madrid, Rome, Milan, Lisbon, Seville, the Canary Islands, Mallorca, Granada, València, Murcia, Málaga, Alicante, Porto, Marbella, Warsaw, Kraków, Kyiv, Miami, Houston, Austin, Dallas, San Francisco, New York, Los Angeles, Palm Beach, San Diego, Mexico City, Monterrey, Guadalajara, Chihuahua and Bali. Pick a court and a time: see the shade from nearby buildings and trees, who gets the sun in the eyes, the wind across the court and the weather.">
-  <meta property="og:image" content="https://pistasol.netlify.app/card-portfolio.jpg?v=11">
+  <meta property="og:image" content="https://pistasol.netlify.app/card-portfolio.jpg?v=12">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="app-icon.png" type="image/png">
-  <link rel="apple-touch-icon" href="app-icon.png">
-  <link rel="stylesheet" href="page.css?v=7">
+  <link rel="icon" href="app-icon.png?v=2" type="image/png">
+  <link rel="apple-touch-icon" href="app-icon.png?v=2">
+  <link rel="stylesheet" href="page.css?v=8">
 </head>
 <body>
   <div class="wrap">
     <header class="top">
-      <a class="brand" href="./"><img src="app-icon.png" alt="" width="36" height="36">Pista Sol</a>
+      <a class="brand" href="./"><img src="app-icon.png?v=2" alt="" width="36" height="36">Pista Sol</a>
       <nav aria-label="Page sections">
+        <a href="#court">The court</a>
+        <a href="#ipad">iPad</a>
         <a href="#duo">iPhone Duo</a>
         <a href="#features">Features</a>
         <a href="#night">Night</a>
@@ -38,31 +40,59 @@
     <main>
       <div class="hero">
         <div>
-          <p class="eyebrow">Free iPhone app · Padel</p>
+          <p class="eyebrow">Free for iPhone and iPad · Padel</p>
           <h1>Know when the sun is on your padel court.</h1>
           <p class="lead">Pista Sol shows the padel courts of thirty-two cities, from Barcelona and Madrid to Rome, Warsaw, New York, Mexico City and Bali, on a warm Mediterranean map. Pick a court and a time, and see where the shadows of nearby buildings and trees fall, which end gets the sun in the eyes, and how the wind crosses the court.</p>
           <div class="actions">
             <a class="pill store" href="https://apps.apple.com/app/id6845448587">Get it on the App Store</a>
             <a class="pill soft" href="support/">Support</a>
           </div>
-          <p class="note">Free, with Pista Sol Pro for those who want more. For iPhone, iPhone Duo and Apple Watch. In English, Spanish, Catalan, Italian, Portuguese, Polish and Ukrainian. No account, no ads.</p>
+          <p class="note">Free, with Pista Sol Pro for those who want more. For iPhone, iPad, iPhone Duo and Apple Watch. In English, Spanish, Catalan, Italian, Portuguese, Polish and Ukrainian. No account, no ads.</p>
         </div>
         <figure class="day" id="day">
           <div class="stage"><canvas role="img" aria-label="Club Padel Artós in Barcelona from above on 15 June: eleven courts, the houses and trees around them, and their shadows moving through the day"></canvas></div>
           <div class="board">
             <div class="row"><span class="clock">18:30</span><span class="says">Drag to move the time</span><button class="play" type="button" aria-label="Pause"></button></div>
             <div class="slide"><div class="track"></div><input type="range" step="5" value="1110" aria-label="Time of day"></div>
-            <div class="ends" aria-hidden="true"><span>06:30</span><span>14:00</span><span>21:30</span></div>
+            <div class="ends" aria-hidden="true"><span>06:30</span><span>13:55</span><span>21:20</span></div>
           </div>
-          <figcaption>A real club, Padel Artós in Barcelona, on 15 June. The shadows are worked out by the app. Drag the time.</figcaption>
+          <figcaption>A real club, Padel Artós in Barcelona, on 15 June. The shadows are worked out by the app. Drag the time, or the sun itself.</figcaption>
         </figure>
       </div>
+
+      <section id="court">
+        <div class="split court">
+          <div>
+            <h2>The court, as it will be when you play.</h2>
+            <p class="sub">Every court has its drawing, with the shade in its real shape, the same on the card and on the map.</p>
+            <ul class="key">
+              <li><i class="k-sun"></i><span><b>Yellow is sun, blue is shade.</b> Buildings and trees throw it, hour by hour.</span></li>
+              <li><i class="k-next"></i><span><b>Hatching is the shade to come:</b> where it will be in half an hour.</span></li>
+              <li><i class="k-eyes">B</i><span><b>A red end has the sun in the eyes,</b> and the card says until when.</span></li>
+              <li><i class="k-wind"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M7 12l16-5M5 19l20-6M9 24l13-4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></i><span><b>Trails are the wind,</b> faster when it blows harder, its speed in the middle.</span></li>
+              <li><i class="k-rain"><svg viewBox="0 0 30 30" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.800"><circle cx="12" cy="17" r="3.500"/><circle cx="12" cy="17" r="7.500" opacity=".7"/><circle cx="23" cy="8" r="3"/></g></svg></i><span><b>Rings mean a wet court.</b> They thin out until it should be dry.</span></li>
+            </ul>
+            <p class="note">On the map, take the sun on the ring round a court and drag it: the time follows. At night it is the moon.</p>
+          </div>
+          <div class="phones two">
+            <div class="phone"><img src="court.jpg?v=1" alt="Tenis Meridiana, court 3, on 20 May at 18:00: the court half in blue shade and half in the sun, hatched where the shade will be at 18:30, end B in red with the sun in the eyes until 18:25, wind of 26 km/h across it" width="552" height="1200" loading="lazy"></div>
+            <div class="phone"><img src="rain.jpg?v=1" alt="The same court on 29 December at 10:20, after rain: rings on the court, and a note that says it should be dry by about 13:00" width="552" height="1200" loading="lazy"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="ipad">
+        <h2>On iPad, the whole neighbourhood.</h2>
+        <p class="sub">The map fills the screen and the court’s card stands beside it, with everything on one page. Hold the iPad upright or on its side, and make the window as large or as small as you like.</p>
+        <div class="pad"><img src="ipad.jpg?v=1" alt="Pista Sol on iPad: court 3 of Club Padel Artós on 15 June at 19:00, its card with the day hour by hour beside a map where the buildings stand up around the eleven courts" width="1920" height="1440" loading="lazy"></div>
+        <p class="under">Come closer and the buildings round the courts stand up, darker the taller they are, so you see which one casts the shade.</p>
+      </section>
 
       <section id="duo">
         <h2>Closed, the court. Open, the club around it.</h2>
         <p class="sub">On the outer screen of iPhone Duo the card lies under the map. Unfold it, and the card stands beside the map with everything on one page: the court, the weather, what the club has and the best time to play.</p>
         <figure class="fold" id="fold">
-          <div class="duo" role="img" aria-label="iPhone Duo unfolding: court 7 of Club Padel Artós on the outer screen, then the same court on the open screen, its card beside the map with the shadows of the houses and trees"></div>
+          <div class="duo" role="img" aria-label="iPhone Duo unfolding: court 7 of Club Padel Artós on 15 October at 10:20 on the outer screen, then the same court on the open screen, its card beside the map with the houses standing up around the club"></div>
           <div class="fold-bar"><button type="button" data-fold="0" aria-label="Close iPhone Duo"><svg viewBox="0 0 26 34" width="26" height="34" aria-hidden="true"><path fill="#FFC53D" stroke="#2B2D5C" stroke-width="2.6" stroke-linejoin="round" d="M1.300 1.300h16.400a7 7 0 0 1 7 7v17.400a7 7 0 0 1-7 7H1.300z"/><circle cx="18.500" cy="8.500" r="1.900" fill="#2B2D5C"/></svg></button><input id="hinge" type="range" min="0" max="100" step="any" value="100" aria-label="How far iPhone Duo is open"><button type="button" data-fold="100" aria-label="Open iPhone Duo"><svg viewBox="0 0 46 34" width="46" height="34" aria-hidden="true"><path fill="#FFC53D" d="M23 1.300H8.300a7 7 0 0 0-7 7v17.400a7 7 0 0 0 7 7H23z"/><path fill="#5B7BF0" d="M23 1.300h14.700a7 7 0 0 1 7 7v17.400a7 7 0 0 1-7 7H23z"/><path stroke="#2B2D5C" stroke-width="1.700" d="M23 2v30"/><rect x="1.300" y="1.300" width="43.400" height="31.400" rx="7" fill="none" stroke="#2B2D5C" stroke-width="2.600"/></svg></button></div>
         </figure>
       </section>
@@ -71,15 +101,15 @@
         <h2>Everything you check before you book.</h2>
         <p class="sub">The sun moves across a court through the day and through the year. Pista Sol works it out for the hour you pick, from the buildings and trees around each court.</p>
         <div class="grid">
-          <div class="card"><div class="dot sun">☀</div><h3>Sun or shade, by the hour</h3><p>Drag the slider through the day or pick another date. Shadows move with it, right on the court, and a ring round it shows where the sun is and when it reaches the court.</p></div>
+          <div class="card"><div class="dot sun">☀</div><h3>Sun or shade, by the hour</h3><p>Drag the slider through the day or pick another date, and the shadows move with it. A ring round the court shows where the sun is and when it reaches the court.</p></div>
           <div class="card"><div class="dot court">≡</div><h3>Where to play</h3><p>Pull the card up for the clubs near you at that hour: how many courts are in the sun, in the shade or under a roof, how far they are and until when they are open.</p></div>
           <div class="card"><div class="dot terra">★</div><h3>Your clubs and your friends</h3><p>Star a club and it comes first. Invite friends with a picture of the court, the day, the hour and the sun; the link names the club in the chat and opens the app right there.</p></div>
-          <div class="card"><div class="dot terra">A</div><h3>Sun in the eyes</h3><p>See which end, A or B, faces a low sun and until when — useful for late-afternoon games.</p></div>
-          <div class="card"><div class="dot wind">➚</div><h3>Wind across the court</h3><p>An arrow on the court’s diagram shows where the wind blows and how strong, so you know which way lobs will drift.</p></div>
+          <div class="card"><div class="dot terra">⌂</div><h3>What throws the shade</h3><p>Zoom in and the buildings round the courts stand up, so you see whether it is the house next door or the trees. The court’s own glass walls don’t count as shade.</p></div>
+          <div class="card"><div class="dot wind">✦</div><h3>The best time of the day</h3><p>The day hour by hour, with the sun, the warmth, the wind and the rain, and the best time to play on this court. The card says which way your lobs will drift.</p></div>
           <div class="card"><div class="dot court">°</div><h3>Weather and warnings</h3><p>Rain, snow and thick cloud turn every open court to shade. Temperature, gusts, UV and heat for the hour and, after rain, by about what hour the court should be dry. In °C or °F, as your iPhone is set.</p></div>
           <div class="card"><div class="dot">☕</div><h3>What the club has</h3><p>Café, restaurant, padel shop, gym, pool, changing rooms, lockers, racket rental and parking, as the club’s own website says; metro, buses, shared bikes and cafés nearby. Directions, website and phone in one tap.</p></div>
           <div class="card"><div class="dot sun">●</div><h3>How a court plays</h3><p>Too much sand, a low bounce, puddles after rain: see what players say about a court, and add your own word. No names.</p></div>
-          <div class="card"><div class="dot wind">✓</div><h3>Right, and getting better</h3><p>Something wrong? Tap the wrench and send the right numbers, hours or roofs for the whole club at once.</p></div>
+          <div class="card"><div class="dot wind">✓</div><h3>Right, and getting better</h3><p>Something wrong? Tap the wrench and send the right numbers, hours or roofs for the whole club at once, building by building if it has several.</p></div>
         </div>
       </section>
 
@@ -94,8 +124,8 @@
             </ul>
           </div>
           <div class="phones two">
-            <div class="phone"><img src="dusk.jpg?v=1" alt="Barcelona on 15 June at 21:35, just after sunset: the streets of the Eixample in rose" width="552" height="1200" loading="lazy"></div>
-            <div class="phone"><img src="night.jpg?v=1" alt="The same streets at 04:50: a deep blue city with warm avenues, and a line that says the sun is up at 06:18, with See the morning beside it" width="552" height="1200" loading="lazy"></div>
+            <div class="phone"><img src="dusk.jpg?v=2" alt="Barcelona on 15 June at 21:35, just after sunset: the streets of the Eixample in rose" width="552" height="1200" loading="lazy"></div>
+            <div class="phone"><img src="night.jpg?v=2" alt="The same streets at 04:50: a deep blue city with warm avenues, and a line that says the sun is up at 06:18, with See the morning beside it" width="552" height="1200" loading="lazy"></div>
           </div>
         </div>
       </section>
@@ -112,11 +142,11 @@
           <div class="pair">
             <article>
               <div><h3>The club’s week</h3><p>Sun and shade on the club’s courts for seven days, with clouds and rain over them, and the best hours to play: in the sun in winter, in the shade in summer.</p></div>
-              <div class="phone"><img src="week.jpg?v=2" alt="The club’s week for Club Padel Artós: seven days as tracks of sun and shade with the weather, and the best times, Saturday, Monday and Wednesday from 13:00 to 15:00" width="552" height="1200" loading="lazy"></div>
+              <div class="phone"><img src="week.jpg?v=3" alt="The club’s week for Club Padel Artós: seven days as tracks of sun and shade with the weather, and the best times, Monday from 12:00 to 14:00, Tuesday from 13:00 to 15:00 and Thursday from 11:00 to 13:00" width="552" height="1200" loading="lazy"></div>
             </article>
             <article>
               <div><h3>Match plan</h3><p>Which end to start at and when to change, so that both pairs share the sun. A better start near your time, how the ball will fly and what to take along.</p></div>
-              <div class="phone"><img src="match.jpg?v=2" alt="The match plan for court 7 on 15 October from 10:20 to 11:50: start at end B, better at 11:50 with the sun in the eyes for 10 minutes, not 90, change ends at 11:05, and how the ball flies" width="552" height="1200" loading="lazy"></div>
+              <div class="phone"><img src="match.jpg?v=3" alt="The match plan for court 3 of Tenis Meridiana on 20 May from 18:00 to 19:30: start at end A, better at 18:30 when the sun is in nobody’s eyes, and how it goes, from the sun at end B to the change of ends at 18:15" width="552" height="1200" loading="lazy"></div>
             </article>
           </div>
           <div class="watch">
@@ -153,10 +183,10 @@
 
       <section id="map">
         <div class="split map">
-          <div class="phone one"><img src="cities.jpg?v=1" alt="The page of cities: Italy, Mexico, Poland, Portugal and Spain with their flags, and the cities of Spain in pictures, each a piece of its own map" width="552" height="1200" loading="lazy"></div>
+          <div class="phone one"><img src="cities.jpg?v=2" alt="The page of cities: the flags of eight countries on top, and under them the cities of Spain in pictures, each a piece of its own map" width="552" height="1200" loading="lazy"></div>
           <div>
             <h2>A map made for the sun.</h2>
-            <p class="sub">Cities drawn in warm colours, with the courts as the heroes: over 11,800 of them in thirty-two cities and the towns around each, with more to come. Pick yours on a page of pictures, country by country.</p>
+            <p class="sub">Cities drawn in warm colours, with the courts as the heroes: over 11,800 of them in thirty-two cities and the towns around each, with more to come. Pick yours on a page of pictures; the flags on top take you to a country.</p>
             <dl class="cities">
               <div><dt><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#DB5A41" d="M0 0h100v27.32H0z"/><path fill="#FFC53D" d="M0 26.32h100v48.37H0z"/><path fill="#DB5A41" d="M0 73.68h100v26.32H0z"/><circle cx="50" cy="50" r="46.7" fill="none" stroke="#2B2D5C" stroke-width="6.6"/></svg>Spain</dt><dd>Barcelona, Madrid, Seville, València, Málaga, Alicante, Murcia, Granada, Marbella, Mallorca and the Canary Islands</dd><dd class="n" aria-label="11 cities">11</dd></div>
               <div><dt><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#5E9C72" d="M0 0h41v100h-41z"/><path fill="#DB5A41" d="M40 0h60v100h-60z"/><circle cx="40" cy="50" r="19" fill="#FFC53D"/><circle cx="50" cy="50" r="46.7" fill="none" stroke="#2B2D5C" stroke-width="6.6"/></svg>Portugal</dt><dd>Lisbon and Porto</dd><dd class="n" aria-label="2 cities">2</dd></div>
@@ -170,8 +200,8 @@
             <ul class="legend">
               <li><span class="sw" style="background:var(--sun)"></span>Court in the sun at the chosen time</li>
               <li><span class="sw" style="background:var(--shade)"></span>Court in the shade of buildings, trees or clouds</li>
-              <li><span class="sw" style="background:#C1B6AF"></span>Shadows around the court you picked</li>
-              <li><span class="sw" style="background:var(--terracotta)"></span>Buildings, with their real heights</li>
+              <li><span class="sw" style="background:#C1B6AF"></span>Shadows of buildings and trees on the ground</li>
+              <li><span class="sw" style="background:var(--terracotta)"></span>Buildings, with their real heights: the taller, the redder</li>
             </ul>
             <p class="note">When you zoom out, every club pulses gently so it’s easy to spot, coloured by its sunniest court. Tap a court and its card comes up, with three pages: the court at your hour, the whole day, and the club.</p>
           </div>
@@ -195,11 +225,11 @@
     </main>
 
     <footer>
-      <span>Pista Sol for iPhone · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Weather: Apple Weather</span>
+      <span>Pista Sol for iPhone and iPad · Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Weather: Apple Weather</span>
       <span><a href="privacy/">Privacy Policy</a> · <a href="support/">Support</a> · <a href="https://www.instagram.com/pistasol.app/">Instagram</a> · <a href="https://iodiot.netlify.app/">Mike Smahin’s site</a></span>
     </footer>
   </div>
-  <script src="day.js?v=1" defer></script>
-  <script src="duo.js?v=1" defer></script>
+  <script src="day.js?v=2" defer></script>
+  <script src="duo.js?v=2" defer></script>
 </body>
 </html>

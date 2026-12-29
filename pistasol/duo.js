@@ -55,7 +55,7 @@ const seenOnce=(el,then,threshold=.5)=>{const eye=new IntersectionObserver(e=>{i
     seam.getContext('2d').drawImage(open,open.naturalWidth/2-1,0,2,open.naturalHeight,0,0,1,600);
     stage.classList.add('ready');
   };
-  const ready=Promise.all([load('duo-open.jpg'),load('duo-outer.jpg')]).then(pictures=>{
+  const ready=Promise.all([load('duo-open.jpg?v=2'),load('duo-outer.jpg?v=2')]).then(pictures=>{
     paint(pictures);
     let was=stage.offsetWidth,wait=0;
     new ResizeObserver(()=>{if(stage.offsetWidth!==was){clearTimeout(wait);wait=setTimeout(()=>{was=stage.offsetWidth;paint(pictures)},200)}}).observe(stage);
