@@ -27,7 +27,7 @@
   at('club').textContent = words.court
   at('game').hidden = false
   try {
-    const known = await (await fetch('/pistasol/play/' + city + '.json?v=2026122860')).json()
+    const known = await (await fetch('/pistasol/play/' + city + '.json?v=2026122930')).json()
     const club = known.clubs[known.courts[court]]
     if (!club) return
     const [title, address, lat, lon] = club
